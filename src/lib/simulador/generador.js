@@ -53,6 +53,7 @@ export function genSim(limit,key){
     if(cand.length){picks.push(build(cand[0]));nf++}
    }
    picks.push(build(q,{forced:1,actor:it[1]==='X'?X:Y,D:it[2]}));
+   if(q.follow){var fq=byId(q.follow[Math.floor(Math.random()*q.follow.length)]);picks.push(build(fq,{forced:1,actor:picks[picks.length-1].actor}))}
   });
  }else{
   var opening=Math.random()<0.5,target=6+Math.floor(Math.random()*4);
@@ -61,6 +62,8 @@ export function genSim(limit,key){
    var cand2=shuffle(SEQ).filter(eligible);
    if(!cand2.length)break;
    picks.push(build(cand2[0]));
+   var lastPk=picks[picks.length-1];
+   if(lastPk.q.follow){var fq2=byId(lastPk.q.follow[Math.floor(Math.random()*lastPk.q.follow.length)]);picks.push(build(fq2,{forced:1,actor:lastPk.actor}))}
   }
   if(Math.random()<0.3){var lsl=shuffle(SEQ.filter(function(q){return q.last&&(q.from==='stand'||q.from==='any'||st.pos==='ground')}));if(lsl.length)picks.push(build(lsl[0]))}
  }
@@ -73,7 +76,7 @@ export function genSim(limit,key){
   var aw=pk.r.aw.map(function(a){return {who:a[0]==='A'?actor:(a[0]==='O'?other:'*'),code:a[1]}});
   exp.remaining=t;
   aw.forEach(function(a){if(!exp.end)add(exp,a.who==='*'?'R':a.who,a.code)});
-  items.push({t:t,text:rep(pk.bridge+pk.r.txt),why:rep(pk.r.why),aw:aw});
+  items.push({t:t,text:rep(pk.bridge+pk.r.txt),why:rep(pk.r.why),aw:aw,at:!!pk.q.at,atStart:!!pk.q.atStart,atEnd:!!(pk.q.id==='BLOCKSTAY'||pk.q.id==='BLOCKREACT')});
   if(exp.end)break;
  }
  if(!exp.end)exp.remaining=0;

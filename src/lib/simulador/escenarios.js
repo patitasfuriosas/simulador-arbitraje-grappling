@@ -14,6 +14,7 @@ export const SCEN={
  gripno:{label:'Agarres a la ropa en no-Gi',plan:[['T2','X',4],['GRIPNOGI','Y'],['GRIPREP','Y'],['ACTIVEGUARD','Y']]},
  chl:{label:'Challenge perdido',plan:[['T2','X',4],['CHALLOST','X'],['ATK','X',4]]},
  prog:{label:'Puntos: progresión y combinaciones',plan:[['T3MOUNT','X'],['REVSIDE','Y'],['ATK2','Y'],['T3BACK','X']]},
+ block:{label:'Bloqueo y activity time',plan:[['T2','X',4],['BLOCK','Y'],['ATK','X',4]]},
  tramp:{label:'Trampas: casi nada puntúa',plan:[['T2','X',4],['REV','Y',2],['ATK','X',2],['RNC','Y'],['WRIST','X'],['ACTIVEGUARD','Y'],['GRIPNOGI','X'],['ZONE','Y']]}
 };
 export default SCEN;

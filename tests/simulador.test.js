@@ -121,3 +121,48 @@ describe('clasificación de la comprobación',()=>{
     expect(ACT.ENDSUB.end).toBe('SUB');
   });
 });
+
+describe('activity time en el simulador',()=>{
+  it('las secuencias de pasividad por inactividad llevan la marca at y sancionan a quien no reacciona',()=>{
+    let vistos=0;
+    for(let i=0;i<200;i++){
+      const g=genSim(300,'pasiv');
+      g.items.filter(it=>it.at).forEach(it=>{vistos++;expect(it.aw.some(a=>a.code==='PAS')).toBe(true)});
+    }
+    expect(vistos).toBeGreaterThan(0);
+  });
+  it('la inactividad breve no se sanciona',()=>{
+    const q=SEQ.find(x=>x.id==='LULL');
+    expect(q.aw).toEqual([]);
+    expect(q.txt).not.toMatch(LEAK);
+  });
+});
+
+describe('bloqueo y activity time en dos pasos',()=>{
+  it('BLOCK siempre va seguido de su continuación con el mismo bloqueador',()=>{
+    for(let i=0;i<150;i++){
+      const g=genSim(300,'block');
+      const ib=g.items.findIndex(it=>it.atStart);
+      expect(ib).toBeGreaterThanOrEqual(0);
+      const next=g.items[ib+1];
+      expect(next.atEnd).toBe(true);
+      expect(g.items[ib].aw).toEqual([]);
+      for(const it of [g.items[ib],next])expect(it.text).not.toMatch(LEAK);
+      // el rival del que bloquea es el que recibe el punto si sigue bloqueando
+      if(next.aw.length)expect(next.aw[0].code).toBe('PAS');
+    }
+  });
+  it('en modo aleatorio una continuación nunca aparece sin su bloqueo',()=>{
+    for(let i=0;i<400;i++){
+      const g=genSim(300,'');
+      g.items.forEach((it,ix)=>{if(it.atEnd)expect(g.items[ix-1]&&g.items[ix-1].atStart).toBe(true)});
+    }
+  });
+  it('resultado esperado del escenario block',()=>{
+    for(let i=0;i<150;i++){
+      const g=genSim(300,'block');const r=result(g.exp);const s=score(g.exp);
+      expect(r.method).toBe('DEC');
+      expect(Math.max(s.R,s.B)).toBe(3);expect([0,1]).toContain(Math.min(s.R,s.B));
+    }
+  });
+});

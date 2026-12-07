@@ -78,13 +78,13 @@ function renderSim(){
  var box=$('#simbox');
  if(!S.sim){box.hidden=true;box.innerHTML='';document.body.classList.remove('sim-bar');return}
  box.hidden=false;
- var sm=S.sim,h='<h2>Combate simulado · '+esc(sm.title)+'</h2><p class="muted">Solo se describe lo que pasa en el tapiz. Decide como equipo arbitral si hay que puntuar, sancionar o no hacer nada, y anótalo en la consola. Algunas acciones no puntúan. Pulsa Comprobar al final. Duración '+fmt(S.limit)+', '+sm.items.length+' secuencias.</p>';
+ var sm=S.sim,h='<h2>Combate simulado · '+esc(sm.title)+'</h2><p class="muted">Solo se describe lo que pasa en el tapiz. Decide como equipo arbitral si hay que puntuar, sancionar o no hacer nada, y anótalo en la consola. Algunas acciones no puntúan. El reloj no corre en este modo. Tú decides cuándo iniciar el activity time pulsando su botón; la descripción te dirá después si el competidor reaccionó o no en esos 15 s. Pulsa Comprobar al final. Duración '+fmt(S.limit)+', '+sm.items.length+' secuencias.</p>';
  if(!sm.checked)h+='<div class="evlist" id="evlist">';
  for(var i=0;i<=sm.idx&&!sm.checked;i++){var it=sm.items[i];h+='<div class="ev'+(i===sm.idx?' new':'')+'"><span class="t">'+fmt(it.t)+'</span>'+esc(it.text)+'</div>'}
  if(!sm.checked)h+='</div>';
  if(!sm.checked){h+='<div class="simbar">';
   if(sm.stopIdx!=null)h+='<p class="muted">Has dado el combate por terminado, así que no se muestran más acciones.</p><button class="btn pri" id="s-check">Comprobar mi planilla</button>';
-  else if(sm.idx<sm.items.length-1)h+='<button class="btn pri" id="s-next">Siguiente acción</button>';
+  else if(sm.idx<sm.items.length-1){if(sm.pend)h+='<p class="muted">Has iniciado el activity time a '+NAMES[sm.pend.who]+'. Pasa a la siguiente acción para ver cómo continúa.</p>';h+='<button class="btn pri" id="s-next">Siguiente acción</button>'}
   else h+='<button class="btn pri" id="s-check">Fin del tiempo y comprobar mi planilla</button>';
   h+='</div>';
  }else h+=compareHtml();
@@ -152,6 +152,20 @@ window.addEventListener('hashchange',function(){showView(location.hash.slice(1))
 $('#cols').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  var w=b.dataset.w;
+ if(b.dataset.act&&S.sim&&!S.sim.checked){
+  var cur=S.sim.items[S.sim.idx];
+  if(!cur){toast('Todavía no hay ninguna acción en el tapiz.');return}
+  if(cur.atStart){
+   if(S.sim.pend)toast('Ya has iniciado el activity time. Pasa a la siguiente acción para ver cómo continúa.');
+   else{S.sim.pend={who:w};toast('Activity time iniciado a '+NAMES[w]+'. Pasa a la siguiente acción para ver cómo continúa.')}
+   render();return}
+  if(cur.atEnd){toast('Aquí ya no se puede iniciar el activity time: tenía que empezar en la acción anterior.');return}
+  var needs=cur.at&&cur.aw.some(function(x){return x.who===w&&x.code==='PAS'});
+  var done=S.ev.some(function(e){return e.t===cur.t&&e.code==='PAS'&&e.who===w});
+  if(done)toast('Ya anotaste la pasividad de '+NAMES[w]+' en esta acción.');
+  else if(needs){add(S,w,'PAS');toast('Activity time a '+NAMES[w]+': según la descripción no reacciona en los 15 s siguientes. Se anota pasividad (C y 1 punto al rival).')}
+  else toast('Activity time a '+NAMES[w]+': según la descripción actúa antes de que se agoten los 15 s. No se anota nada.');
+  render();return}
  if(b.dataset.act){S.act={who:w,left:15};if(!S.running&&!S.sim&&S.remaining>0){S.running=true;lastTick=Date.now()}toast('Activity time de 15 s para '+NAMES[w]+'. Si no actúa, se anota pasividad.');render();return}
  if(b.dataset.c)doAdd(w,b.dataset.c);
 });
@@ -183,7 +197,12 @@ $('#simbox').addEventListener('click',function(e){
  var id=e.target.id;
  if(id==='s-next'){var sm=S.sim,prev=sm.items[sm.idx];
   if(prev&&!S.end&&prev.aw.some(function(x){return x.who==='*'}))add(S,'R','RST',{auto:true});
-  sm.idx++;S.remaining=sm.items[sm.idx].t;render()}
+  sm.idx++;S.remaining=sm.items[sm.idx].t;
+  if(sm.pend){var p=sm.pend,it2=sm.items[sm.idx];sm.pend=null;
+   if(it2.atEnd&&it2.aw.some(function(x){return x.who===p.who&&x.code==='PAS'})){add(S,p.who,'PAS');toast('Activity time a '+NAMES[p.who]+': no reacciona en los 15 s. Se anota pasividad (C y 1 punto al rival).')}
+   else if(it2.atEnd)toast('Activity time a '+NAMES[p.who]+': según la descripción actúa antes de que se agoten los 15 s. No se anota nada.');
+   else toast('El activity time iniciado se da por cancelado: la situación cambió.')}
+  render()}
  else if(id==='s-check'){S.remaining=0;S.running=false;S.sim.checked=true;render()}
  else if(id==='s-again')startSim();
 });
