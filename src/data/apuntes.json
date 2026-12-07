@@ -1,0 +1,107 @@
+[
+ {
+  "apunte": "**Descalificaciones:** técnica ilegal para defender una sumisión; golpes intencionados con puños y patadas; dedos en los ojos y fish hooks",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Descalificaciones:** slams",
+  "estado": "Distinto",
+  "comentario": "el reglamento da 1 amonestación"
+ },
+ {
+  "apunte": "**Amonestaciones:** técnica ilegal y pasividad dan +1 punto al adversario",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "**4 amonestaciones:** descalificación",
+  "estado": "Aclarar",
+  "comentario": "puntos de clasificación"
+ },
+ {
+  "apunte": "Por norma general no se habla al árbitro",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Pasividad:** el punto se puede discutir con challenge",
+  "estado": "Igual",
+  "comentario": "solo si la declaró el cuerpo arbitral"
+ },
+ {
+  "apunte": "**Pasividad:** el árbitro avisa «Rojo/Azul, acción» antes de quitar el punto y levanta el puño para indicarlo a la mesa",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Pasividad:** el árbitro avisa para que activen el activity time; si no hay ninguna acción en 15 s, se descuenta un punto y se añade la sanción (C)",
+  "estado": "Aclarado",
+  "comentario": "no se repite cada 15 s"
+ },
+ {
+  "apunte": "**Salidas:** 1 punto por salir fuera; derribo fuera del tapiz sin riesgo, se esperan unos segundos y se reinicia en el centro; «ZONA» cerca del límite",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Salidas:** si salen completamente del tapiz se reinicia de pie en el centro",
+  "estado": "Aclarar",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Derribos:** 2 puntos, gran amplitud +1, rápido +2; importa quién queda arriba tras 3 s",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Derribo boca abajo:** solo puntúa si pasa a control lateral; los 3 s cuentan desde el pasaje",
+  "estado": "Distinto",
+  "comentario": ""
+ },
+ {
+  "apunte": "**Posiciones:** lateral 3, total 4, trasera 4, en progresión; de trasera a montada no suma; el lateral incluye rodilla en el estómago y norte-sur; todas las guardias salvo la media resetean",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "Todas las acciones se evalúan tras 3 s, salvo sumisión, salida de tapiz y gran amplitud",
+  "estado": "Aclarar",
+  "comentario": "gran amplitud"
+ },
+ {
+  "apunte": "1 punto de ataque por intento real de finalización de al menos 3 s",
+  "estado": "Igual",
+  "comentario": "el reglamento exige que el rival escape"
+ },
+ {
+  "apunte": "**Interrupciones:** tap mínimo 2 o 3 taps; también al salir del tapiz",
+  "estado": "Aclarar",
+  "comentario": "el reglamento dice 2"
+ },
+ {
+  "apunte": "**Reinicios:** de pie al centro; guardia abierta, cerrada o media; montada lateral, total o trasera",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "Inicio con un pie en el círculo central; se puede luchar en la zona de seguridad",
+  "estado": "Igual",
+  "comentario": "en intentos de puntuar o someter"
+ },
+ {
+  "apunte": "Rashguard con 60% de rojo o azul; vendaje solo con prescripción médica",
+  "estado": "Igual",
+  "comentario": ""
+ },
+ {
+  "apunte": "Pantalón de color neutro (negro o blanco)",
+  "estado": "Distinto",
+  "comentario": "el reglamento admite también el color asignado y gris"
+ },
+ {
+  "apunte": "**Niños:** sin técnicas de piernas salvo llave recta; sin llaves de rodilla",
+  "estado": "Igual",
+  "comentario": ""
+ }
+]

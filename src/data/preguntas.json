@@ -1,0 +1,1666 @@
+[
+ {
+  "t": "Puntuación",
+  "q": "Rojo proyecta a Azul con un doble pierna, cae en control lateral y lo mantiene 3 s con el pecho sobre el torso y la espalda de Azul a menos de 45°. ¿Cuántos puntos suma Rojo?",
+  "o": [
+   "2",
+   "3",
+   "5 (2 + 3)",
+   "4"
+  ],
+  "a": 2,
+  "w": "Derribo (2) más posición dominante lateral (3). Los puntos de la posición dominante se suman al derribo.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo levanta a Azul por encima del nivel de la cadera y lo derriba. Termina arriba en guardia cerrada de Azul y mantiene el control 3 s. ¿Puntos?",
+  "o": [
+   "2",
+   "3",
+   "5",
+   "1"
+  ],
+  "a": 1,
+  "w": "Derribo de amplitud: 3 en lugar de 2. La guardia cerrada no es posición dominante, así que no suma más.",
+  "r": "Art. 38, derribos"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo completa un derribo de amplitud, pero Azul lo invierte antes de los 3 s, queda arriba dentro de su guardia y lo controla 3 s. ¿Marcador?",
+  "o": [
+   "Rojo 3, Azul 0",
+   "Rojo 1, Azul 2",
+   "Rojo 0, Azul 2",
+   "Rojo 3, Azul 2"
+  ],
+  "a": 1,
+  "w": "Rojo recibe 1 punto de ataque y Azul 2 por inversión, porque Rojo no llegó al control de 3 s.",
+  "r": "Art. 38, el ataque"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo inicia un derribo 2 s después del silbato inicial y acaba arriba en guardia con control de 3 s sin interrupción. ¿Puntos?",
+  "o": [
+   "2",
+   "3",
+   "4 (2 + 2)",
+   "5"
+  ],
+  "a": 2,
+  "w": "Derribo (2) más 2 puntos de acción de derribo rápido, porque empezó en los primeros 3 s.",
+  "r": "Art. 38, derribo rápido"
+ },
+ {
+  "t": "Puntuación",
+  "q": "El mismo derribo empieza 5 s después del silbato. ¿Puntos?",
+  "o": [
+   "2",
+   "4",
+   "0",
+   "3"
+  ],
+  "a": 0,
+  "w": "El derribo rápido solo se premia si empieza dentro de los 3 s siguientes al inicio o reinicio.",
+  "r": "Art. 38, derribo rápido"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo anotó montada total. Azul no recupera guardia y Rojo vuelve a control lateral 3 s. ¿Puntúa ese lateral?",
+  "o": [
+   "Sí, 3 puntos",
+   "No",
+   "Sí, 1 punto",
+   "Sí, 2 puntos"
+  ],
+  "a": 1,
+  "w": "Las posiciones dominantes puntúan solo de forma progresiva (lateral, total, trasera). Si se hacen de forma regresiva no puntúan.",
+  "r": "Art. 38, anotación progresiva"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo anotó montada total. Azul recupera guardia abierta y después Rojo vuelve a control lateral 3 s. ¿Puntúa?",
+  "o": [
+   "Sí, 3 puntos (reseteo)",
+   "No, ya anotó una posición superior",
+   "Sí, pero solo 1",
+   "Solo si Azul invierte"
+  ],
+  "a": 0,
+  "w": "Recuperar cualquier guardia, salvo la media guardia, resetea las posiciones dominantes.",
+  "r": "Art. 38, anotación progresiva"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Tras una montada total anotada por Rojo, Azul recupera media guardia. ¿Resetea las posiciones dominantes?",
+  "o": [
+   "Sí",
+   "No, la media guardia no resetea",
+   "Solo en Gi",
+   "Sí, si la mantiene 3 s"
+  ],
+  "a": 1,
+  "w": "El reglamento exceptúa expresamente la media guardia del reseteo.",
+  "r": "Art. 38, anotación progresiva"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo está encima de Azul en guardia cerrada, pero Azul le aplica una guillotina efectiva. ¿Cuándo empiezan a contar los 3 s de control de Rojo?",
+  "o": [
+   "Desde que cae al suelo",
+   "Cuando termina el intento de sumisión",
+   "Nunca puede haber control",
+   "Cuando suena el silbato"
+  ],
+  "a": 1,
+  "w": "El de arriba no obtiene el control mientras está bajo un ataque de sumisión del rival. Los 3 s empiezan al terminar la sumisión.",
+  "r": "Art. 38, situaciones de control"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo aplica una luxación de muñeca (wristlock) durante 5 s y Azul escapa. ¿Puntúa el ataque?",
+  "o": [
+   "1 punto",
+   "0 puntos",
+   "1 punto y una C a Azul",
+   "2 puntos"
+  ],
+  "a": 1,
+  "w": "Los wristlock no puntúan por ataque.",
+  "r": "Art. 38, el ataque"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo tiene un triángulo con riesgo real de sumisión y suena el gong con el ataque aún en curso. ¿Qué se anota?",
+  "o": [
+   "Nada",
+   "1 punto de ataque al final del tiempo",
+   "2 puntos",
+   "Se repite el último minuto"
+  ],
+  "a": 1,
+  "w": "Si un intento de sumisión acaba por el fin del combate, el atacante recibe 1 punto de ataque al final del tiempo reglamentario.",
+  "r": "Art. 38, el ataque"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "De pie, Azul pisa con un pie entero la zona de protección sin técnica ni derribo en curso. ¿Qué hace el árbitro?",
+  "o": [
+   "1 punto a Rojo y reinicio de pie en el centro",
+   "Amonestación a Azul",
+   "Nada",
+   "2 puntos a Rojo"
+  ],
+  "a": 0,
+  "w": "Salir de límites sin técnica da 1 punto al rival y reinicia en posición neutra.",
+  "r": "Art. 30 y 38"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Rojo pisa primero fuera del tapiz durante un derribo y no consigue completarlo. ¿Qué ocurre?",
+  "o": [
+   "1 punto a Azul",
+   "Rojo recibe una C",
+   "Nada",
+   "1 punto a Rojo"
+  ],
+  "a": 0,
+  "w": "Si el atacante no completa la técnica tras pisar fuera, se adjudica 1 punto al oponente.",
+  "r": "Art. 38, clarificación de pisar fuera"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "En suelo, Rojo intenta pasar a control lateral y la acción continúa en la zona de protección sin que ninguna cabeza salga. ¿Qué hace el árbitro?",
+  "o": [
+   "Para ya sin puntos",
+   "Espera 3 s y puntúa si el control se asegura",
+   "Da 1 punto a Azul",
+   "Reinicia en guardia abierta de inmediato"
+  ],
+  "a": 1,
+  "w": "Durante un intento de puntuación el árbitro espera 3 s antes de parar y otorga los puntos si el control se completó.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Hay un intento de sumisión que sale a la zona de protección. ¿Cuándo corta el árbitro?",
+  "o": [
+   "Inmediatamente",
+   "Cuando una parte de la cabeza de alguno sale más allá de la zona de protección",
+   "A los 3 s",
+   "Cuando el atacado lo pide"
+  ],
+  "a": 1,
+  "w": "En intentos de sumisión solo se corta cuando la cabeza de alguno sale de la zona de protección. Después se da 1 punto de ataque y se reinicia en el centro.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Azul está atrapado en una sumisión en suelo y sale intencionadamente del área de protección sin hacer una defensa correcta. ¿Resultado?",
+  "o": [
+   "Pierde por sumisión",
+   "C y 1 punto al rival",
+   "Reinicio en el centro",
+   "Descalificación"
+  ],
+  "a": 0,
+  "w": "Salir a propósito para escapar sin defensa correcta se considera sumisión.",
+  "r": "Art. 30 y 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Tras las órdenes verbales, el árbitro marca una pasividad a Azul con el brazo y el puño cerrado. ¿Qué sigue?",
+  "o": [
+   "15 s de activity time; sin actividad, C y 1 punto a Rojo",
+   "C y 1 punto inmediatos, parando el combate",
+   "30 s de activity time",
+   "Solo un aviso verbal"
+  ],
+  "a": 0,
+  "w": "El combate no se detiene. Si Azul no es activo en los 15 s, el árbitro da el punto a su oponente y se anota la C.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Azul palmea tres veces sobre Rojo mientras este le aplica un armbar. ¿Qué corresponde?",
+  "o": [
+   "Se para la acción y Rojo gana por sumisión",
+   "Rojo suma 1 punto de ataque y sigue el combate",
+   "Se reinicia en la misma posición",
+   "Azul gana por abandono"
+  ],
+  "a": 0,
+  "w": "Los taps de rendición ponen fin al combate con victoria por sumisión para quien aplica la técnica.",
+  "r": "Apuntes del curso"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Rojo estrangula a Azul por la espalda y Azul se queda flojo y deja de responder, sin palmear. ¿Qué hace el árbitro?",
+  "o": [
+   "Para la acción de inmediato; Rojo gana por sumisión",
+   "Espera a que palmee",
+   "Da 1 punto de ataque a Rojo",
+   "Reinicia de pie"
+  ],
+  "a": 0,
+  "w": "No hay que esperar a un tap cuando el rival ha perdido la capacidad de responder: se para y gana el que aplica la técnica.",
+  "r": "Apuntes del curso"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo ataca con un doble pierna y Azul defiende con sprawl, dejando a Rojo boca abajo y quedándose encima sin pasar a ningún costado. ¿Puntos para Azul?",
+  "o": [
+   "Ninguno",
+   "2 por derribo",
+   "1 de ataque",
+   "2 por inversión"
+  ],
+  "a": 0,
+  "w": "Según tus apuntes, el boca abajo solo puntúa si pasa a control lateral. Antes de eso, defender el derribo no da puntos.",
+  "r": "Apuntes del curso"
+ },
+ {
+  "t": "Puntuación",
+  "q": "En el mismo caso, Azul gira a Rojo y queda en control lateral 3 s. ¿Qué ocurre?",
+  "o": [
+   "Azul puntúa: ya hay posición dominante con control",
+   "Sigue sin puntuar",
+   "Puntúa Rojo por el ataque",
+   "Se reinicia de pie"
+  ],
+  "a": 0,
+  "w": "Según tus apuntes, es la condición para que el boca abajo puntúe: pasar a control lateral y mantenerlo 3 s.",
+  "r": "Apuntes del curso"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Azul recibió la orden de actuar y pasan los 15 s del activity time sin ninguna acción por su parte. ¿Qué se anota?",
+  "o": [
+   "Una C a Azul y 1 punto a Rojo, una sola vez",
+   "1 punto a Rojo por cada 15 s que siga pasivo",
+   "Solo la C",
+   "Solo el punto"
+  ],
+  "a": 0,
+  "w": "Al agotarse el activity time se anota la sanción y se descuenta un punto a la vez. La pasividad no se repite sola cada 15 s.",
+  "r": "Art. 41; apuntes del curso"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Durante el activity time, Azul consigue puntuar. ¿Qué hace el árbitro?",
+  "o": [
+   "Cancela el activity time con la mano abierta arriba y abajo",
+   "Mantiene la C",
+   "Da 1 punto a Rojo igualmente",
+   "Para el combate"
+  ],
+  "a": 0,
+  "w": "Si el pasivo se muestra activo o puntúa antes de los 15 s se cancela el activity time.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Es la tercera pasividad de Azul en el combate. ¿Qué corresponde?",
+  "o": [
+   "C, 1 punto a Rojo y requerir al controlador",
+   "Descalificación inmediata",
+   "Solo el punto",
+   "Aviso verbal"
+  ],
+  "a": 0,
+  "w": "La 3ª lleva C y punto, y se requiere al controlador. La 4ª se trata como cuarta amonestación.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Estando de pie y sin contacto, Azul se sienta a guardia para evitar la lucha. Pasan 3 s. ¿Qué hace el árbitro?",
+  "o": [
+   "C y 1 punto a Rojo, y vuelta a posición neutra de pie",
+   "Solo un aviso",
+   "2 puntos a Rojo",
+   "Concede un derribo a Rojo"
+  ],
+  "a": 0,
+  "w": "Sentarse a guardia sin contacto se penaliza con amonestación y 1 punto al oponente.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Rojo empuja a Azul deliberadamente a la zona de protección sin acción significativa, por primera vez. ¿Qué corresponde?",
+  "o": [
+   "Advertencia verbal",
+   "C y 1 punto",
+   "1 punto a Azul",
+   "1 punto a Rojo"
+  ],
+  "a": 0,
+  "w": "La primera vez es advertencia verbal. La segunda y siguientes, C y 1 punto al oponente.",
+  "r": "Art. 38, NB"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Azul aplica un heel hook interior y el árbitro lo detiene sin que Rojo se lesione. ¿Qué corresponde?",
+  "o": [
+   "1 amonestación y 1 punto a Rojo",
+   "Descalificación",
+   "Solo advertencia",
+   "2 puntos a Rojo"
+  ],
+  "a": 0,
+  "w": "Los heel hooks están prohibidos. Sin lesión: 1 amonestación. Con lesión antes de la intervención del árbitro: 4.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "El mismo heel hook lesiona a Rojo antes de que el árbitro intervenga. ¿Qué corresponde?",
+  "o": [
+   "4 amonestaciones: Azul pierde el combate",
+   "1 amonestación",
+   "Descalificación del torneo",
+   "C y 1 punto"
+  ],
+  "a": 0,
+  "w": "Si la técnica lesiona antes de la intervención del árbitro se computan 4 amonestaciones, y 4 amonestaciones pierden el combate.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Durante una guillotina o un rear naked choke hay presión sobre el cuello. ¿Es un neck crank ilegal?",
+  "o": [
+   "No, es legal",
+   "Sí, 1 amonestación",
+   "Sí, descalificación",
+   "Depende de la categoría"
+  ],
+  "a": 0,
+  "w": "La presión en el cuello durante una técnica de ahogo legal no se considera neck crank.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Azul proyecta a Rojo de pie de forma que cae sobre la cabeza o el cuello (picada). ¿Qué corresponde?",
+  "o": [
+   "Descalificación inmediata",
+   "1 amonestación",
+   "Un aviso",
+   "C y 1 punto"
+  ],
+  "a": 0,
+  "w": "Las picadas figuran entre las acciones que llevan a la descalificación inmediata.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Azul levanta a Rojo y lo deja caer con fuerza contra el suelo sin ejecutar un derribo. ¿Qué corresponde según el curso?",
+  "o": [
+   "Descalificación",
+   "1 amonestación y 1 punto a Rojo",
+   "Un aviso",
+   "2 puntos a Azul"
+  ],
+  "a": 0,
+  "w": "En tus apuntes del curso los slams figuran entre las descalificaciones. El reglamento escrito (art. 44) los castigaba con 1 amonestación, o 4 si lesiona.",
+  "r": "Apuntes del curso · art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Sin kimono, Rojo agarra intencionadamente el pantalón del rival por primera vez. ¿Qué hace el árbitro?",
+  "o": [
+   "Palmea la mano o avisa verbalmente",
+   "Descalifica",
+   "Da 2 puntos al rival",
+   "Para el combate y revisa vídeo"
+  ],
+  "a": 0,
+  "w": "El árbitro debe palmear la mano o dar una advertencia verbal. El agarre intencionado reiterado se sanciona con amonestación.",
+  "r": "Art. 19 y 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Un competidor agarra menos de 4 dedos de las manos o pies del rival. ¿Qué corresponde sin lesión?",
+  "o": [
+   "1 amonestación y 1 punto al rival",
+   "Aviso",
+   "Descalificación",
+   "Nada"
+  ],
+  "a": 0,
+  "w": "Coger menos de 4 dedos figura entre las acciones de 1 amonestación (4 si lesiona).",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "En U15, ¿qué está prohibido?",
+  "o": [
+   "Guillotina, salvo con el brazo dentro",
+   "Rear naked choke",
+   "Armbar",
+   "Kimura"
+  ],
+  "a": 0,
+  "w": "En U13 y U15 no se permiten guillotinas (salvo con brazo dentro), llaves de pie no rectas, calf y bicep slicers ni kneebars.",
+  "r": "Art. 44, restricciones por edad"
+ },
+ {
+  "t": "Desempates",
+  "q": "Empate 6-6. Rojo marcó un derribo (2) y una montada trasera (4). Azul marcó tres derribos (2 cada uno). ¿Quién gana?",
+  "o": [
+   "Rojo, por la técnica de mayor valor",
+   "Azul, por más acciones",
+   "Prórroga",
+   "Rojo, por menos amonestaciones"
+  ],
+  "a": 0,
+  "w": "El primer criterio es quién anotó las acciones de mayor valor. Rojo tiene una de 4.",
+  "r": "Art. 31"
+ },
+ {
+  "t": "Desempates",
+  "q": "Empate 3-3. Rojo: derribo (2) y ataque (1), y recibió una C. Azul: inversión (2) y el punto por la C de Rojo. ¿Quién gana?",
+  "o": [
+   "Azul, por menos amonestaciones",
+   "Rojo, por el derribo",
+   "Prórroga",
+   "Azul, por la inversión"
+  ],
+  "a": 0,
+  "w": "Ambos tienen una técnica de 2 puntos, así que decide el segundo criterio: menos amonestaciones. Azul tiene 0.",
+  "r": "Art. 31"
+ },
+ {
+  "t": "Desempates",
+  "q": "Empate 2-2. Rojo marcó un derribo; los 2 puntos de Azul vienen de 2 amonestaciones de Rojo. ¿Quién gana?",
+  "o": [
+   "Rojo, por la acción técnica de mayor valor",
+   "Azul, por menos acciones",
+   "Prórroga",
+   "Azul, por más puntos"
+  ],
+  "a": 0,
+  "w": "Los puntos por amonestación no son técnicas. Rojo gana por el primer criterio.",
+  "r": "Art. 31"
+ },
+ {
+  "t": "Desempates",
+  "q": "Tras el empate sin resolver, Rojo marcó el último punto técnico del combate (un derribo) y Azul solo sumó puntos por amonestaciones después. ¿Quién debe someter en la prórroga?",
+  "o": [
+   "Azul",
+   "Rojo",
+   "Se sortea con moneda",
+   "Los dos a la vez"
+  ],
+  "a": 0,
+  "w": "Debe someter el grappler cuyo oponente marcó el último punto técnico. Los puntos por amonestación no cuentan. Rojo defiende.",
+  "r": "Art. 32"
+ },
+ {
+  "t": "Desempates",
+  "q": "En la prórroga, ¿cuánto dura y qué pasa si nadie somete?",
+  "o": [
+   "1 minuto; gana el que defiende",
+   "2 minutos; sorteo",
+   "1 minuto; empate",
+   "1 minuto; gana el atacante"
+  ],
+  "a": 0,
+  "w": "La prórroga es de 1 minuto solo sumisión. Si no hay sumisión gana el oponente del que debía someter.",
+  "r": "Art. 32"
+ },
+ {
+  "t": "Desempates",
+  "q": "¿Se anotan puntos técnicos durante la prórroga?",
+  "o": [
+   "No, solo cuenta la sumisión, la descalificación o el abandono",
+   "Sí, con valor doble",
+   "Sí, solo los de 1 punto",
+   "Solo los ataques"
+  ],
+  "a": 0,
+  "w": "No se anotan puntos técnicos. Las amonestaciones se cuentan pero no puntúan, y pueden llevar a descalificación.",
+  "r": "Art. 32"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "Rojo alcanza 15 puntos de diferencia en mitad de una acción. ¿Qué hace el árbitro?",
+  "o": [
+   "Espera a que termine la acción y declara superioridad técnica",
+   "Para en el acto",
+   "Pide opinión del controlador",
+   "Sigue hasta el final del tiempo"
+  ],
+  "a": 0,
+  "w": "El combate no se interrumpe hasta que la acción (ataque, contraataque o sumisión) se completa. Lo señala el jefe de tapiz.",
+  "r": "Art. 29 y 40"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "Rojo gana por superioridad técnica 16-3. ¿Puntos de clasificación?",
+  "o": [
+   "4 a 1",
+   "4 a 0",
+   "3 a 1",
+   "5 a 0"
+  ],
+  "a": 0,
+  "w": "Superioridad técnica da 4 al ganador y 1 al perdedor si llegó a puntuar.",
+  "r": "Art. 39"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "Rojo gana 7-4 al terminar el tiempo. ¿Puntos de clasificación?",
+  "o": [
+   "3 a 1",
+   "3 a 0",
+   "4 a 1",
+   "2 a 0"
+  ],
+  "a": 0,
+  "w": "Victoria por decisión: 3 al ganador y 1 al perdedor si anotó.",
+  "r": "Art. 39"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "Azul recibe su cuarta amonestación en el combate. ¿Qué ocurre?",
+  "o": [
+   "Pierde el combate por descalificación; la cuarta debe otorgarla unánimemente el cuerpo arbitral",
+   "Rojo recibe 1 punto y el combate sigue",
+   "Se pasa a prórroga",
+   "Se le da una advertencia final"
+  ],
+  "a": 0,
+  "w": "Cuatro amonestaciones, sean por pasividad o por técnica ilegal, terminan el combate. Los apuntes lo llaman descalificación. Los puntos de clasificación del rival quedan pendientes de confirmar (3 por amonestaciones en el art. 39, 5 por descalificación).",
+  "r": "Art. 31, 39, 41 y apuntes del curso"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "El controlador revisa el vídeo de un challenge y confirma la decisión del cuerpo arbitral. ¿Consecuencia?",
+  "o": [
+   "Se pierde el challenge y el rival recibe 2 puntos",
+   "Sin consecuencias",
+   "Una C al entrenador",
+   "1 punto al rival"
+  ],
+  "a": 0,
+  "w": "Cada luchador tiene un challenge por combate. Si se confirma la decisión, lo pierde y el oponente recibe 2 puntos técnicos.",
+  "r": "Art. 34"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿De cuánto tiempo dispone el entrenador para pedir un challenge sobre puntos que suben al marcador al final del combate?",
+  "o": [
+   "10 segundos",
+   "5 segundos",
+   "30 segundos",
+   "No hay plazo"
+  ],
+  "a": 0,
+  "w": "Tiene 10 s desde que los puntos cuestionados suben al marcador oficial, y lo pide lanzando la esponja desde su silla.",
+  "r": "Art. 34"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Duración del combate en U15?",
+  "o": [
+   "4 minutos",
+   "5 minutos",
+   "3 minutos",
+   "6 minutos"
+  ],
+  "a": 0,
+  "w": "U13, U15 y Veteranos: 4 minutos. U17, U20 y Sénior: 5 minutos.",
+  "r": "Art. 24"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Un luchador detiene el combate de golpe por una lesión sin sangre. ¿Qué pierde?",
+  "o": [
+   "1 punto, que se atribuye al rival",
+   "Nada",
+   "2 puntos",
+   "El combate"
+  ],
+  "a": 0,
+  "w": "Pierde automáticamente 1 punto que se atribuye al adversario.",
+  "r": "Art. 47"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cuánto tiempo acumulado de tratamiento por sangrado se permite en un combate?",
+  "o": [
+   "4 minutos",
+   "2 minutos",
+   "6 minutos",
+   "Sin límite"
+  ],
+  "a": 0,
+  "w": "Si el tiempo acumulado supera 4 minutos, el jefe de tapiz termina el combate y el rival gana por lesión.",
+  "r": "Art. 28 y 47"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Una acción empieza justo cuando suena el gong. ¿Es válida?",
+  "o": [
+   "No es válida",
+   "Sí, si se completa en 3 s",
+   "Sí, si el árbitro no ha pitado",
+   "Se repite"
+  ],
+  "a": 0,
+  "w": "Toda acción iniciada cuando suena el gong no es válida, ni la ejecutada entre el gong y el silbato.",
+  "r": "Art. 29"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Un competidor pierde el conocimiento por un estrangulamiento legal. ¿Resultado?",
+  "o": [
+   "Victoria por sumisión del rival",
+   "Descalificación del rival",
+   "Prórroga",
+   "Se reanuda tras recuperarse"
+  ],
+  "a": 0,
+  "w": "Si pierde la conciencia por un accidente no proveniente de maniobra ilegal, el árbitro declara al oponente ganador por sumisión.",
+  "r": "Art. 31"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿En qué campeonatos NO puede el árbitro parar una sumisión cuando considera que el atrapado no puede escapar sin daño?",
+  "o": [
+   "Mundiales y continentales",
+   "Finales nacionales",
+   "Solo en U13",
+   "En ninguno"
+  ],
+  "a": 0,
+  "w": "Excepto en los campeonatos del Mundo y continentales, el árbitro central tiene plena autoridad para parar por seguridad.",
+  "r": "Art. 31 y 39"
+ },
+ {
+  "t": "Reinicios",
+  "q": "Salen del tapiz y la última posición asegurada 3 s era guardia cerrada. ¿Cómo se reinicia?",
+  "o": [
+   "Guardia cerrada en el centro",
+   "De pie en neutra",
+   "Guardia abierta",
+   "Media guardia"
+  ],
+  "a": 0,
+  "w": "La última posición asegurada durante 3 s determina la posición de reanudación.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Reinicios",
+  "q": "Salen del tapiz tras un derribo que no se mantuvo 3 s. ¿Cómo se reinicia?",
+  "o": [
+   "Posición neutra de pie en el centro",
+   "Guardia abierta",
+   "Control lateral",
+   "Lo decide el árbitro"
+  ],
+  "a": 0,
+  "w": "Si la última posición establecida fue de pie, se reanuda en posición neutra.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo golpea con el puño a Azul de forma intencionada. ¿Qué corresponde?",
+  "o": [
+   "Descalificación inmediata",
+   "1 amonestación",
+   "1 punto a Azul",
+   "Aviso verbal"
+  ],
+  "a": 0,
+  "w": "Puñetazos, patadas, rodillazos, codazos y cabezazos intencionados llevan a la descalificación inmediata.",
+  "r": "Art. 44 y apuntes del curso"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Azul mete intencionadamente los dedos en los ojos de Rojo. ¿Qué corresponde?",
+  "o": [
+   "Descalificación",
+   "1 amonestación",
+   "Aviso",
+   "2 puntos a Rojo"
+  ],
+  "a": 0,
+  "w": "Los ataques intencionados a los ojos y el fish hooking son descalificación. Los dedos estirados hacia la cara sin intención se quedan en 1 amonestación.",
+  "r": "Art. 44 y apuntes del curso"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo, atrapado en una sumisión real, ejecuta una técnica ilegal para evitar que Azul la complete. ¿Qué ocurre?",
+  "o": [
+   "Pierde el combate",
+   "1 amonestación y sigue",
+   "Aviso verbal",
+   "Se reinicia en el centro"
+  ],
+  "a": 0,
+  "w": "Una acción ilegal para evitar una sumisión da la victoria al rival. En tus apuntes figura entre las descalificaciones.",
+  "r": "Art. 44 y apuntes del curso"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "En U13 y U15, ¿qué llave de pierna se permite?",
+  "o": [
+   "Solo la llave recta de pie",
+   "Todas salvo el heel hook",
+   "Ninguna, sin excepción",
+   "Las llaves de rodilla"
+  ],
+  "a": 0,
+  "w": "Se permite la llave de pie recta. Las llaves de rodilla (kneebars) y los calf y bicep slicers están prohibidos.",
+  "r": "Art. 44 y apuntes del curso"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo derriba a Azul y lo deja boca abajo. Lo controla desde atrás con tres puntos de contacto pero no pasa a control lateral. ¿Puntúa el derribo según el curso?",
+  "o": [
+   "No, solo puntúa si pasa a control lateral",
+   "Sí, 2 puntos",
+   "Sí, 3 puntos",
+   "Solo 1 punto de ataque"
+  ],
+  "a": 0,
+  "w": "Según tus apuntes, el derribo que deja al rival boca abajo solo puntúa si pasa a control lateral, y los 3 s se cuentan desde el pasaje. El reglamento escrito admitía también el control desde atrás con tres puntos de contacto.",
+  "r": "Apuntes del curso · art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo anotó montada trasera y después pasa a montada total sin que Azul recupere guardia. ¿Puntúa la montada total?",
+  "o": [
+   "No, es regresivo",
+   "Sí, 4",
+   "Sí, 3",
+   "Sí, 1"
+  ],
+  "a": 0,
+  "w": "La progresión es lateral, total, trasera. Ir hacia atrás en esa escala no puntúa hasta que haya un reseteo.",
+  "r": "Art. 38 y apuntes del curso"
+ },
+ {
+  "t": "Puntuación",
+  "q": "¿Qué posiciones cuentan como control lateral de 3 puntos?",
+  "o": [
+   "Inmovilización lateral, norte-sur y rodilla en el estómago",
+   "Solo la inmovilización lateral",
+   "Lateral y media guardia",
+   "Lateral y montada total"
+  ],
+  "a": 0,
+  "w": "El control lateral incluye norte-sur y rodilla sobre el estómago o el pecho, siempre con 3 s de control.",
+  "r": "Art. 38 y apuntes del curso"
+ },
+ {
+  "t": "Pasividad",
+  "q": "¿Qué dice el árbitro antes de marcar una pasividad?",
+  "o": [
+   "Una orden verbal como «Rojo, acción» o «Azul, acción»",
+   "Nada, marca directamente",
+   "«Stop» y para el combate",
+   "«Zona»"
+  ],
+  "a": 0,
+  "w": "Primero estimula la acción con la orden verbal. Si no cambia, marca la pasividad con el puño cerrado y empieza el activity time de 15 s.",
+  "r": "Art. 41 y apuntes del curso"
+ },
+ {
+  "t": "Pasividad",
+  "q": "¿Se puede pedir challenge por un punto de pasividad?",
+  "o": [
+   "Sí, si la pasividad la declaró el cuerpo arbitral",
+   "No, nunca",
+   "Sí, también para reclamar una pasividad que no se marcó",
+   "Solo en la final"
+  ],
+  "a": 0,
+  "w": "El challenge sirve contra una pasividad ya declarada, no como herramienta para reclamar que se marque una.",
+  "r": "Art. 34 y apuntes del curso"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "¿Cuándo dice el árbitro «ZONA»?",
+  "o": [
+   "Cuando un luchador entra en la zona de pasividad, cerca del límite",
+   "Cuando alguien sale del tapiz",
+   "Al empezar el activity time",
+   "Al reiniciar el combate"
+  ],
+  "a": 0,
+  "w": "Avisa en voz alta cuando un luchador pone un pie en la zona naranja, para que vuelvan al centro sin parar la acción.",
+  "r": "Art. 42 y apuntes del curso"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cómo empieza el combate?",
+  "o": [
+   "Cada uno con un pie en el círculo central, al silbato del árbitro",
+   "Con los dos pies en el círculo central",
+   "Sentados en el centro",
+   "Cada uno en su esquina"
+  ],
+  "a": 0,
+  "w": "En posición neutra de pie ambos tienen un pie tocando el círculo central y esperan el silbato.",
+  "r": "Art. 30 y apuntes del curso"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Qué porcentaje mínimo del color asignado debe tener el rashguard?",
+  "o": [
+   "60%",
+   "40%",
+   "80%",
+   "100%"
+  ],
+  "a": 0,
+  "w": "Al menos un 60% del color asignado, rojo o azul. No se pueden combinar los dos.",
+  "r": "Art. 5 y apuntes del curso"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Durante el combate, el entrenador discute una decisión con el árbitro. ¿Qué corresponde?",
+  "o": [
+   "Tarjeta amarilla; solo puede dirigirse a su luchador",
+   "Nada",
+   "Se repite la acción",
+   "1 punto al rival"
+  ],
+  "a": 0,
+  "w": "Al entrenador le está prohibido influir en las decisiones. La vía para discrepar es el challenge, razonado.",
+  "r": "Art. 33 y 34"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo derriba a Azul, mantiene 3 s el control y termina en montada total. ¿Cuántos puntos suma?",
+  "o": [
+   "4",
+   "6 (2 + 4)",
+   "7",
+   "2"
+  ],
+  "a": 1,
+  "w": "Derribo (2) más montada total (4).",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo derriba a Azul y toma su espalda con control 3 s, con el pecho pegado y los talones entre los muslos. ¿Puntos?",
+  "o": [
+   "2",
+   "4",
+   "6 (2 + 4)",
+   "5"
+  ],
+  "a": 2,
+  "w": "Derribo (2) más montada trasera (4).",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo ya anotó control lateral. Sin reseteo, pasa a montada total y la mantiene 3 s. ¿Qué suma ahora?",
+  "o": [
+   "4 puntos más",
+   "1 punto más",
+   "Nada, ya puntuó una posición",
+   "3 puntos más"
+  ],
+  "a": 0,
+  "w": "La anotación es progresiva: tras el lateral puede sumar la total y después la trasera.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Azul barre desde la guardia y acaba en control lateral sobre Rojo, manteniéndolo 3 s. ¿Puntos para Azul?",
+  "o": [
+   "2",
+   "3",
+   "5 (2 + 3)",
+   "4"
+  ],
+  "a": 2,
+  "w": "Inversión (2) más posición dominante lateral (3).",
+  "r": "Art. 38, inversiones"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Azul barre a Rojo, pero Rojo recupera la posición de arriba antes de que pasen 3 s. ¿Puntos para Azul?",
+  "o": [
+   "Ninguno",
+   "2",
+   "1 de ataque",
+   "3"
+  ],
+  "a": 0,
+  "w": "La inversión solo puntúa si el control desde arriba se mantiene 3 s.",
+  "r": "Art. 38, inversiones"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Azul se sienta a guardia después de agarrar a Rojo, es decir, con contacto. Rojo se queda arriba con control 3 s. ¿Puntos para Rojo?",
+  "o": [
+   "2 por derribo",
+   "0",
+   "1",
+   "3"
+  ],
+  "a": 0,
+  "w": "Sentarse a guardia con contacto cuenta como derribo para quien se queda arriba. Sin contacto es pasividad.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Azul salta a guardia con una guillotina efectiva. Rojo se libera tras más de 3 s y se mantiene arriba con control 3 s. ¿Marcador?",
+  "o": [
+   "Rojo 2, Azul 1",
+   "Rojo 0, Azul 1",
+   "Rojo 2, Azul 0",
+   "Rojo 4, Azul 1"
+  ],
+  "a": 0,
+  "w": "Rojo suma 2 por derribo (los 3 s empiezan al liberarse) y Azul 1 de ataque por mantener la guillotina 3 s.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Azul salta a guardia con una guillotina y consigue someter a Rojo. ¿Qué se anota?",
+  "o": [
+   "Gana Azul por sumisión, sin puntos para Rojo",
+   "Azul 1 punto y Rojo 2",
+   "Rojo 2 por el derribo",
+   "Se repite la acción"
+  ],
+  "a": 0,
+  "w": "La sumisión termina el combate y Rojo no recibe los puntos del derribo.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo completa un derribo de amplitud y la acción sale del tapiz antes de los 3 s de control. ¿Puntos?",
+  "o": [
+   "1 de ataque",
+   "3",
+   "2",
+   "0"
+  ],
+  "a": 0,
+  "w": "Un derribo de amplitud sin 3 s de control, por volver a pie o salir del tapiz, da solo 1 punto de ataque.",
+  "r": "Art. 38, el ataque"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo mantiene a Azul montado 3 s, pero con su rodilla sobre el brazo de Azul justo en la línea de la axila. ¿Cuenta como montada total?",
+  "o": [
+   "No suma puntos de montada total",
+   "Sí, 4",
+   "Sí, 3",
+   "Solo 1 de ataque"
+  ],
+  "a": 0,
+  "w": "Con un brazo atrapado, la montada solo puntúa si la rodilla que lo atrapa no está sobre la línea de la axila.",
+  "r": "Art. 38, montada total"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo controla la espalda de Azul con body triangle y un brazo atrapado durante 3 s. ¿Puntos?",
+  "o": [
+   "4",
+   "3",
+   "2",
+   "5"
+  ],
+  "a": 0,
+  "w": "El body triangle se incluye como montada trasera: 4 puntos.",
+  "r": "Art. 38, montada trasera"
+ },
+ {
+  "t": "Puntuación",
+  "q": "¿Hacen falta ganchos (hooks) para puntuar la montada total?",
+  "o": [
+   "No, no son necesarios",
+   "Sí, siempre",
+   "Solo en Gi",
+   "Solo en la trasera"
+  ],
+  "a": 0,
+  "w": "El reglamento aclara que no son necesarios los ganchos para el control dominante en montada.",
+  "r": "Art. 38, montada total"
+ },
+ {
+  "t": "Puntuación",
+  "q": "¿Cómo debe estar la espalda del rival en el control lateral para que puntúe?",
+  "o": [
+   "Hacia el tapiz, a menos de 45°",
+   "Hacia el tapiz, a menos de 90°",
+   "De costado, a más de 45°",
+   "No importa el ángulo"
+  ],
+  "a": 0,
+  "w": "La espalda del rival debe mirar al tapiz en un ángulo inferior a 45° desde el suelo en el eje longitudinal.",
+  "r": "Art. 38, montada lateral"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Para que un derribo sea controlado, ¿con qué ángulo debe mantener el de arriba al rival, de espaldas o de costado al suelo?",
+  "o": [
+   "Menor de 90°",
+   "Menor de 45°",
+   "Mayor de 90°",
+   "Cualquiera"
+  ],
+  "a": 0,
+  "w": "Ángulo menor de 90° y contacto durante al menos 3 s.",
+  "r": "Art. 38, situaciones de control"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo aplica un armbar con riesgo real durante 2 s y Azul escapa. ¿Hay punto de ataque?",
+  "o": [
+   "No, hacen falta al menos 3 s",
+   "Sí, 1",
+   "Sí, 2",
+   "Solo si Azul palmea"
+  ],
+  "a": 0,
+  "w": "El ataque exige un peligro real de sumisión durante al menos 3 s y que el rival escape.",
+  "r": "Art. 38, el ataque"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Los dos luchadores salen de pie juntos del tapiz, sin técnica en curso. ¿Quién recibe el punto?",
+  "o": [
+   "El rival del que tocó primero la zona de protección",
+   "Nadie",
+   "Los dos, 1 punto",
+   "El que estaba atacando"
+  ],
+  "a": 0,
+  "w": "El árbitro determina quién tocó primero la zona de protección y da el punto a su oponente.",
+  "r": "Art. 42"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "En el suelo y sin acción técnica, una parte del cuerpo de Azul llega a la zona de protección. ¿Qué hace el árbitro?",
+  "o": [
+   "Para y reinicia en el centro en la posición correcta, sin punto",
+   "Da 1 punto a Rojo",
+   "Deja seguir la acción",
+   "Amonesta a Azul"
+  ],
+  "a": 0,
+  "w": "En suelo sin acción técnica se considera fuera de límites: se para y se reanuda en la posición de reinicio correcta.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Rojo inicia una proyección con un pie ya fuera del tapiz. ¿Qué hace el árbitro?",
+  "o": [
+   "Permite continuar la acción",
+   "Para y da 1 punto a Azul",
+   "Anula la proyección",
+   "Amonesta a Rojo"
+  ],
+  "a": 0,
+  "w": "Si la proyección o la sumisión se inició dentro del tapiz o con un pie fuera, el árbitro permite continuar.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Rojo levanta completamente a Azul del suelo, lo tiene controlado y sale del tapiz sin completar la acción. ¿Se penaliza a Rojo?",
+  "o": [
+   "No, el árbitro para sin penalizar al atacante",
+   "Sí, 1 punto a Azul",
+   "Sí, una C",
+   "Sí, y reinicio de pie"
+  ],
+  "a": 0,
+  "w": "Si levanta por completo al rival y lo tiene totalmente controlado, no se penaliza al atacante por salir.",
+  "r": "Art. 38"
+ },
+ {
+  "t": "Reinicios",
+  "q": "Salen del tapiz y la última posición asegurada 3 s era media guardia. ¿Cómo se reinicia?",
+  "o": [
+   "Media guardia en el centro",
+   "Guardia cerrada",
+   "Guardia abierta",
+   "De pie"
+  ],
+  "a": 0,
+  "w": "La última posición asegurada durante 3 s decide el reinicio.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Reinicios",
+  "q": "Salen del tapiz y la última posición asegurada no fue dominante, ni guardia cerrada, ni media guardia. ¿Reinicio?",
+  "o": [
+   "Guardia abierta",
+   "Guardia cerrada",
+   "De pie",
+   "Control lateral"
+  ],
+  "a": 0,
+  "w": "Es el caso que se reanuda en guardia abierta, con arriba quien estaba arriba.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Reinicios",
+  "q": "Rojo aseguró norte-sur durante 3 s y la acción sale del tapiz. ¿Cómo se reinicia?",
+  "o": [
+   "Montada lateral en el centro",
+   "Guardia abierta",
+   "De pie",
+   "Montada total"
+  ],
+  "a": 0,
+  "w": "Inmovilización lateral, norte-sur y rodilla en el pecho se reinician en montada lateral.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Reinicios",
+  "q": "Salen del tapiz tras 3 s de montada trasera. ¿Cómo se reinicia?",
+  "o": [
+   "Ambos sentados, con el pecho del atacante en la espalda del rival y el brazo conectado en control de brazo y cabeza",
+   "De pie en el centro",
+   "Guardia abierta",
+   "Control lateral"
+  ],
+  "a": 0,
+  "w": "La reanudación en montada trasera se hace sentados, con el control de brazo y cabeza, sin entrelazar los dedos.",
+  "r": "Art. 30"
+ },
+ {
+  "t": "Pasividad",
+  "q": "¿Cuál de estas conductas es pasividad?",
+  "o": [
+   "Agarrar al rival en guardia cerrada sin intentar ningún ataque",
+   "Intentar pasar la guardia",
+   "Atacar una sumisión",
+   "Buscar un derribo"
+  ],
+  "a": 0,
+  "w": "Neutralizar o impedir la acción sin intentar ataque ni avance es pasividad.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Azul empieza a luchar antes del silbato en una reanudación. ¿Qué es?",
+  "o": [
+   "Pasividad por inicio falso",
+   "Técnica ilegal",
+   "Nada",
+   "Descalificación"
+  ],
+  "a": 0,
+  "w": "El inicio falso figura entre los tipos de actitud pasiva.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Azul se coloca siempre cerca del borde para usar el fuera de límites y evitar que le puntúen. ¿Qué es?",
+  "o": [
+   "Pasividad",
+   "Una táctica legal",
+   "Técnica ilegal",
+   "Salida de límites"
+  ],
+  "a": 0,
+  "w": "Posicionarse constantemente cerca del borde con esa intención es pasividad.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "En el suelo, el que está arriba se levanta y no intenta posición dominante ni sumisión. ¿Qué es?",
+  "o": [
+   "Pasividad, por rehuir la lucha en el suelo",
+   "Un derribo",
+   "Nada",
+   "Una inversión"
+  ],
+  "a": 0,
+  "w": "Rehuir la lucha en pie o en suelo es pasividad.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Solo Rojo hace grappling activo y Azul bloquea y evita toda acción. ¿Qué ocurre?",
+  "o": [
+   "Azul se considera pasivo y se aplica el procedimiento de pasividad",
+   "Los dos son pasivos",
+   "Rojo es pasivo",
+   "Se reinicia de pie"
+  ],
+  "a": 0,
+  "w": "Si solo uno hace grappling activo, será recompensado, y el que bloquea se determina como pasivo.",
+  "r": "Art. 43"
+ },
+ {
+  "t": "Pasividad",
+  "q": "Azul retrasa el comienzo del combate hablando con su entrenador. ¿Qué es?",
+  "o": [
+   "Pasividad",
+   "Nada",
+   "Técnica ilegal",
+   "Incomparecencia"
+  ],
+  "a": 0,
+  "w": "Retrasar el comienzo comunicándose con el entrenador figura como pasividad.",
+  "r": "Art. 41"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "En Grappling-Gi, Rojo agarra el kimono del rival. ¿Qué corresponde?",
+  "o": [
+   "Nada, es legal",
+   "1 amonestación",
+   "Un aviso",
+   "Descalificación"
+  ],
+  "a": 0,
+  "w": "Los agarres a la vestimenta solo son ilegales cuando no es Grappling-Gi.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "En Grappling-Gi, Rojo estrangula a Azul con el cinturón. ¿Qué corresponde si no lo lesiona?",
+  "o": [
+   "1 amonestación y 1 punto al rival",
+   "Nada",
+   "Descalificación inmediata",
+   "2 puntos al rival"
+  ],
+  "a": 0,
+  "w": "Estrangular con el cinturón es una acción de 1 amonestación, o 4 si lesiona.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo aplica un can opener sin lesionar a Azul. ¿Qué corresponde?",
+  "o": [
+   "1 amonestación y 1 punto a Azul",
+   "Es legal",
+   "Descalificación",
+   "Aviso verbal"
+  ],
+  "a": 0,
+  "w": "Los neck cranks y las sumisiones que presionan la columna dan 1 amonestación, o 4 si lesionan.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo proyecta a Azul sin soltar una llave articular que ya tenía puesta, en una sola acción. ¿Qué corresponde sin lesión?",
+  "o": [
+   "1 amonestación y 1 punto a Azul",
+   "Nada",
+   "Descalificación",
+   "2 puntos a Rojo"
+  ],
+  "a": 0,
+  "w": "Combinar una llave articular con una proyección en la misma acción es una acción de 1 amonestación.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo retuerce un dedo de Azul para soltar un agarre. ¿Qué corresponde sin lesión?",
+  "o": [
+   "1 amonestación y 1 punto a Azul",
+   "Nada",
+   "Descalificación",
+   "Aviso"
+  ],
+  "a": 0,
+  "w": "La manipulación de pequeñas articulaciones es una acción de 1 amonestación, o 4 si lesiona.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Azul muerde a Rojo. ¿Qué corresponde?",
+  "o": [
+   "Descalificación",
+   "1 amonestación",
+   "Aviso",
+   "1 punto a Rojo"
+  ],
+  "a": 0,
+  "w": "Morder, tirar del pelo, la nariz o las orejas, o atacar la ingle de forma intencionada, lleva a la descalificación.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo sigue aplicando presión a la articulación después de que Azul palmeó y el árbitro mandó parar. ¿Qué corresponde?",
+  "o": [
+   "Descalificación",
+   "1 amonestación",
+   "Aviso",
+   "Nada"
+  ],
+  "a": 0,
+  "w": "Continuar la presión tras el tap y la orden de parar es rotura intencionada: descalificación.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Rojo ejecuta un back splash desde la posición de pie. ¿Qué corresponde?",
+  "o": [
+   "Descalificación",
+   "1 amonestación",
+   "Aviso",
+   "Nada"
+  ],
+  "a": 0,
+  "w": "Los back y front splashes desde la posición de pie llevan a la descalificación inmediata.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Acciones ilegales",
+  "q": "Azul finge una lesión para descansar. ¿Qué hace el árbitro?",
+  "o": [
+   "Para el combate, pide una amonestación para Azul y 1 punto para Rojo",
+   "Nada",
+   "Descalifica a Azul",
+   "Da 2 minutos de descanso"
+  ],
+  "a": 0,
+  "w": "El árbitro debe evitar que se descanse fingiendo lesiones: amonestación para el infractor y 1 punto para el rival.",
+  "r": "Art. 19 y 44"
+ },
+ {
+  "t": "Desempates",
+  "q": "Empate 4-4. Rojo anotó dos derribos y Azul una inversión y dos ataques. ¿Quién gana?",
+  "o": [
+   "Rojo, por tener más técnicas de 2 puntos",
+   "Azul, por más acciones",
+   "Prórroga",
+   "Azul, por la inversión"
+  ],
+  "a": 0,
+  "w": "Ambos tienen técnicas de 2 puntos, pero Rojo tiene dos y Azul una.",
+  "r": "Art. 31"
+ },
+ {
+  "t": "Desempates",
+  "q": "Empate 0-0 sin amonestaciones, con prórroga. ¿Quién tiene que someter?",
+  "o": [
+   "Se decide con una moneda",
+   "El rojo",
+   "El azul",
+   "El más joven"
+  ],
+  "a": 0,
+  "w": "Si nadie marcó un punto técnico, quién debe someter se decide lanzando una moneda.",
+  "r": "Art. 32"
+ },
+ {
+  "t": "Desempates",
+  "q": "¿Cuáles son las posiciones de inicio posibles de la prórroga?",
+  "o": [
+   "Montada trasera o armbar",
+   "Guardia cerrada o media guardia",
+   "De pie o sentados",
+   "Control lateral o norte-sur"
+  ],
+  "a": 0,
+  "w": "El competidor elige entre la reanudación en montada trasera y la reanudación en armbar.",
+  "r": "Art. 32"
+ },
+ {
+  "t": "Desempates",
+  "q": "Durante la prórroga Azul recibe una amonestación por pasividad. ¿Qué ocurre?",
+  "o": [
+   "Se cuenta pero no da punto, y puede llevar a la descalificación",
+   "Rojo suma 1 punto",
+   "No se cuenta",
+   "Termina la prórroga"
+  ],
+  "a": 0,
+  "w": "Las amonestaciones en la prórroga no puntúan, pero se cuentan.",
+  "r": "Art. 32"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "¿Quién avisa al árbitro de que hay 15 puntos de diferencia?",
+  "o": [
+   "El jefe de tapiz",
+   "El juez",
+   "El controlador",
+   "El cronometrador"
+  ],
+  "a": 0,
+  "w": "El jefe de tapiz lo señala y el árbitro declara el ganador tras consultar al equipo arbitral.",
+  "r": "Art. 40"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "Rojo gana en la prórroga. ¿Puntos de clasificación?",
+  "o": [
+   "2 a 0",
+   "3 a 0",
+   "3 a 1",
+   "5 a 0"
+  ],
+  "a": 0,
+  "w": "La victoria en prórroga da 2 puntos al ganador y 0 al perdedor.",
+  "r": "Art. 39"
+ },
+ {
+  "t": "Resultado y clasificación",
+  "q": "Rojo gana por sumisión. ¿Puntos de clasificación?",
+  "o": [
+   "5 a 0",
+   "3 a 0",
+   "4 a 0",
+   "3 a 1"
+  ],
+  "a": 0,
+  "w": "La sumisión da 5 puntos al ganador y 0 al perdedor.",
+  "r": "Art. 39"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Azul no responde a la llamada. ¿Qué ocurre tras la tercera, con 60 s entre cada una?",
+  "o": [
+   "Es eliminado y Rojo gana por incomparecencia",
+   "Se esperan 5 minutos más",
+   "Se sortea de nuevo",
+   "Pierde 2 puntos"
+  ],
+  "a": 0,
+  "w": "Tras la tercera llamada sin presentarse, se elimina al luchador y su rival gana por incomparecencia.",
+  "r": "Art. 25"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cuánto debe haber descansado como mínimo un competidor antes de volver a combatir?",
+  "o": [
+   "20 minutos",
+   "10 minutos",
+   "30 minutos",
+   "5 minutos"
+  ],
+  "a": 0,
+  "w": "No se le puede llamar sin 20 minutos de recuperación desde el final del combate anterior.",
+  "r": "Art. 25"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Tras revisar el vídeo, el controlador modifica la decisión del cuerpo arbitral. ¿Qué pasa con el challenge del luchador?",
+  "o": [
+   "Lo conserva y puede usarlo otra vez",
+   "Lo pierde",
+   "Pierde 2 puntos",
+   "Se anula el combate"
+  ],
+  "a": 0,
+  "w": "Si el controlador cambia la decisión inicial, el challenge puede usarse de nuevo.",
+  "r": "Art. 34"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cómo pide el entrenador un challenge?",
+  "o": [
+   "Lanzando la esponja de color o con el medio electrónico, desde su silla",
+   "Gritando al jefe de tapiz",
+   "Entrando al tapiz",
+   "Levantando la mano"
+  ],
+  "a": 0,
+  "w": "Debe pedirlo inmediatamente tras los puntos, desde su silla y solo con la esponja oficial o el medio electrónico.",
+  "r": "Art. 34"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "No se puede visualizar bien la acción por un fallo técnico. ¿Qué ocurre con el challenge?",
+  "o": [
+   "Se mantiene la decisión inicial y el entrenador conserva el challenge",
+   "Se pierde el challenge",
+   "Se repite la acción",
+   "Se da el punto a quien reclama"
+  ],
+  "a": 0,
+  "w": "Se mantiene como válida la decisión inicial y el entrenador no pierde el challenge.",
+  "r": "Art. 34"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Un entrenador recibe su segunda tarjeta amarilla en la competición, aunque no sea en el mismo combate. ¿Qué ocurre?",
+  "o": [
+   "Es eliminado de la competición",
+   "Nada",
+   "Su luchador pierde un punto",
+   "Solo se avisa a su federación"
+  ],
+  "a": 0,
+  "w": "Dos tarjetas amarillas durante la competición suponen la eliminación del entrenador.",
+  "r": "Art. 33"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cómo debe colocarse el árbitro respecto a los luchadores?",
+  "o": [
+   "Lejos cuando están de pie y cerca cuando están en el suelo",
+   "Siempre pegado a ellos",
+   "Siempre lejos",
+   "Detrás del jefe de tapiz"
+  ],
+  "a": 0,
+  "w": "No debe estar demasiado cerca en pie, pero sí cerca en suelo.",
+  "r": "Art. 19"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Qué subraya el juez en la planilla?",
+  "o": [
+   "El último punto técnico anotado, sin contar el punto por amonestación",
+   "El punto más alto",
+   "El primer punto",
+   "Las amonestaciones"
+  ],
+  "a": 0,
+  "w": "Ese punto puede determinar quién defiende en la prórroga.",
+  "r": "Art. 20"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "El jefe de tapiz ve una técnica ilegal que el árbitro no ha visto. ¿Qué hace?",
+  "o": [
+   "Levanta la mano del color del luchador en cuestión",
+   "Detiene el combate él mismo",
+   "Espera al final del combate",
+   "Lanza una esponja"
+  ],
+  "a": 0,
+  "w": "Está obligado a avisar levantando la mano del color del luchador, aunque el árbitro no haya pedido su opinión.",
+  "r": "Art. 21"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cómo indica el árbitro los puntos de una técnica?",
+  "o": [
+   "Con los dedos, levantando el brazo del color del luchador que anotó",
+   "Con una tarjeta",
+   "Diciendo el marcador en voz alta",
+   "Con el silbato"
+  ],
+  "a": 0,
+  "w": "Lleva un manguito rojo en la muñeca izquierda y azul en la derecha, y levanta el brazo del color del que anota.",
+  "r": "Art. 19"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Un luchador sufre una lesión visible sin sangre. ¿Cuánto tiempo tiene el médico?",
+  "o": [
+   "El necesario, sin límite de tiempo",
+   "4 minutos",
+   "2 minutos",
+   "1 minuto"
+  ],
+  "a": 0,
+  "w": "El límite de 4 minutos es para lesiones con sangre. En las visibles decide el médico sin límite.",
+  "r": "Art. 47"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "No hay médico oficial. ¿Cuánto puede suspender el árbitro el combate por lesión?",
+  "o": [
+   "Como máximo 2 minutos por combate",
+   "4 minutos",
+   "10 minutos",
+   "No puede suspenderlo"
+  ],
+  "a": 0,
+  "w": "Sin médico oficial, el árbitro puede parar hasta 2 minutos por combate, válidos para ambos luchadores.",
+  "r": "Art. 47"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Durante una interrupción por lesión, ¿qué puede hacer el luchador?",
+  "o": [
+   "Sentarse en su lado, sin consejos del entrenador, sin hablar y sin beber",
+   "Beber agua",
+   "Hablar con su entrenador",
+   "Ir a su esquina"
+  ],
+  "a": 0,
+  "w": "En las interrupciones no se reciben consejos, ni se habla con nadie ni se toman líquidos.",
+  "r": "Art. 28"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "Un luchador pierde el conocimiento por un trauma craneal. ¿Qué ocurre?",
+  "o": [
+   "Queda suspendido del resto de la competición y lo trata el equipo médico",
+   "Reanuda tras un minuto",
+   "Pierde 2 puntos",
+   "Se repite el combate"
+  ],
+  "a": 0,
+  "w": "Si pierde el conocimiento por trauma craneal queda suspendido del resto de la competición.",
+  "r": "Art. 31"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Quién forma el equipo arbitral de un tapiz?",
+  "o": [
+   "Jefe de tapiz, árbitro y juez",
+   "Dos árbitros y un juez",
+   "Árbitro y controlador",
+   "Tres árbitros"
+  ],
+  "a": 0,
+  "w": "Tres oficiales. El controlador es una figura aparte del campeonato.",
+  "r": "Art. 16"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Duración del combate en Veteranos?",
+  "o": [
+   "4 minutos",
+   "5 minutos",
+   "3 minutos",
+   "6 minutos"
+  ],
+  "a": 0,
+  "w": "U13, U15 y Veteranos: 4 minutos. U17, U20 y Sénior: 5.",
+  "r": "Art. 24"
+ }
+]

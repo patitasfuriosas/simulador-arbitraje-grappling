@@ -1,0 +1,86 @@
+{
+ "acciones": [
+  {
+   "accion": "Derribo con control 3 s",
+   "pts": "2"
+  },
+  {
+   "accion": "Derribo de amplitud (sobre la cadera)",
+   "pts": "3"
+  },
+  {
+   "accion": "Derribo rápido (en los 3 s tras el silbato)",
+   "pts": "+2"
+  },
+  {
+   "accion": "Inversión con control 3 s",
+   "pts": "2"
+  },
+  {
+   "accion": "Control lateral 3 s (cuerpo a menos de 45°)",
+   "pts": "3"
+  },
+  {
+   "accion": "Montada total 3 s",
+   "pts": "4"
+  },
+  {
+   "accion": "Montada trasera 3 s (incluye body triangle)",
+   "pts": "4"
+  },
+  {
+   "accion": "Ataque: sumisión real 3 s y el rival escapa",
+   "pts": "1"
+  },
+  {
+   "accion": "Salida de límites del rival",
+   "pts": "1"
+  },
+  {
+   "accion": "Cada amonestación (C) al rival",
+   "pts": "1"
+  },
+  {
+   "accion": "Challenge perdido",
+   "pts": "2 al rival"
+  },
+  {
+   "accion": "Parada brusca por lesión sin sangre",
+   "pts": "1 al rival"
+  }
+ ],
+ "notaControl": "**Control no es posición dominante.** Control: mantener al rival de espaldas o de costado, con ángulo menor de 90° y en contacto, durante 3 s. Se puede tener dentro de su guardia o media guardia y basta para puntuar un derribo o una inversión. Posición dominante: solo control lateral, montada total y montada trasera, que suman aparte.",
+ "clasificacion": [
+  {
+   "victoria": "Sumisión, descalificación, lesión",
+   "gana": "5",
+   "pierde": "0"
+  },
+  {
+   "victoria": "Superioridad técnica (15 pts)",
+   "gana": "4",
+   "pierde": "0 o 1"
+  },
+  {
+   "victoria": "4 amonestaciones",
+   "gana": "3",
+   "pierde": "0"
+  },
+  {
+   "victoria": "Incomparecencia",
+   "gana": "3",
+   "pierde": "0"
+  },
+  {
+   "victoria": "Decisión por puntos",
+   "gana": "3",
+   "pierde": "0 o 1"
+  },
+  {
+   "victoria": "Prórroga",
+   "gana": "2",
+   "pierde": "0"
+  }
+ ],
+ "notaClasificacion": "El perdedor suma 1 si llegó a puntuar. Desempate por puntos: 1) técnicas de mayor valor, 2) menos amonestaciones, 3) prórroga de 1 minuto solo sumisión."
+}

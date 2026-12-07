@@ -1,0 +1,13 @@
+- **Tiempo para corregir el uniforme:** 1 minuto en los arts. 5 y 19, 2 minutos en los arts. 39 y 44.
+- **Cuatro amonestaciones:** tus apuntes dicen «descalificación». El art. 41 también, pero los arts. 31 y 39 hablan de victoria por amonestaciones con 3 puntos de clasificación, frente a los 5 de la descalificación. No se confirmó cuántos suma el rival. La consola aplica 3-0.
+- **Referencias cruzadas erróneas:** el art. 38 remite al art. 46 para las acciones ilegales (son del 44), el art. 42 remite al art. 40 para pisar fuera (es el 38) y el art. 32 remite al art. 30 para las amonestaciones (están en el 41 y el 44).
+- **Derribo rápido en el desempate:** no se dice si cuenta como técnica de 2 puntos en el criterio de mayor valor (art. 31). La consola no lo cuenta aparte.
+- **Ataques de 1 punto en el desempate:** el ejemplo de 3-3 del art. 31 solo se resuelve por amonestaciones si los ataques no cuentan. La consola compara técnicas de 2 o más puntos.
+- **Victoria por criterios:** el art. 39 no da puntos de clasificación propios. La consola aplica los de decisión (3-0 o 3-1).
+- **Último punto técnico en prórroga:** solo se excluyen los puntos por amonestación. No se aclara si cuentan el challenge perdido (2) y la parada brusca por lesión (1). La consola no los cuenta.
+- **Slams:** tus apuntes los listan como descalificación. El reglamento escrito (art. 44) los castiga con 1 amonestación, o 4 si lesiona. El entrenador y la consola aplican descalificación según tus apuntes.
+- **Derribo que deja al rival boca abajo:** tus apuntes dicen que solo puntúa si pasa a control lateral, con los 3 s desde el pasaje. El reglamento escrito admitía control desde atrás con tres puntos de contacto. Se aplica tu apunte.
+- **«Todas las acciones se evalúan tras 3 s, excepto sumisión, salida de tapiz y gran amplitud»:** falta aclarar qué pasa con la gran amplitud. Según el art. 38 sin 3 s de control da solo 1 punto de ataque.
+- **Salida completa del tapiz:** tus apuntes dicen que se reinicia de pie en el centro. El art. 30 reinicia según la última posición asegurada 3 s, también en el suelo.
+- **Taps:** tus apuntes dicen «mínimo 2 o 3 taps». El reglamento dice al menos dos veces.
+- **Pantalón:** tus apuntes dicen color neutro (negro o blanco). El reglamento también admite el color asignado y el gris.

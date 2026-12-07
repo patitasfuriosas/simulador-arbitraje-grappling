@@ -1,0 +1,75 @@
+# Simulador de arbitraje Grappling
+
+Herramienta para preparar la certificación de arbitraje de Grappling (reglamento nacional FELODA/UWW, edición de noviembre 2025, Grappling y Grappling-Gi). Todo se ejecuta en el navegador y funciona en el móvil.
+
+Tiene tres partes:
+
+- **Consola de mesa:** marcador, reloj, planilla, activity time y cálculo del resultado (superioridad técnica, 4 amonestaciones, desempates, prórroga y puntos de clasificación). El modo *Combate simulado* describe lo que pasa en el tapiz sin decir qué decisión toca; tú anotas y luego compruebas con la solución.
+- **Entrenador de decisiones:** preguntas de opción múltiple, en orden aleatorio, por temas.
+- **Referencia y notas:** tablas de puntos, dudas abiertas del reglamento, apuntes del curso presencial y notas propias (se guardan en el navegador).
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev      # servidor local
+npm test         # pruebas del motor, el simulador y las preguntas
+npm run build    # genera dist/
+```
+
+## Estructura
+
+```
+src/
+  data/
+    preguntas.json     # preguntas del entrenador
+    puntos.json        # tablas de puntos y de clasificación
+    apuntes.json       # apuntes del curso, con su estado (Igual / Distinto / Aclarar / Aclarado)
+  content/
+    dudas.md           # dudas abiertas del reglamento (Markdown)
+  lib/
+    motor.js           # reglas: puntos, progresión, 15 puntos, 4 C, desempates, resultado
+    util.js, dom.js
+    simulador/
+      secuencias.js    # acciones del combate simulado (texto, puntos esperados, explicación)
+      escenarios.js    # tipos de combate (planes de secuencias)
+      generador.js     # genSim(): construye un combate coherente
+  scripts/             # interfaz: app.js (consola), entrenador.js, notas.js
+  components/, layouts/, pages/, styles/
+tests/                 # Vitest
+```
+
+## Cómo ampliar
+
+**Añadir una pregunta:** añade un objeto a `src/data/preguntas.json`.
+
+```json
+{"t":"Puntuación","q":"Texto de la situación","o":["Opción A","Opción B","Opción C"],"a":0,"w":"Explicación","r":"Art. 38"}
+```
+
+`a` es el índice de la opción correcta (se barajan al mostrarlas). `npm test` comprueba la estructura y que no haya preguntas repetidas.
+
+**Añadir una acción simulada:** añade un objeto a `src/lib/simulador/secuencias.js`.
+
+- `from`: dónde debe estar el combate (`stand`, `top`, `bottom`, `ground`, `any`).
+- `to`: dónde queda (`stand`, `A`, `O`, `keep`).
+- `aw`: lo que debe anotar el árbitro, p. ej. `[['A','T2'],['A','SIDE'],['*','RST']]`. `A` es quien protagoniza la acción y `O` el otro.
+- `txt`: narración. **Solo hechos**: no debe revelar la decisión (el test falla si aparecen palabras como «punto», «amonestación» o «árbitro»).
+- `why`: explicación que se muestra al comprobar.
+- `last: 1` marca una acción que termina el combate; `only: 1` la reserva a escenarios concretos.
+
+**Añadir un tipo de combate:** añade una entrada a `src/lib/simulador/escenarios.js` y su comprobación de resultado en `tests/simulador.test.js`.
+
+**Cambiar una regla:** `src/lib/motor.js` (tabla `ACT` y funciones `add`, `result`, `tiebreak`).
+
+## Publicar en GitHub Pages
+
+1. Crea el repositorio en GitHub y sube el proyecto a la rama `main`.
+2. En **Settings → Pages**, elige **Source: GitHub Actions**.
+3. Cada `git push` a `main` ejecuta las pruebas, compila y publica en `https://USUARIO.github.io/NOMBRE-DEL-REPO/`.
+
+Si usas un dominio propio o un repo `USUARIO.github.io`, ajusta `SITE` y `BASE_PATH` en `.github/workflows/deploy.yml`.
+
+## Reglas dudosas
+
+Las contradicciones del texto del reglamento y las diferencias con los apuntes del curso están en `src/content/dudas.md` y `src/data/apuntes.json`. Si el curso aclara algo, actualiza ahí el texto y el motor.

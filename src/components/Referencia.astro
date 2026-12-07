@@ -1,0 +1,37 @@
+---
+import puntos from '../data/puntos.json';
+import apuntes from '../data/apuntes.json';
+import {Content as Dudas} from '../content/dudas.md';
+---
+<section id="v-referencia" hidden>
+  <div class="two">
+    <div class="card"><h2>Puntos de acción</h2><div class="tw"><table>
+      <tr><th>Acción</th><th class="n">Pts</th></tr>
+      {puntos.acciones.map(r=>(<tr><td>{r.accion}</td><td class="n">{r.pts}</td></tr>))}
+    </table></div>
+    <p class="muted" style="margin-top:8px" set:html={puntos.notaControl.replace(/\*\*(.*?)\*\*/,'<b>$1</b>')}></p></div>
+    <div class="card"><h2>Puntos de clasificación</h2><div class="tw"><table>
+      <tr><th>Victoria</th><th class="n">Gana</th><th class="n">Pierde</th></tr>
+      {puntos.clasificacion.map(r=>(<tr><td>{r.victoria}</td><td class="n">{r.gana}</td><td class="n">{r.pierde}</td></tr>))}
+    </table></div>
+    <p class="muted" style="margin-top:8px">{puntos.notaClasificacion}</p></div>
+  </div>
+  <div class="card"><h2>Dudas detectadas en el texto del reglamento</h2>
+    <p class="muted">Puntos donde el documento se contradice o no aclara algo. Útiles para preguntar en el seminario. La consola aplica la opción indicada.</p>
+    <div class="dl"><Dudas /></div>
+  </div>
+  <div class="card"><h2>Apuntes del curso presencial</h2>
+    <p class="muted">Transcritos de tus fotos y comparados con el reglamento escrito. <b>Igual</b>: coincide. <b>Distinto</b>: contradice el reglamento y se ha aplicado tu apunte. <b>Aclarar</b>: no está claro y se anota como duda.</p>
+    <div class="tw"><table>
+      <tr><th>Apunte</th><th>Estado</th></tr>
+      {apuntes.map(r=>(<tr><td set:html={r.apunte.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}></td><td><span class="pill">{r.estado}</span>{r.comentario?' '+r.comentario:''}</td></tr>))}
+    </table></div>
+  </div>
+  <div class="card"><h2>Mis notas del seminario</h2>
+    <p class="muted">Apunta aquí los cambios o aclaraciones que te den. Se guardan solo en este navegador.</p>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="n-title" placeholder="Tema (por ejemplo: derribo rápido)" aria-label="Tema de la nota"></div>
+    <textarea id="n-body" placeholder="Qué dijeron exactamente" aria-label="Texto de la nota"></textarea>
+    <div class="row" style="margin:8px 0 12px"><button class="btn pri" id="n-add">Añadir nota</button></div>
+    <div id="n-list"></div>
+  </div>
+</section>

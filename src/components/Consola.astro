@@ -1,0 +1,33 @@
+---
+import SCEN from '../lib/simulador/escenarios.js';
+---
+<section id="v-consola">
+  <div class="card row">
+    <div class="seg" role="group" aria-label="Modo">
+      <button id="m-free" aria-pressed="true">Libre</button>
+      <button id="m-sim" aria-pressed="false">Combate simulado</button>
+    </div>
+    <label for="dur" class="muted">Duración</label>
+    <select id="dur"><option value="300">5:00 (U17, U20, Sénior)</option><option value="240">4:00 (U13, U15, Veteranos)</option></select>
+    <label for="scen" class="muted">Tipo de combate</label><select id="scen"><option value="">Aleatorio</option>{Object.entries(SCEN).map(([k,v])=>(<option value={k}>{v.label}</option>))}</select>
+    <button class="btn" id="b-new">Nuevo combate</button>
+    <button class="btn" id="b-undo">Deshacer último</button>
+  </div>
+  <div id="simbox" class="card" hidden></div>
+  <div class="board" aria-label="Marcador">
+    <div class="side r"><div class="nm">ROJO</div><div class="pts" id="p-R">0</div><div class="cs"><span>Amonest.</span><span id="c-R"></span></div></div>
+    <div class="mid">
+      <div class="clock" id="clock">5:00</div>
+      <div class="act" id="act"></div>
+      <div class="row" style="justify-content:center" id="clk-btns">
+        <button class="btn sm" id="b-run">Iniciar</button>
+        <button class="btn sm" id="b-act-cancel" hidden>Activo: cancelar</button>
+      </div>
+    </div>
+    <div class="side b"><div class="nm">AZUL</div><div class="pts" id="p-B">0</div><div class="cs"><span>Amonest.</span><span id="c-B"></span></div></div>
+  </div>
+  <div class="cols" id="cols"></div>
+  <div class="row" style="margin-bottom:14px"><button class="btn" id="b-rst" title="La guardia (salvo media guardia) se recupera, hay inversión o ambos están de pie 3 s">Reseteo de posiciones dominantes</button><span class="muted">Se aplica solo tras recuperar guardia (no media), inversión o 3 s de pie. Derribo e inversión resetean solos.</span></div>
+  <div id="resbox"></div>
+  <div class="card"><h2>Planilla del juez</h2><div class="tw" id="logbox"></div></div>
+</section>
