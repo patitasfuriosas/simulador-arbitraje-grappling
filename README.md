@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Simulador de arbitraje Grappling
 
 Herramienta para preparar la certificación de arbitraje de Grappling (reglamento nacional FELODA/UWW, edición de noviembre 2025, Grappling y Grappling-Gi). Todo se ejecuta en el navegador y funciona en el móvil.
@@ -73,3 +74,6 @@ Si usas un dominio propio o un repo `USUARIO.github.io`, ajusta `SITE` y `BASE_P
 ## Reglas dudosas
 
 Las contradicciones del texto del reglamento y las diferencias con los apuntes del curso están en `src/content/dudas.md` y `src/data/apuntes.json`. Si el curso aclara algo, actualiza ahí el texto y el motor.
+=======
+# simulador-arbitraje-grappling
+>>>>>>> de693585234c9cf3c6339734676eb3806ee931c8
