@@ -34,15 +34,16 @@ export function score(s){
  });
  return r;
 }
-export function add(s,who,code){
+export function add(s,who,code,opt){
  if(s.end)return {ok:false,msg:'El combate ya terminó.'};
  var d=ACT[code];
  if(d.level){
-  if(s.lvl[who]>=d.level)return {ok:false,msg:'No puntúa: '+NAMES[who]+' ya anotó esa posición dominante u otra superior desde el último reseteo (anotación progresiva).'};
+  if(s.lvl[who]>=d.level)return {ok:false,msg:'No puntúa: '+NAMES[who]+' ya anotó esa posición dominante u otra superior desde el último reseteo (anotación progresiva). Si hubo recuperación de guardia, inversión o 3 s de pie, pulsa antes «Reseteo de posiciones».'};
   s.lvl[who]=d.level;
  }
  if(d.rst||code==='T2'||code==='T3'||code==='REV')s.lvl={R:0,B:0};
  var e={id:++s.seq,t:s.remaining,who:who,code:code,to:d.rst||d.end?null:(d.pen?opp(who):who),pts:d.pts,C:d.C||0,tech:!(d.pen||d.rst||d.end)};
+ if(opt&&opt.auto)e.auto=true;
  s.ev.push(e);
  if(d.end){s.end={method:d.end,winner:who};return {ok:true,e:e}}
  var sc=score(s);
@@ -52,11 +53,12 @@ export function add(s,who,code){
  return {ok:true,e:e};
 }
 export function undo(s){
- if(!s.ev.length)return;
- var evs=s.ev.slice(0,-1).map(function(e){return {who:e.who,code:e.code,t:e.t}});
+ var k=-1;for(var i=s.ev.length-1;i>=0;i--){if(!s.ev[i].auto){k=i;break}}
+ if(k<0)return;
+ var evs=s.ev.slice(0,k).map(function(e){return {who:e.who,code:e.code,t:e.t,auto:e.auto}});
  var rem=s.remaining;
  s.ev=[];s.lvl={R:0,B:0};s.end=null;s.seq=0;s.act=null;
- evs.forEach(function(x){s.remaining=x.t;add(s,x.who,x.code)});
+ evs.forEach(function(x){s.remaining=x.t;add(s,x.who,x.code,{auto:x.auto})});
  s.remaining=rem;
 }
 export function tiebreak(sc){

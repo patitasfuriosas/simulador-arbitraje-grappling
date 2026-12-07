@@ -73,3 +73,37 @@ describe('resultado y desempates',()=>{
     expect(tiebreak(sc).winner).toBe('R');
   });
 });
+
+describe('reseteo automático (combate simulado)',()=>{
+  it('un reseteo automático permite anotar de nuevo el control lateral',()=>{
+    const s=newState(300);
+    add(s,'R','SIDE');
+    expect(add(s,'R','SIDE').ok).toBe(false);
+    add(s,'R','RST',{auto:true});
+    expect(add(s,'R','SIDE').ok).toBe(true);
+  });
+  it('el mensaje de bloqueo recuerda que hay que pulsar el reseteo',()=>{
+    const s=newState(300);add(s,'R','SIDE');
+    expect(add(s,'R','SIDE').msg).toMatch(/Reseteo/);
+  });
+  it('deshacer quita la última acción del usuario y los reseteos automáticos posteriores',()=>{
+    const s=newState(300);
+    add(s,'R','T2');add(s,'R','SIDE');
+    add(s,'R','RST',{auto:true});
+    undo(s);
+    expect(s.ev.map(e=>e.code)).toEqual(['T2']);
+    expect(add(s,'R','SIDE').ok).toBe(true);
+  });
+  it('deshacer conserva los reseteos automáticos anteriores',()=>{
+    const s=newState(300);
+    add(s,'R','SIDE');add(s,'R','RST',{auto:true});add(s,'R','SIDE');
+    undo(s);
+    expect(s.ev.map(e=>e.code)).toEqual(['SIDE','RST']);
+    expect(s.ev[1].auto).toBe(true);
+    expect(add(s,'R','SIDE').ok).toBe(true);
+  });
+  it('deshacer sin acciones del usuario no hace nada',()=>{
+    const s=newState(300);add(s,'R','RST',{auto:true});undo(s);
+    expect(s.ev.length).toBe(1);
+  });
+});

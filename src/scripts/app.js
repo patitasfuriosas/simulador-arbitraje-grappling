@@ -43,10 +43,10 @@ function renderLog(){
  var rows='';
  S.ev.forEach(function(e){
   if(e.to)run[e.to]+=e.pts;
-  var d=ACT[e.code],txt=esc(d.lab);
+  var d=ACT[e.code],txt=esc(d.lab)+(e.auto?' (automático)':'');
   if(d.pen)txt+=(d.C?' (C)':'')+' · +'+d.pts+' '+NAMES[opp(e.who)];
   else if(d.pts&&e.to)txt+=' · +'+d.pts;
-  rows+='<tr'+(e.id===lastId?' class="last"':'')+'><td class="n">'+fmt(e.t)+'</td><td><span class="chip '+e.who+'">'+NAMES[e.who]+'</span></td><td>'+txt+'</td><td class="n">'+run.R+' - '+run.B+'</td></tr>';
+  rows+='<tr'+(e.id===lastId?' class="last"':'')+'><td class="n">'+fmt(e.t)+'</td><td>'+(d.rst?'<span class="muted">—</span>':'<span class="chip '+e.who+'">'+NAMES[e.who]+'</span>')+'</td><td>'+txt+'</td><td class="n">'+run.R+' - '+run.B+'</td></tr>';
  });
  $('#logbox').innerHTML=S.ev.length?'<table><tr><th class="n">Tiempo</th><th>Competidor</th><th>Acción</th><th class="n">Rojo - Azul</th></tr>'+rows+'</table><p class="muted" style="margin-top:8px">La fila marcada es el último punto técnico. Quien lo anotó defiende en la prórroga.</p>':'<p class="muted">Sin acciones todavía. Anota con los botones de cada competidor.</p>';
 }
@@ -181,7 +181,9 @@ $('#m-free').addEventListener('click',function(){setMode('free')});
 $('#m-sim').addEventListener('click',function(){setMode('sim')});
 $('#simbox').addEventListener('click',function(e){
  var id=e.target.id;
- if(id==='s-next'){var sm=S.sim;sm.idx++;S.remaining=sm.items[sm.idx].t;render()}
+ if(id==='s-next'){var sm=S.sim,prev=sm.items[sm.idx];
+  if(prev&&!S.end&&prev.aw.some(function(x){return x.who==='*'}))add(S,'R','RST',{auto:true});
+  sm.idx++;S.remaining=sm.items[sm.idx].t;render()}
  else if(id==='s-check'){S.remaining=0;S.running=false;S.sim.checked=true;render()}
  else if(id==='s-again')startSim();
 });
