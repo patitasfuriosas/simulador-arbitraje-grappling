@@ -19,3 +19,14 @@ describe('versus',function(){
     expect(resumen({preguntas:0,aciertos:0,sesiones:0,seq_total:0,seq_ok:0}).pct).toBeNull();
   });
 });
+
+import {colorear} from '../src/lib/util.js';
+describe('colorear',function(){
+  it('resalta palabras completas Rojo y Azul',function(){
+    var r=colorear('Rojo derriba a Azul. El azul resiste, rojos no.');
+    expect(r).toContain('<span class="cn cr">Rojo</span>');
+    expect(r.match(/cn cb/g).length).toBe(2);
+    expect(r).not.toContain('>rojos<');
+    expect(colorear('Azulejo y Rojizo')).toBe('Azulejo y Rojizo');
+  });
+});

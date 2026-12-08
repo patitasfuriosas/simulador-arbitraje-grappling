@@ -187,3 +187,8 @@ textarea{min-height:90px;resize:vertical}
 .vs-row small{display:block;font:11px var(--f-body);font-weight:400}
 .vs-row .w{color:var(--ink)}.vs-row .va.w{box-shadow:inset 3px 0 var(--red);padding-left:6px}.vs-row .vb.w{box-shadow:inset -3px 0 var(--blue);padding-right:6px}
 .vs-row .vm{text-align:center}
+
+/* Rojo/Azul resaltados en los textos del simulador */
+.cn{font-weight:700;border-radius:4px;padding:0 4px;white-space:nowrap}
+.cn.cr{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.cn.cb{color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent)}

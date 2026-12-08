@@ -1,5 +1,5 @@
 import {$,toast} from '../lib/dom.js';
-import {NAMES,opp,fmt,esc} from '../lib/util.js';
+import {NAMES,opp,fmt,esc,colorear} from '../lib/util.js';
 import {ACT,newState,score,add,undo,result} from '../lib/motor.js';
 import {genSim} from '../lib/simulador/generador.js';
 import {clasificar} from '../lib/simulador/comparar.js';
@@ -82,7 +82,7 @@ function renderSim(){
  box.hidden=false;
  var sm=S.sim,h='<h2>Combate simulado · '+esc(sm.title)+'</h2><p class="muted">Solo se describe lo que pasa en el tapiz. Decide como equipo arbitral si hay que puntuar, sancionar o no hacer nada, y anótalo en la consola. Algunas acciones no puntúan. El reloj no corre en este modo. Tú decides cuándo iniciar el activity time pulsando su botón; la descripción te dirá después si el competidor reaccionó o no en esos 15 s. Pulsa Comprobar al final. Duración '+fmt(S.limit)+', '+sm.items.length+' secuencias.</p>';
  if(!sm.checked)h+='<div class="evlist" id="evlist">';
- for(var i=0;i<=sm.idx&&!sm.checked;i++){var it=sm.items[i];h+='<div class="ev'+(i===sm.idx?' new':'')+'"><span class="t">'+fmt(it.t)+'</span>'+esc(it.text)+'</div>'}
+ for(var i=0;i<=sm.idx&&!sm.checked;i++){var it=sm.items[i];h+='<div class="ev'+(i===sm.idx?' new':'')+'"><span class="t">'+fmt(it.t)+'</span>'+colorear(esc(it.text))+'</div>'}
  if(!sm.checked)h+='</div>';
  if(!sm.checked){h+='<div class="simbar">';
   if(sm.stopIdx!=null)h+='<p class="muted">Has dado el combate por terminado, así que no se muestran más acciones.</p><button class="btn pri" id="s-check">Comprobar mi planilla</button>';
@@ -128,15 +128,15 @@ function compareHtml(){
    if(!r.done.length&&r.expected.length)det.push('No anotaste nada.');
   }
   var a=it.aw.filter(function(x){return x.who!=='*'}).map(function(x){var d=ACT[x.code];return NAMES[x.who]+': '+d.lab+(d.pen?' (a '+NAMES[x.who]+', puntos al rival)':'')});
-  rows+='<div class="ev '+st+'"><span class="t">'+fmt(it.t)+'</span>'+esc(it.text)+'<span class="st">'+esc(msg+(det.length?' '+det.join(' '):''))+'</span><span class="muted">Solución: '+(a.length?esc(a.join(' + ')):'sin puntos')+'. '+esc(it.why)+'</span></div>';
+  rows+='<div class="ev '+st+'"><span class="t">'+fmt(it.t)+'</span>'+colorear(esc(it.text))+'<span class="st">'+colorear(esc(msg+(det.length?' '+det.join(' '):'')))+'</span><span class="muted">Solución: '+(a.length?colorear(esc(a.join(' + '))):'sin puntos')+'. '+colorear(esc(it.why))+'</span></div>';
  });
  var h='<h3>Resultado de la comprobación</h3>';
  h+='<div class="tally"><span class="t-ok">✓ '+cl.ok+' correctas</span><span class="t-part">! '+cl.part+' incompletas</span><span class="t-bad">✗ '+cl.bad+' con fallo</span></div>';
  var re=result(exp),ru=result(S);
  var desc=function(r){return !r?'sin resultado':(r.pending?'empate, prórroga (defiende '+(r.defender?NAMES[r.defender]:'quien decida la moneda')+')':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')};
  var expEndT=exp.end?exp.ev[exp.ev.length-1].t:null;
- if(cut!==null&&!(exp.end&&expEndT>=cut))h+='<p><b>Diste el combate por terminado a las '+fmt(cut)+'</b> ('+esc(desc(ru))+'), pero en ese momento el combate seguía en curso. Al final del combate completo el resultado era: <b>'+esc(desc(re))+'</b>. Las acciones que no llegaste a ver no se cuentan como falladas.</p>';
- else h+='<p>Resultado esperado: <b>'+esc(desc(re))+'</b>. El tuyo: <b>'+esc(desc(ru))+'</b>.</p>';
+ if(cut!==null&&!(exp.end&&expEndT>=cut))h+='<p><b>Diste el combate por terminado a las '+fmt(cut)+'</b> ('+colorear(esc(desc(ru)))+'), pero en ese momento el combate seguía en curso. Al final del combate completo el resultado era: <b>'+colorear(esc(desc(re)))+'</b>. Las acciones que no llegaste a ver no se cuentan como falladas.</p>';
+ else h+='<p>Resultado esperado: <b>'+colorear(esc(desc(re)))+'</b>. El tuyo: <b>'+colorear(esc(desc(ru)))+'</b>.</p>';
  h+='<h3 style="margin-top:12px">Secuencia a secuencia</h3>'+rows;
  h+='<button class="btn pri" id="s-again">Generar otro combate</button>';
  return h;

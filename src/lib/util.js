@@ -16,3 +16,10 @@ export function uuid(){
   if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)});
 }
+
+/* Resalta Rojo/Azul con su color en un texto ya escapado (esc). Solo palabras completas. */
+export function colorear(h){
+  return String(h).replace(/(^|[^\wÀ-ÿ])(Rojo|Azul|rojo|azul)(?![\wÀ-ÿ])/g,function(m,pre,w){
+    return pre+'<span class="cn '+(w.toLowerCase()==='rojo'?'cr':'cb')+'">'+w+'</span>';
+  });
+}
