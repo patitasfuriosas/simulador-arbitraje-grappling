@@ -35,14 +35,19 @@ function programarSync(){
   if(!usuario||!nube)return;
   clearTimeout(timer);timer=setTimeout(function(){sync(true)},3000);
 }
+var fallo=false,reintentos=0,estadoTxt='';
 async function sync(silencioso){
   if(ocupado||!nube||!usuario)return;
   ocupado=true;estado('Sincronizando…');
-  try{var r=await nube.sincronizar();estado('Sincronizado'+(r.subidas?' · '+r.subidas+' subidas':'')+(r.bajadas?' · '+r.bajadas+' descargadas':'')+'.');pintar()}
-  catch(e){estado('No se pudo sincronizar: '+e.message+(silencioso?' Se reintentará.':''))}
+  try{var r=await nube.sincronizar();fallo=false;reintentos=0;
+    estado('Todo sincronizado'+(r.subidas?' · '+r.subidas+' subidas':'')+(r.bajadas?' · '+r.bajadas+' descargadas':'')+'.');pintar()}
+  catch(e){fallo=true;
+    /* reintento automático con espera creciente (30 s, 60 s, 120 s…) hasta 5 veces; también al volver la conexión */
+    if(reintentos<5){clearTimeout(timer);timer=setTimeout(function(){sync(true)},30000*Math.pow(2,reintentos++))}
+    estado('No se pudo sincronizar: '+e.message+' Se reintentará automáticamente.');pintarCuenta()}
   ocupado=false;
 }
-function estado(t){var e=$('#p-cuenta-estado');if(e)e.textContent=t}
+function estado(t){estadoTxt=t;var e=$('#p-cuenta-estado');if(e)e.textContent=t}
 function msg(t){$('#p-msg').textContent=t||''}
 
 export function contexto(){return {nube:nube,usuario:usuario}}
@@ -82,7 +87,7 @@ function pintarCuenta(){
   var c=$('#p-cuenta');
   if(!nube||!nube.configurada()){c.innerHTML='<p class="muted">La copia en la nube no está configurada: falta la URL de Supabase. Crea un archivo <code>.env</code> en la raíz del proyecto con <code>PUBLIC_SUPABASE_URL=https://TU-PROYECTO.supabase.co</code> y reinicia <code>npm run dev</code>.</p>';return}
   if(usuario){
-    c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>.</p><div class="row"><button class="btn pri" id="p-sync">Sincronizar ahora</button><button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado"></p>';
+    c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>. Tus datos se guardan en la nube automáticamente.</p><div class="row">'+(fallo?'<button class="btn pri" id="p-sync">Reintentar ahora</button>':'')+'<button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado">'+esc(estadoTxt)+'</p>';
   }else{
     var reg=modoCuenta==='registro';
     c.innerHTML='<div class="seg" role="group" aria-label="Acceso"><button id="p-m-entrar" aria-pressed="'+(!reg)+'">Entrar</button><button id="p-m-reg" aria-pressed="'+reg+'">Crear cuenta</button></div>'+
@@ -136,7 +141,7 @@ export function initPerfil(){
       try{await nube.recuperar(e1);estado('Te hemos enviado un email para restablecer la contraseña.')}catch(err){estado(err.message)}
       return;
     }
-    if(id==='p-sync')sync(false);
+    if(id==='p-sync'){reintentos=0;sync(false)}
     if(id==='p-salir'){try{await nube.salir()}catch(err){}usuario=null;pintarCuenta();estado('Sesión cerrada.')}
   });
   $('#p-cuenta').addEventListener('submit',async function(e){
@@ -157,6 +162,10 @@ export function initPerfil(){
   });
   document.querySelector('#tabs').addEventListener('click',function(e){if(e.target.closest('.tab')&&e.target.closest('.tab').dataset.v==='perfil')setTimeout(pintar,0)});
   window.addEventListener('hashchange',function(){if(location.hash==='#perfil')pintar()});
+
+  /* Sincronización automática: al volver la conexión y al salir de la pestaña */
+  window.addEventListener('online',function(){if(usuario){reintentos=0;sync(true)}});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&usuario&&nube.pendiente&&nube.pendiente())sync(true)});
 
   /* Recuperar sesión al abrir (también al volver del enlace mágico) */
   if(nube.configurada()){

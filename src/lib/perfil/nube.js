@@ -18,6 +18,7 @@ export function crearNube(opts){
 
   return {
     configurada:function(){return !!(url&&key)},
+    pendiente:function(){var d=store.pendientes(),p=store.perfil();return d.attempts.length+d.sessions.length>0||p.nameDirty||p.avatarDirty},
     async usuario(){
       var c=await cliente();var r=await c.auth.getSession();
       return r.data&&r.data.session?r.data.session.user:null;
