@@ -144,3 +144,19 @@ textarea{min-height:90px;resize:vertical}
  .two{grid-template-columns:1fr}
  table{font-size:13px}th,td{padding:5px 6px}
 }
+
+/* ---------- Perfil ---------- */
+.perfil-cab{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.avatar-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;font:600 40px var(--f-body);color:var(--muted)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.perfil-datos{flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px}
+.perfil-datos input,#p-cuenta input{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;min-width:0;width:100%;max-width:340px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}
+.kpi{background:var(--soft);border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font:600 22px var(--f-mono)}.kpi span{font-size:12px;color:var(--muted)}
+.barra{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.barra .bt{background:var(--soft);border-radius:4px;height:10px;overflow:hidden}
+.barra .bt i{display:block;height:100%}
+.barra i.g{background:var(--ok)}.barra i.a{background:var(--warn)}.barra i.r{background:var(--red)}
+.barra .bn{font:12px var(--f-mono);color:var(--muted);white-space:nowrap}

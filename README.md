@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Simulador de arbitraje Grappling
 
 Herramienta para preparar la certificación de arbitraje de Grappling (reglamento nacional FELODA/UWW, edición de noviembre 2025, Grappling y Grappling-Gi). Todo se ejecuta en el navegador y funciona en el móvil.
@@ -63,6 +62,18 @@ tests/                 # Vitest
 
 **Cambiar una regla:** `src/lib/motor.js` (tabla `ACT` y funciones `add`, `result`, `tiebreak`).
 
+## Perfil de entrenador (opcional, con Supabase)
+
+La pestaña **Perfil** guarda nombre, foto y estadísticas (aciertos por tema, secuencias del simulador, racha) en el navegador. Con una cuenta se copian además a Supabase, esquema `trainer`, y se recuperan en otros dispositivos.
+
+1. En Supabase, SQL Editor: ejecuta `supabase/01_esquema_trainer.sql` y después `supabase/02_foto_perfil.sql`.
+2. Settings > API > *Exposed schemas*: añade `trainer`.
+3. Authentication > URL Configuration: añade la URL de GitHub Pages en *Redirect URLs*. El inicio de sesión es por enlace al email.
+4. En GitHub: Settings > Secrets and variables > Actions > *Variables*: crea `PUBLIC_SUPABASE_URL` con la URL del proyecto (`https://xxxx.supabase.co`).
+5. En local, copia `.env.example` a `.env`.
+
+La clave *publishable* va en el código y es pública por diseño; los datos los protege RLS (cada usuario solo ve sus filas y su carpeta de fotos). No pongas nunca la clave `service_role` ni la contraseña de la base de datos en el repositorio.
+
 ## Publicar en GitHub Pages
 
 1. Crea el repositorio en GitHub y sube el proyecto a la rama `main`.
@@ -74,6 +85,3 @@ Si usas un dominio propio o un repo `USUARIO.github.io`, ajusta `SITE` y `BASE_P
 ## Reglas dudosas
 
 Las contradicciones del texto del reglamento y las diferencias con los apuntes del curso están en `src/content/dudas.md` y `src/data/apuntes.json`. Si el curso aclara algo, actualiza ahí el texto y el motor.
-=======
-# simulador-arbitraje-grappling
->>>>>>> de693585234c9cf3c6339734676eb3806ee931c8

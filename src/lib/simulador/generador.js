@@ -76,9 +76,9 @@ export function genSim(limit,key){
   var aw=pk.r.aw.map(function(a){return {who:a[0]==='A'?actor:(a[0]==='O'?other:'*'),code:a[1]}});
   exp.remaining=t;
   aw.forEach(function(a){if(!exp.end)add(exp,a.who==='*'?'R':a.who,a.code)});
-  items.push({t:t,text:rep(pk.bridge+pk.r.txt),why:rep(pk.r.why),aw:aw,at:!!pk.q.at,atStart:!!pk.q.atStart,atEnd:!!(pk.q.id==='BLOCKSTAY'||pk.q.id==='BLOCKREACT')});
+  items.push({id:pk.q.id,t:t,text:rep(pk.bridge+pk.r.txt),why:rep(pk.r.why),aw:aw,at:!!pk.q.at,atStart:!!pk.q.atStart,atEnd:!!(pk.q.id==='BLOCKSTAY'||pk.q.id==='BLOCKREACT')});
   if(exp.end)break;
  }
  if(!exp.end)exp.remaining=0;
- return {items:items,idx:-1,exp:exp,checked:false,title:scen?scen.label:'Aleatorio'};
+ return {items:items,idx:-1,exp:exp,checked:false,title:scen?scen.label:'Aleatorio',scenId:(scen&&key)||'random'};
 }

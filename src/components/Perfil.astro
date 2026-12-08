@@ -1,0 +1,43 @@
+---
+---
+<section id="v-perfil" hidden>
+  <div class="card perfil-cab">
+    <div class="avatar-wrap">
+      <div class="avatar" id="p-avatar" aria-label="Foto de perfil"><span id="p-ini">?</span></div>
+      <label class="btn sm" for="p-foto">Cambiar foto</label>
+      <input type="file" id="p-foto" accept="image/jpeg,image/png,image/webp" hidden />
+      <button class="btn sm" id="p-foto-del" hidden>Quitar</button>
+    </div>
+    <div class="perfil-datos">
+      <label for="p-nombre" class="muted">Nombre</label>
+      <input id="p-nombre" maxlength="40" placeholder="Tu nombre de entrenador" autocomplete="nickname" />
+      <p class="muted" id="p-racha"></p>
+      <p class="muted" id="p-msg" role="status"></p>
+    </div>
+  </div>
+
+  <div class="card"><h2>Estadísticas</h2><div id="p-stats"></div></div>
+
+  <div class="card">
+    <h2>Repasar mis fallos</h2>
+    <p class="muted">Reúne las preguntas que fallaste la última vez y las que aún no has visto de tus temas más flojos.</p>
+    <button class="btn pri" id="p-repaso">Empezar repaso</button>
+    <span class="muted" id="p-repaso-n"></span>
+  </div>
+
+  <div class="card">
+    <h2>Cuenta y copia en la nube</h2>
+    <div id="p-cuenta"></div>
+    <p class="muted" style="margin-top:10px">Sin cuenta todo se guarda solo en este navegador. Con cuenta, tus estadísticas y tu foto se copian en tu espacio privado y las recuperas en cualquier dispositivo.</p>
+  </div>
+
+  <div class="card">
+    <h2>Mis datos</h2>
+    <div class="row">
+      <button class="btn" id="p-export">Descargar copia (JSON)</button>
+      <label class="btn" for="p-import">Importar copia</label>
+      <input type="file" id="p-import" accept="application/json,.json" hidden />
+      <button class="btn" id="p-reset">Borrar datos de este navegador</button>
+    </div>
+  </div>
+</section>

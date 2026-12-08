@@ -5,6 +5,7 @@ import {genSim} from '../lib/simulador/generador.js';
 import {clasificar} from '../lib/simulador/comparar.js';
 import {initEntrenador} from './entrenador.js';
 import {initNotas} from './notas.js';
+import {initPerfil,registrarSesionSim} from './perfil.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
 var S=newState(300);
@@ -143,9 +144,9 @@ function compareHtml(){
 /* ---------- Eventos ---------- */
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)showView(b.dataset.v)});
 function showView(v){
- if(['consola','entrenador','referencia'].indexOf(v)<0)v='consola';
+ if(['consola','entrenador','referencia','perfil'].indexOf(v)<0)v='consola';
  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v?'true':'false')});
- ['consola','entrenador','referencia'].forEach(function(x){$('#v-'+x).hidden=x!==v});
+ ['consola','entrenador','referencia','perfil'].forEach(function(x){$('#v-'+x).hidden=x!==v});
  if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
 }
 window.addEventListener('hashchange',function(){showView(location.hash.slice(1))});
@@ -203,7 +204,7 @@ $('#simbox').addEventListener('click',function(e){
    else if(it2.atEnd)toast('Activity time a '+NAMES[p.who]+': según la descripción actúa antes de que se agoten los 15 s. No se anota nada.');
    else toast('El activity time iniciado se da por cancelado: la situación cambió.')}
   render()}
- else if(id==='s-check'){S.remaining=0;S.running=false;S.sim.checked=true;render()}
+ else if(id==='s-check'){S.remaining=0;S.running=false;S.sim.checked=true;registrarSesionSim(S.sim,clasificar(S.sim.items,S.ev,S.sim.stopIdx!=null?S.sim.stopIdx:null));render()}
  else if(id==='s-again')startSim();
 });
 
@@ -219,5 +220,5 @@ setInterval(function(){
 },200);
 
 
-buildCols();initEntrenador();initNotas();render();
+buildCols();initEntrenador();initNotas();initPerfil();render();
 showView(location.hash.slice(1)||'consola');

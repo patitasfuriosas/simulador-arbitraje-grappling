@@ -1,0 +1,136 @@
+import Q from '../data/preguntas.json';
+import NOMBRES from '../data/secuencias_nombres.json';
+import {$,toast} from '../lib/dom.js';
+import {esc,hash53} from '../lib/util.js';
+import {crearStore} from '../lib/perfil/store.js';
+import {crearNube} from '../lib/perfil/nube.js';
+import {totales,porTema,temasDebiles,seleccionRepaso,porSecuencia,racha} from '../lib/perfil/stats.js';
+import {redimensionarAvatar} from '../lib/perfil/imagen.js';
+import {iniciarRepaso} from './entrenador.js';
+
+/* La clave "publishable" de Supabase es pública por diseño; la seguridad la dan las políticas RLS.
+   La URL del proyecto llega por PUBLIC_SUPABASE_URL en la compilación. */
+var SB_URL=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_URL)||'';
+var SB_KEY=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_KEY)||'sb_publishable_33mCOn29uY6ve5a_K9jPzw__ujOd-Sh';
+
+var store=null,nube=null,usuario=null,timer=null,ocupado=false;
+var keyOf=function(q){return hash53(q.q)};
+
+function almacenamiento(){try{var s=window.localStorage;s.setItem('__t','1');s.removeItem('__t');return s}catch(e){var m={};return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=v}}}}
+function getStore(){return store||(store=crearStore(almacenamiento()))}
+
+export function registrarRespuesta(q,elegida,mode){
+  getStore().registrarRespuesta({key:keyOf(q),topic:q.t,correct:elegida===q.a,chosen:elegida,mode:mode||'practice'});
+  programarSync();pintarSiVisible();
+}
+export function registrarSesionSim(sim,cl){
+  var res=[];
+  sim.items.forEach(function(it,i){var r=cl.rows[i];if(r&&r.st!=='unseen'&&it.id)res.push({seq:it.id,status:r.st})});
+  getStore().registrarSesion({scenario:sim.scenId||'random',early:sim.stopIdx!=null,ok:cl.ok,part:cl.part,bad:cl.bad,results:res});
+  programarSync();pintarSiVisible();
+}
+
+function programarSync(){
+  if(!usuario||!nube)return;
+  clearTimeout(timer);timer=setTimeout(function(){sync(true)},3000);
+}
+async function sync(silencioso){
+  if(ocupado||!nube||!usuario)return;
+  ocupado=true;estado('Sincronizando…');
+  try{var r=await nube.sincronizar();estado('Sincronizado'+(r.subidas?' · '+r.subidas+' subidas':'')+(r.bajadas?' · '+r.bajadas+' descargadas':'')+'.');pintar()}
+  catch(e){estado('No se pudo sincronizar: '+e.message+(silencioso?' Se reintentará.':''))}
+  ocupado=false;
+}
+function estado(t){var e=$('#p-cuenta-estado');if(e)e.textContent=t}
+function msg(t){$('#p-msg').textContent=t||''}
+
+function pintarSiVisible(){var v=$('#v-perfil');if(v&&!v.hidden)pintar()}
+
+function pintar(){
+  var d=getStore().datos(),p=d.profile;
+  $('#p-nombre').value!==p.name&&document.activeElement!==$('#p-nombre')&&($('#p-nombre').value=p.name);
+  var av=$('#p-avatar');
+  if(p.avatar){av.innerHTML='<img alt="" src="'+esc(p.avatar)+'">'}
+  else{av.innerHTML='<span id="p-ini">'+esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'}
+  $('#p-foto-del').hidden=!p.avatar;
+  var t=totales(d.attempts,d.sessions),r=racha(d.attempts.concat(d.sessions));
+  $('#p-racha').textContent=r?((r===1?'Racha: 1 día entrenando.':'Racha: '+r+' días seguidos entrenando.')):'Entrena hoy para empezar una racha.';
+
+  var h='<div class="kpis"><div class="kpi"><b>'+t.preguntas+'</b><span>preguntas</span></div>'+
+   '<div class="kpi"><b>'+(t.pct===null?'—':t.pct+'%')+'</b><span>aciertos</span></div>'+
+   '<div class="kpi"><b>'+t.sesiones+'</b><span>combates simulados</span></div>'+
+   '<div class="kpi"><b>'+(t.seqPct===null?'—':t.seqPct+'%')+'</b><span>secuencias correctas</span></div></div>';
+  var temas=porTema(d.attempts);
+  h+='<h3 style="margin-top:14px">Entrenador por tema</h3>';
+  h+=temas.length?temas.map(function(x){return '<div class="barra"><span class="bl">'+esc(x.topic)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aún no has respondido preguntas.</p>';
+  var seqs=porSecuencia(d.sessions).filter(function(x){return x.n>=2}).slice(0,5);
+  h+='<h3 style="margin-top:14px">Secuencias que más se te resisten</h3>';
+  h+=seqs.length?seqs.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Se mostrarán cuando una secuencia te haya salido al menos dos veces en el simulador.</p>';
+  $('#p-stats').innerHTML=h;
+  var rep=seleccionRepaso(Q,keyOf,d.attempts,10);
+  $('#p-repaso').disabled=!rep.length;
+  $('#p-repaso-n').textContent=rep.length?' '+rep.length+' preguntas listas.':' Nada que repasar por ahora: falla alguna pregunta y aparecerá aquí.';
+  pintarCuenta();
+}
+
+function pintarCuenta(){
+  var c=$('#p-cuenta');
+  if(!nube||!nube.configurada()){c.innerHTML='<p class="muted">La copia en la nube no está configurada en esta versión.</p>';return}
+  if(usuario){
+    c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>.</p><div class="row"><button class="btn pri" id="p-sync">Sincronizar ahora</button><button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado"></p>';
+  }else{
+    c.innerHTML='<div class="row"><input id="p-email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" /><button class="btn pri" id="p-entrar">Enviarme un enlace</button></div><p class="muted" id="p-cuenta-estado">Te enviaremos un enlace de acceso; no hace falta contraseña.</p>';
+  }
+}
+
+export function initPerfil(){
+  getStore();
+  nube=crearNube({store:store,url:SB_URL,key:SB_KEY,
+    redirect:location.origin+location.pathname,
+    crearCliente:async function(url,key){var m=await import('@supabase/supabase-js');return m.createClient(url,key,{db:{schema:'trainer'}})}});
+  pintar();
+
+  $('#p-nombre').addEventListener('change',function(){
+    var n=this.value.trim();if(!n){msg('Escribe un nombre.');return}
+    store.setNombre(n);msg('Nombre guardado.');pintar();programarSync();
+  });
+  $('#p-foto').addEventListener('change',async function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    try{var d=await redimensionarAvatar(f,256);store.setAvatar(d);msg('Foto actualizada.');pintar();programarSync()}
+    catch(e){msg(e.message)}
+  });
+  $('#p-foto-del').addEventListener('click',function(){store.setAvatar(null);msg('Foto quitada.');pintar();programarSync()});
+  $('#p-repaso').addEventListener('click',function(){
+    var l=seleccionRepaso(Q,keyOf,store.datos().attempts,10);if(!l.length)return;
+    iniciarRepaso(l);location.hash='#entrenador';
+  });
+  $('#p-export').addEventListener('click',function(){
+    var a=document.createElement('a'),u=URL.createObjectURL(new Blob([store.exportar()],{type:'application/json'}));
+    a.href=u;a.download='copia-entrenador-grappling.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
+  });
+  $('#p-import').addEventListener('change',async function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    var r=store.importar(await f.text());
+    msg(r.ok?'Importadas '+r.nuevos+' entradas nuevas.':(r.error||'No se pudo importar.'));pintar();programarSync();
+  });
+  $('#p-reset').addEventListener('click',function(){
+    if(!confirm('Se borrarán las estadísticas y la foto de este navegador. Lo que ya esté en la nube se conserva. ¿Continuar?'))return;
+    store.borrar();msg('Datos borrados.');pintar();
+  });
+  $('#p-cuenta').addEventListener('click',async function(e){
+    var id=e.target.id;
+    if(id==='p-entrar'){
+      var em=$('#p-email').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){estado('Escribe un email válido.');return}
+      try{estado('Enviando…');await nube.entrar(em);estado('Enlace enviado a '+em+'. Ábrelo en este mismo dispositivo.')}catch(err){estado(err.message)}
+    }
+    if(id==='p-sync')sync(false);
+    if(id==='p-salir'){try{await nube.salir()}catch(err){}usuario=null;pintarCuenta();estado('Sesión cerrada.')}
+  });
+  document.querySelector('#tabs').addEventListener('click',function(e){if(e.target.closest('.tab')&&e.target.closest('.tab').dataset.v==='perfil')setTimeout(pintar,0)});
+  window.addEventListener('hashchange',function(){if(location.hash==='#perfil')pintar()});
+
+  /* Recuperar sesión al abrir (también al volver del enlace mágico) */
+  if(nube.configurada()){
+    nube.usuario().then(function(u){usuario=u;pintarCuenta();if(u)sync(true)}).catch(function(){});
+  }
+}

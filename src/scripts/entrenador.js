@@ -1,6 +1,7 @@
 import Q from '../data/preguntas.json';
 import {$} from '../lib/dom.js';
 import {esc,shuffle} from '../lib/util.js';
+import {registrarRespuesta} from './perfil.js';
 
 var qz=null;
 function qInit(){
@@ -11,9 +12,10 @@ function qStart(){
  var tp=$('#qtopic').value;
  var list=shuffle(Q.filter(function(q){return tp==='all'||q.t===tp})),n=parseInt($('#qn').value,10);
  if(n>0)list=list.slice(0,n);
- qz={list:list,i:0,ok:0,sel:null,ord:null,fail:[]};
+ qz={list:list,i:0,ok:0,sel:null,ord:null,fail:[],mode:'practice'};
  qRender();
 }
+export function iniciarRepaso(list){qz={list:list,i:0,ok:0,sel:null,ord:null,fail:[],mode:'review'};qRender()}
 function qRender(){
  var box=$('#qbox');
  if(!qz){box.innerHTML='';return}
@@ -41,9 +43,9 @@ export function initEntrenador(){
 $('#q-start').addEventListener('click',qStart);
 $('#qbox').addEventListener('click',function(e){
  var o=e.target.closest('button[data-o]');
- if(o&&qz&&qz.sel===null){qz.sel=parseInt(o.dataset.o,10);if(qz.sel===qz.list[qz.i].a)qz.ok++;else qz.fail.push(qz.list[qz.i]);qRender();return}
+ if(o&&qz&&qz.sel===null){qz.sel=parseInt(o.dataset.o,10);if(qz.sel===qz.list[qz.i].a)qz.ok++;else qz.fail.push(qz.list[qz.i]);registrarRespuesta(qz.list[qz.i],qz.sel,qz.mode);qRender();return}
  if(e.target.id==='q-next'){qz.i++;qz.sel=null;qz.ord=null;qRender()}
  if(e.target.id==='q-again')qStart();
- if(e.target.id==='q-redo'){qz={list:shuffle(qz.fail),i:0,ok:0,sel:null,ord:null,fail:[]};qRender()}
+ if(e.target.id==='q-redo'){qz={list:shuffle(qz.fail),i:0,ok:0,sel:null,ord:null,fail:[],mode:'review'};qRender()}
 });
 }

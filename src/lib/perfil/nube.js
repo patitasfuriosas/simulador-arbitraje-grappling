@@ -1,0 +1,122 @@
+/* Sincronización opcional con Supabase (esquema `trainer`). Local primero: si no hay
+   cuenta o no hay red, todo sigue funcionando y se sube más tarde.
+   `crearCliente` se inyecta para poder probarlo sin red. */
+
+export var AVATAR_BUCKET='avatars';
+var LOTE=200;
+
+export function crearNube(opts){
+  var store=opts.store,crearCliente=opts.crearCliente,url=opts.url,key=opts.key,redirect=opts.redirect;
+  var cli=null;
+
+  async function cliente(){
+    if(!url||!key)throw new Error('Supabase no está configurado.');
+    if(!cli)cli=await crearCliente(url,key);
+    return cli;
+  }
+  function fallo(error,donde){if(error)throw new Error(donde+': '+(error.message||error))}
+
+  return {
+    configurada:function(){return !!(url&&key)},
+    async usuario(){
+      var c=await cliente();var r=await c.auth.getSession();
+      return r.data&&r.data.session?r.data.session.user:null;
+    },
+    async entrar(email){
+      var c=await cliente();
+      var r=await c.auth.signInWithOtp({email:email,options:{emailRedirectTo:redirect}});
+      fallo(r.error,'Inicio de sesión');return true;
+    },
+    async salir(){var c=await cliente();await c.auth.signOut();return true},
+
+    /* Sube lo pendiente y, en un dispositivo nuevo, baja el historial. */
+    async sincronizar(){
+      var c=await cliente(),u=await this.usuario();
+      if(!u)throw new Error('Inicia sesión para sincronizar.');
+      var res={subidas:0,bajadas:0,avatar:null};
+      var p=store.perfil(),T=function(t){return c.from(t)};
+
+      /* 1) perfil */
+      var nombre=p.name||'Entrenador';
+      if(p.nameDirty||p.avatarDirty){
+        var r=await T('profiles').upsert({user_id:u.id,display_name:nombre},{onConflict:'user_id'});
+        fallo(r.error,'Perfil');
+        if(p.nameDirty){p.nameDirty=false}
+      }
+      if(p.avatarDirty){
+        var ruta=u.id+'/avatar.webp';
+        if(p.avatar){
+          var blob=await (await fetch(p.avatar)).blob();
+          var up=await c.storage.from(AVATAR_BUCKET).upload(ruta,blob,{upsert:true,contentType:blob.type||'image/webp'});
+          fallo(up.error,'Foto');
+          var ur=await T('profiles').update({avatar_path:ruta}).eq('user_id',u.id);fallo(ur.error,'Foto');
+        }else{
+          await c.storage.from(AVATAR_BUCKET).remove([ruta]);
+          var ur2=await T('profiles').update({avatar_path:null}).eq('user_id',u.id);fallo(ur2.error,'Foto');
+        }
+        p.avatarDirty=false;
+      }
+      store.guardarPerfil&&store.guardarPerfil();
+
+      /* 2) respuestas pendientes (id lo asigna el servidor: se marca tras confirmar) */
+      var pend=store.pendientes();
+      for(var i=0;i<pend.attempts.length;i+=LOTE){
+        var lote=pend.attempts.slice(i,i+LOTE);
+        var ra=await T('quiz_attempts').insert(lote.map(function(a){
+          return {question_key:a.key,topic:a.topic,correct:a.correct,chosen:a.chosen==null?null:a.chosen,mode:a.mode||'practice',created_at:new Date(a.at).toISOString()};
+        }));
+        fallo(ra.error,'Respuestas');
+        store.marcarSincronizado(lote.map(function(a){return a.id}));res.subidas+=lote.length;
+      }
+      /* 3) sesiones del simulador */
+      for(var j=0;j<pend.sessions.length;j++){
+        var s=pend.sessions[j];
+        var rs=await T('sim_sessions').upsert({id:s.id,scenario:s.scenario||'random',early_stop:!!s.early,n_ok:s.ok,n_part:s.part,n_bad:s.bad,created_at:new Date(s.at).toISOString()},{onConflict:'id'});
+        fallo(rs.error,'Sesión');
+        if(s.results&&s.results.length){
+          var rr=await T('sim_results').insert(s.results.map(function(x){return {session_id:s.id,sequence_id:x.seq,status:x.status}}));
+          fallo(rr.error,'Resultados');
+        }
+        store.marcarSincronizado([s.id]);res.subidas++;
+      }
+
+      /* 4) dispositivo nuevo: sin historial local, se baja el de la nube */
+      var d=store.datos();
+      if(!d.attempts.length&&!d.sessions.length){
+        var ga=await T('quiz_attempts').select('id,question_key,topic,correct,chosen,mode,created_at').order('created_at',{ascending:false}).limit(2000);
+        fallo(ga.error,'Descarga');
+        var at=(ga.data||[]).map(function(a){return {id:'srv-'+a.id,key:a.question_key,topic:a.topic,correct:a.correct,chosen:a.chosen,mode:a.mode,at:Date.parse(a.created_at)}});
+        var gs=await T('sim_sessions').select('id,scenario,early_stop,n_ok,n_part,n_bad,created_at').order('created_at',{ascending:false}).limit(500);
+        fallo(gs.error,'Descarga');
+        var ses=[];
+        for(var k=0;k<(gs.data||[]).length;k++){
+          var g=gs.data[k];
+          var gr=await T('sim_results').select('sequence_id,status').eq('session_id',g.id);fallo(gr.error,'Descarga');
+          ses.push({id:g.id,scenario:g.scenario,early:g.early_stop,ok:g.n_ok,part:g.n_part,bad:g.n_bad,at:Date.parse(g.created_at),
+            results:(gr.data||[]).map(function(x){return {seq:x.sequence_id,status:x.status}})});
+        }
+        store.fusionar(at,ses);res.bajadas=at.length+ses.length;
+      }
+      /* 5) perfil remoto (nombre y foto) si aquí está vacío */
+      var pr=await T('profiles').select('display_name,avatar_path').eq('user_id',u.id).maybeSingle();
+      fallo(pr.error,'Perfil');
+      if(pr.data){
+        if(!p.name&&pr.data.display_name){store.setNombre(pr.data.display_name);p.nameDirty=false}
+        if(!p.avatar&&pr.data.avatar_path){
+          var dl=await c.storage.from(AVATAR_BUCKET).download(pr.data.avatar_path);
+          if(!dl.error&&dl.data){
+            var du=await blobADataUrl(dl.data);store.setAvatar(du);p.avatarDirty=false;res.avatar='descargada';
+          }
+        }
+      }
+      store.guardarPerfil&&store.guardarPerfil();
+      return res;
+    }
+  };
+}
+
+async function blobADataUrl(blob){
+  var b=new Uint8Array(await blob.arrayBuffer()),bin='';
+  for(var i=0;i<b.length;i+=8192)bin+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+  return 'data:'+(blob.type||'image/webp')+';base64,'+btoa(bin);
+}
