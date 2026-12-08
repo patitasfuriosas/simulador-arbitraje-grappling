@@ -164,3 +164,26 @@ textarea{min-height:90px;resize:vertical}
 .cuenta-form input[type=email],.cuenta-form input[type=password]{width:100%;max-width:none}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}
 .consent input{margin-top:3px;width:auto}
+
+/* ---------- Versus ---------- */
+.avatar.sm{width:36px;height:36px;font-size:16px;border-width:1px;flex:none}
+.rk{display:grid;grid-template-columns:24px 36px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line)}
+.rk:first-of-type{border-top:0}.rk.yo{background:var(--soft);border-radius:6px}
+.rk .pos{font:600 14px var(--f-mono);color:var(--muted);text-align:center}
+.rk .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .rn{font:600 15px var(--f-mono);text-align:right}.rk .rn small{display:block;font:11px var(--f-body);color:var(--muted)}
+.vs-cab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:16px}
+.vs-x{align-self:center;font:700 22px var(--f-mono);color:var(--muted)}
+.vs-card{border-radius:8px;padding:12px 8px;text-align:center;background:var(--soft);border-top:5px solid var(--c)}
+.vs-card.r{--c:var(--red)}.vs-card.b{--c:var(--blue)}
+.vs-card .avatar{width:64px;height:64px;margin:0 auto 6px;font-size:26px}
+.vs-nm{font-weight:600;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-k{display:flex;justify-content:space-between;gap:6px;padding:2px 4px;font-size:13px}
+.vs-k b{font-family:var(--f-mono)}.vs-k span{color:var(--muted)}
+.vs-marc{font:600 20px var(--f-mono);margin:0 0 6px}.vs-marc .r{color:var(--red)}.vs-marc .b{color:var(--blue)}
+.vs-row{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+.vs-row .va,.vs-row .vb{font:600 15px var(--f-mono);color:var(--muted)}
+.vs-row .va{text-align:left}.vs-row .vb{text-align:right}
+.vs-row small{display:block;font:11px var(--f-body);font-weight:400}
+.vs-row .w{color:var(--ink)}.vs-row .va.w{box-shadow:inset 3px 0 var(--red);padding-left:6px}.vs-row .vb.w{box-shadow:inset -3px 0 var(--blue);padding-right:6px}
+.vs-row .vm{text-align:center}

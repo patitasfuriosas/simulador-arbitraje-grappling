@@ -6,6 +6,7 @@ import {clasificar} from '../lib/simulador/comparar.js';
 import {initEntrenador} from './entrenador.js';
 import {initNotas} from './notas.js';
 import {initPerfil,registrarSesionSim} from './perfil.js';
+import {initVersus} from './versus.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
 var S=newState(300);
@@ -144,9 +145,9 @@ function compareHtml(){
 /* ---------- Eventos ---------- */
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)showView(b.dataset.v)});
 function showView(v){
- if(['consola','entrenador','referencia','perfil'].indexOf(v)<0)v='consola';
+ if(['consola','entrenador','referencia','perfil','versus'].indexOf(v)<0)v='consola';
  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v?'true':'false')});
- ['consola','entrenador','referencia','perfil'].forEach(function(x){$('#v-'+x).hidden=x!==v});
+ ['consola','entrenador','referencia','perfil','versus'].forEach(function(x){$('#v-'+x).hidden=x!==v});
  if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
 }
 window.addEventListener('hashchange',function(){showView(location.hash.slice(1))});
@@ -220,5 +221,5 @@ setInterval(function(){
 },200);
 
 
-buildCols();initEntrenador();initNotas();initPerfil();render();
+buildCols();initEntrenador();initNotas();initPerfil();initVersus();render();
 showView(location.hash.slice(1)||'consola');

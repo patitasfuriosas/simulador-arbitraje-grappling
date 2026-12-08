@@ -41,6 +41,28 @@ export function crearNube(opts){
       var r=await c.auth.resetPasswordForEmail(email,{redirectTo:redirect});
       fallo(r.error,'Recuperación');return true;
     },
+    /* ---- Visibilidad y Versus (migración 3) ---- */
+    async consentido(){
+      var c=await cliente(),u=await this.usuario();if(!u)return false;
+      var r=await c.from('profiles').select('consent_at').eq('user_id',u.id).maybeSingle();
+      fallo(r.error,'Consentimiento');return !!(r.data&&r.data.consent_at);
+    },
+    async aceptarConsentimiento(version){var c=await cliente();var r=await c.rpc('aceptar_consentimiento',{version:version});fallo(r.error,'Consentimiento');return true},
+    async retirarConsentimiento(){var c=await cliente();var r=await c.rpc('retirar_consentimiento');fallo(r.error,'Consentimiento');return true},
+    async ranking(){var c=await cliente();var r=await c.rpc('ranking');fallo(r.error,'Ranking');return r.data||[]},
+    async detalle(uid){
+      var c=await cliente();
+      var t=await c.rpc('versus_temas',{uid:uid});fallo(t.error,'Comparación');
+      var q=await c.rpc('versus_secuencias',{uid:uid});fallo(q.error,'Comparación');
+      var num=function(x){return {n:Number(x.n),ok:Number(x.ok)}};
+      return {temas:(t.data||[]).map(function(x){return Object.assign({topic:x.topic},num(x))}),
+              secuencias:(q.data||[]).map(function(x){return Object.assign({sequence_id:x.sequence_id},num(x))})};
+    },
+    async foto(ruta){
+      if(!ruta)return null;
+      var c=await cliente();var d=await c.storage.from(AVATAR_BUCKET).download(ruta);
+      return d.error||!d.data?null:await blobADataUrl(d.data);
+    },
     async salir(){var c=await cliente();await c.auth.signOut();return true},
 
     /* Sube lo pendiente y, en un dispositivo nuevo, baja el historial. */

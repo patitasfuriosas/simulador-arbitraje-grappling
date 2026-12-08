@@ -45,6 +45,10 @@ async function sync(silencioso){
 function estado(t){var e=$('#p-cuenta-estado');if(e)e.textContent=t}
 function msg(t){$('#p-msg').textContent=t||''}
 
+export function contexto(){return {nube:nube,usuario:usuario}}
+export function versionConsentimiento(){return VERSION_CONSENTIMIENTO}
+export function sincronizarYa(){return sync(true)}
+
 function pintarSiVisible(){var v=$('#v-perfil');if(v&&!v.hidden)pintar()}
 
 function pintar(){
