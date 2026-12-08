@@ -10,10 +10,11 @@ import {iniciarRepaso} from './entrenador.js';
 
 /* La clave "publishable" de Supabase es pública por diseño; la seguridad la dan las políticas RLS.
    La URL del proyecto llega por PUBLIC_SUPABASE_URL en la compilación. */
-var SB_URL=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_URL)||'';
+var SB_URL=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_URL)||'https://dceibddbmfngkcqufzoj.supabase.co';
 var SB_KEY=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_KEY)||'sb_publishable_33mCOn29uY6ve5a_K9jPzw__ujOd-Sh';
 
-var store=null,nube=null,usuario=null,timer=null,ocupado=false;
+var store=null,nube=null,usuario=null,timer=null,ocupado=false,modoCuenta='entrar';
+var VERSION_CONSENTIMIENTO='1';
 var keyOf=function(q){return hash53(q.q)};
 
 function almacenamiento(){try{var s=window.localStorage;s.setItem('__t','1');s.removeItem('__t');return s}catch(e){var m={};return {getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=v}}}}
@@ -75,11 +76,17 @@ function pintar(){
 
 function pintarCuenta(){
   var c=$('#p-cuenta');
-  if(!nube||!nube.configurada()){c.innerHTML='<p class="muted">La copia en la nube no está configurada en esta versión.</p>';return}
+  if(!nube||!nube.configurada()){c.innerHTML='<p class="muted">La copia en la nube no está configurada: falta la URL de Supabase. Crea un archivo <code>.env</code> en la raíz del proyecto con <code>PUBLIC_SUPABASE_URL=https://TU-PROYECTO.supabase.co</code> y reinicia <code>npm run dev</code>.</p>';return}
   if(usuario){
     c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>.</p><div class="row"><button class="btn pri" id="p-sync">Sincronizar ahora</button><button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado"></p>';
   }else{
-    c.innerHTML='<div class="row"><input id="p-email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" /><button class="btn pri" id="p-entrar">Enviarme un enlace</button></div><p class="muted" id="p-cuenta-estado">Te enviaremos un enlace de acceso; no hace falta contraseña.</p>';
+    var reg=modoCuenta==='registro';
+    c.innerHTML='<div class="seg" role="group" aria-label="Acceso"><button id="p-m-entrar" aria-pressed="'+(!reg)+'">Entrar</button><button id="p-m-reg" aria-pressed="'+reg+'">Crear cuenta</button></div>'+
+     '<form id="p-form" class="cuenta-form" novalidate><input id="p-email" type="email" inputmode="email" autocomplete="email" placeholder="Email" />'+
+     '<input id="p-pass" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="Contraseña'+(reg?' (mín. 8 caracteres)':'')+'" />'+
+     (reg?'<label class="consent"><input type="checkbox" id="p-consent" /> <span>Acepto que mis datos de rendimiento en la app (aciertos, estadísticas del simulador, nombre y foto) sean visibles para el resto de usuarios registrados. Puedo retirarlo cuando quiera.</span></label>':'')+
+     '<div class="row"><button class="btn pri" type="submit" id="p-entrar">'+(reg?'Crear cuenta':'Entrar')+'</button>'+(reg?'':'<button class="btn" type="button" id="p-olvide">He olvidado la contraseña</button>')+'</div></form>'+
+     '<p class="muted" id="p-cuenta-estado"></p>';
   }
 }
 
@@ -119,12 +126,30 @@ export function initPerfil(){
   });
   $('#p-cuenta').addEventListener('click',async function(e){
     var id=e.target.id;
-    if(id==='p-entrar'){
-      var em=$('#p-email').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){estado('Escribe un email válido.');return}
-      try{estado('Enviando…');await nube.entrar(em);estado('Enlace enviado a '+em+'. Ábrelo en este mismo dispositivo.')}catch(err){estado(err.message)}
+    if(id==='p-m-entrar'||id==='p-m-reg'){modoCuenta=id==='p-m-reg'?'registro':'entrar';pintarCuenta();return}
+    if(id==='p-olvide'){
+      var e1=$('#p-email').value.trim();if(!/^\S+@\S+\.\S+$/.test(e1)){estado('Escribe tu email y vuelve a pulsar.');return}
+      try{await nube.recuperar(e1);estado('Te hemos enviado un email para restablecer la contraseña.')}catch(err){estado(err.message)}
+      return;
     }
     if(id==='p-sync')sync(false);
     if(id==='p-salir'){try{await nube.salir()}catch(err){}usuario=null;pintarCuenta();estado('Sesión cerrada.')}
+  });
+  $('#p-cuenta').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var em=$('#p-email').value.trim(),pw=$('#p-pass').value;
+    if(!/^\S+@\S+\.\S+$/.test(em)){estado('Escribe un email válido.');return}
+    if(modoCuenta==='registro'){
+      if(pw.length<8){estado('La contraseña debe tener al menos 8 caracteres.');return}
+      if(!$('#p-consent').checked){estado('Para crear la cuenta debes aceptar que tus datos de rendimiento sean visibles.');return}
+      try{estado('Creando cuenta…');var r=await nube.registrar(em,pw,VERSION_CONSENTIMIENTO);
+        if(r.confirmar){estado('Cuenta creada. Revisa tu email y confirma la dirección; después entra aquí.');modoCuenta='entrar';return}
+        usuario=await nube.usuario();pintarCuenta();sync(true)}catch(err){estado(err.message)}
+    }else{
+      if(!pw){estado('Escribe tu contraseña.');return}
+      try{estado('Entrando…');await nube.entrar(em,pw);usuario=await nube.usuario();pintarCuenta();sync(true)}
+      catch(err){estado(/Invalid login/i.test(err.message)?'Email o contraseña incorrectos.':/not confirmed/i.test(err.message)?'Confirma primero tu email.':err.message)}
+    }
   });
   document.querySelector('#tabs').addEventListener('click',function(e){if(e.target.closest('.tab')&&e.target.closest('.tab').dataset.v==='perfil')setTimeout(pintar,0)});
   window.addEventListener('hashchange',function(){if(location.hash==='#perfil')pintar()});

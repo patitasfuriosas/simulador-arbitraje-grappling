@@ -22,7 +22,7 @@ function falso(o){
   }
   return {log:log,c:{
     auth:{getSession:function(){return Promise.resolve({data:{session:o.sinSesion?null:{user:{id:'u1'}}}})},
-      signInWithOtp:function(x){log.push(['otp',x]);return Promise.resolve({error:null})},signOut:function(){return Promise.resolve({})}},
+      signUp:function(x){log.push(['signUp',x]);return Promise.resolve({error:null,data:{session:o.sinSesionAlta?null:{}}})},signInWithPassword:function(x){log.push(['login',x]);return Promise.resolve({error:o.malaClave?{message:'Invalid login credentials'}:null})},resetPasswordForEmail:function(e,x){log.push(['reset',e,x]);return Promise.resolve({error:null})},signOut:function(){return Promise.resolve({})}},
     from:q,
     storage:{from:function(){return {upload:function(r,b){log.push(['upload',r]);return Promise.resolve({error:null})},
       remove:function(r){log.push(['remove',r]);return Promise.resolve({})},
@@ -39,9 +39,23 @@ describe('nube',function(){
   it('exige sesión',async function(){
     var f=falso({sinSesion:true});await expect(nube(f,crearStore(mem())).sincronizar()).rejects.toThrow(/Inicia sesión/);
   });
-  it('envía el enlace mágico con redirect',async function(){
-    var f=falso();await nube(f,crearStore(mem())).entrar('a@b.c');
-    expect(f.log[0][1].options.emailRedirectTo).toBe('https://r/');
+  it('registro: exige consentimiento y lo envía en los metadatos',async function(){
+    var f=falso(),n=nube(f,crearStore(mem()));
+    await expect(n.registrar('a@b.c','12345678','')).rejects.toThrow(/aceptar/);
+    var r=await n.registrar('a@b.c','12345678','1');
+    expect(r.confirmar).toBe(false);
+    var l=f.log.find(function(x){return x[0]==='signUp'})[1];
+    expect(l.options.data.consent_version).toBe('1');expect(l.password).toBe('12345678');
+    var g=falso({sinSesionAlta:true});expect((await nube(g,crearStore(mem())).registrar('a@b.c','12345678','1')).confirmar).toBe(true);
+  });
+  it('login con contraseña y error claro si es incorrecta',async function(){
+    var f=falso();await nube(f,crearStore(mem())).entrar('a@b.c','x');
+    expect(f.log.some(function(x){return x[0]==='login'&&x[1].email==='a@b.c'})).toBe(true);
+    await expect(nube(falso({malaClave:true}),crearStore(mem())).entrar('a@b.c','mal')).rejects.toThrow(/Invalid login/);
+  });
+  it('recuperar contraseña usa el redirect',async function(){
+    var f=falso();await nube(f,crearStore(mem())).recuperar('a@b.c');
+    expect(f.log.find(function(x){return x[0]==='reset'})[2].redirectTo).toBe('https://r/');
   });
   it('sube pendientes y los marca; un segundo sync no repite',async function(){
     var s=crearStore(mem());s.setNombre('Ana');

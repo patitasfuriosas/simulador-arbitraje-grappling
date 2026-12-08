@@ -22,10 +22,24 @@ export function crearNube(opts){
       var c=await cliente();var r=await c.auth.getSession();
       return r.data&&r.data.session?r.data.session.user:null;
     },
-    async entrar(email){
+    /* Alta con email y contraseña. El consentimiento viaja en los metadatos y el servidor
+       lo registra (fecha y versión) al crear el perfil. */
+    async registrar(email,password,versionConsentimiento){
+      if(!versionConsentimiento)throw new Error('Debes aceptar que tus datos de rendimiento sean visibles.');
       var c=await cliente();
-      var r=await c.auth.signInWithOtp({email:email,options:{emailRedirectTo:redirect}});
+      var r=await c.auth.signUp({email:email,password:password,options:{data:{consent_version:versionConsentimiento},emailRedirectTo:redirect}});
+      fallo(r.error,'Registro');
+      return {confirmar:!(r.data&&r.data.session)};
+    },
+    async entrar(email,password){
+      var c=await cliente();
+      var r=await c.auth.signInWithPassword({email:email,password:password});
       fallo(r.error,'Inicio de sesión');return true;
+    },
+    async recuperar(email){
+      var c=await cliente();
+      var r=await c.auth.resetPasswordForEmail(email,{redirectTo:redirect});
+      fallo(r.error,'Recuperación');return true;
     },
     async salir(){var c=await cliente();await c.auth.signOut();return true},
 

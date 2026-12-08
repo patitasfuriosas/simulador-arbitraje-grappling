@@ -68,7 +68,7 @@ La pestaña **Perfil** guarda nombre, foto y estadísticas (aciertos por tema, s
 
 1. En Supabase, SQL Editor: ejecuta `supabase/01_esquema_trainer.sql` y después `supabase/02_foto_perfil.sql`.
 2. Settings > API > *Exposed schemas*: añade `trainer`.
-3. Authentication > URL Configuration: añade la URL de GitHub Pages en *Redirect URLs*. El inicio de sesión es por enlace al email.
+3. Authentication > URL Configuration: añade la URL de GitHub Pages en *Redirect URLs* (se usa en los emails de confirmación y de recuperar contraseña). El acceso es con email y contraseña; en Authentication > Providers > Email puedes desactivar *Confirm email* si no quieres confirmar por correo.
 4. En GitHub: Settings > Secrets and variables > Actions > *Variables*: crea `PUBLIC_SUPABASE_URL` con la URL del proyecto (`https://xxxx.supabase.co`).
 5. En local, copia `.env.example` a `.env`.
 
