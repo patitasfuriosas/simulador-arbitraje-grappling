@@ -83,6 +83,17 @@ describe('store',function(){
     var s=crearStore(mem());s.setAvatar('data:image/webp;base64,AAA');expect(s.perfil().avatarDirty).toBe(true);
     s.borrar();expect(s.perfil().avatar).toBeNull();
   });
+  it('los datos locales se vinculan a una cuenta y no pasan a otra',function(){
+    var m=mem(),s=crearStore(m);
+    s.registrarRespuesta({key:'k',topic:'T',correct:true});s.setNombre('Ana');
+    expect(s.asignarUsuario('A').reiniciado).toBe(false);          // la primera cuenta se queda con lo anónimo
+    expect(s.datos().attempts.length).toBe(1);
+    expect(crearStore(m).propietario()).toBe('A');                 // persiste
+    expect(s.asignarUsuario('A').reiniciado).toBe(false);          // misma cuenta: se conserva
+    expect(s.asignarUsuario('B').reiniciado).toBe(true);           // otra cuenta: se descarta
+    expect(s.datos().attempts.length).toBe(0);expect(s.perfil().name).toBe('');
+    expect(s.pendientes().attempts.length).toBe(0);expect(s.propietario()).toBe('B');
+  });
   it('hash53 es estable y distingue',function(){
     expect(hash53('hola')).toBe(hash53('hola'));expect(hash53('hola')).not.toBe(hash53('hola.'));
   });

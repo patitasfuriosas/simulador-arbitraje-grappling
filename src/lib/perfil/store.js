@@ -6,7 +6,7 @@ import {normalizar} from './cinturon.js';
 export var CLAVE='grappling-referee.perfil.v1';
 var MAX_EVENTOS=5000;
 
-function vacio(){return {v:1,profile:{name:'',avatar:null,avatarDirty:false,nameDirty:false,belt:null,stripes:0,beltDirty:false},attempts:[],sessions:[]}}
+function vacio(){return {v:1,owner:null,profile:{name:'',avatar:null,avatarDirty:false,nameDirty:false,belt:null,stripes:0,beltDirty:false},attempts:[],sessions:[]}}
 
 export function crearStore(storage){
   var d=cargar();
@@ -25,6 +25,9 @@ export function crearStore(storage){
   return {
     datos:function(){return d},
     perfil:function(){return d.profile},
+    propietario:function(){return d.owner||null},
+    /* Vincula los datos locales a la cuenta. Si eran de otra cuenta se descartan: no deben subirse a la nueva. */
+    asignarUsuario:function(uid){var re=false;if(d.owner&&d.owner!==uid){d=vacio();re=true}d.owner=uid;guardar();return {reiniciado:re}},
     guardarPerfil:function(){return guardar()},
     setNombre:function(n){d.profile.name=String(n||'').trim().slice(0,40);d.profile.nameDirty=true;return guardar()},
     setGraduacion:function(belt,stripes){var n=normalizar(belt,stripes);d.profile.belt=n.belt;d.profile.stripes=n.stripes;d.profile.beltDirty=true;return guardar()},

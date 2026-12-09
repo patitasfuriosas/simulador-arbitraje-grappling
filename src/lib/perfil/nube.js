@@ -40,7 +40,7 @@ export function crearNube(opts){
     /* Entrada con Google (OAuth): redirige a Google y vuelve a esta página con la sesión. */
     async entrarGoogle(){
       var c=await cliente();
-      var r=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});
+      var r=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect,queryParams:{prompt:'select_account'}}});
       fallo(r.error,'Google');return true;
     },
     async recuperar(email){

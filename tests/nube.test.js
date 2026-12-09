@@ -56,7 +56,7 @@ describe('nube',function(){
   it('entrar con Google pide el proveedor y vuelve a la app',async function(){
     var f=falso();await nube(f,crearStore(mem())).entrarGoogle();
     var o=f.log.find(function(x){return x[0]==='oauth'})[1];
-    expect(o.provider).toBe('google');expect(o.options.redirectTo).toBe('https://r/');
+    expect(o.provider).toBe('google');expect(o.options.queryParams.prompt).toBe('select_account');expect(o.options.redirectTo).toBe('https://r/');
   });
   it('recuperar contraseña usa el redirect',async function(){
     var f=falso();await nube(f,crearStore(mem())).recuperar('a@b.c');

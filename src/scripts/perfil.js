@@ -96,6 +96,10 @@ function pintar(){
 async function postLogin(){
   try{usuario=await nube.usuario()}finally{sesionComprobada=true}
   consent=null;
+  if(usuario){
+    var cambio=store.asignarUsuario(usuario.id);
+    if(cambio.reiniciado){estadoTxt='Has cambiado de cuenta: se han descartado los datos locales de la cuenta anterior.';pintar()}
+  }
   if(usuario){try{if(localStorage.getItem(FLAG_VOLVER)){localStorage.removeItem(FLAG_VOLVER);location.hash='#perfil'}}catch(e){}}
   if(usuario){
     try{
