@@ -2,12 +2,13 @@ import NOMBRES from '../data/secuencias_nombres.json';
 import {$} from '../lib/dom.js';
 import {esc} from '../lib/util.js';
 import {compararLista,marcador,ordenarRanking,resumen} from '../lib/perfil/versus.js';
+import {fotoHtml} from '../lib/perfil/cinturon.js';
 import {contexto,versionConsentimiento,sincronizarYa} from './perfil.js';
 
 var lista=[],fotos={},yo=null,cargando=false;
 
 function ini(n){return esc((n||'?').trim().charAt(0).toUpperCase()||'?')}
-function av(r){var f=fotos[r.user_id];return '<span class="avatar sm">'+(f?'<img alt="" src="'+esc(f)+'">':'<span>'+ini(r.display_name)+'</span>')+'</span>'}
+function av(r,cls){var f=fotos[r.user_id];return fotoHtml(f?'<img alt="" src="'+esc(f)+'">':'<span>'+ini(r.display_name)+'</span>',r.belt,r.stripes,cls||'sm')}
 function estado(h){$('#vs-estado').innerHTML=h}
 
 async function cargar(){
@@ -43,7 +44,7 @@ function pintarRanking(){
 
 function tarjeta(r,cls){
   var s=resumen(r);
-  return '<div class="vs-card '+cls+'">'+av(r)+'<div class="vs-nm">'+esc(r.display_name)+'</div>'+
+  return '<div class="vs-card '+cls+'">'+av(r,'lg')+'<div class="vs-nm">'+esc(r.display_name)+'</div>'+
    '<div class="vs-k"><b>'+(s.pct===null?'—':s.pct+'%')+'</b><span>aciertos</span></div>'+
    '<div class="vs-k"><b>'+s.preguntas+'</b><span>preguntas</span></div>'+
    '<div class="vs-k"><b>'+(s.seqPct===null?'—':s.seqPct+'%')+'</b><span>secuencias</span></div>'+

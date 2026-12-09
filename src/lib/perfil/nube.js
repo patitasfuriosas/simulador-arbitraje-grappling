@@ -37,6 +37,12 @@ export function crearNube(opts){
       var r=await c.auth.signInWithPassword({email:email,password:password});
       fallo(r.error,'Inicio de sesión');return true;
     },
+    /* Entrada con Google (OAuth): redirige a Google y vuelve a esta página con la sesión. */
+    async entrarGoogle(){
+      var c=await cliente();
+      var r=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});
+      fallo(r.error,'Google');return true;
+    },
     async recuperar(email){
       var c=await cliente();
       var r=await c.auth.resetPasswordForEmail(email,{redirectTo:redirect});
@@ -75,10 +81,12 @@ export function crearNube(opts){
 
       /* 1) perfil */
       var nombre=p.name||'Entrenador';
-      if(p.nameDirty||p.avatarDirty){
-        var r=await T('profiles').upsert({user_id:u.id,display_name:nombre},{onConflict:'user_id'});
+      if(p.nameDirty||p.avatarDirty||p.beltDirty){
+        var fila={user_id:u.id,display_name:nombre};
+        if(p.beltDirty){fila.belt=p.belt;fila.stripes=p.stripes}
+        var r=await T('profiles').upsert(fila,{onConflict:'user_id'});
         fallo(r.error,'Perfil');
-        if(p.nameDirty){p.nameDirty=false}
+        p.nameDirty=false;p.beltDirty=false;
       }
       if(p.avatarDirty){
         var ruta=u.id+'/avatar.webp';
@@ -135,9 +143,10 @@ export function crearNube(opts){
         store.fusionar(at,ses);res.bajadas=at.length+ses.length;
       }
       /* 5) perfil remoto (nombre y foto) si aquí está vacío */
-      var pr=await T('profiles').select('display_name,avatar_path').eq('user_id',u.id).maybeSingle();
+      var pr=await T('profiles').select('*').eq('user_id',u.id).maybeSingle();
       fallo(pr.error,'Perfil');
       if(pr.data){
+        if(!p.belt&&pr.data.belt){p.belt=pr.data.belt;p.stripes=pr.data.stripes|0}
         if(!p.name&&pr.data.display_name){store.setNombre(pr.data.display_name);p.nameDirty=false}
         if(!p.avatar&&pr.data.avatar_path){
           var dl=await c.storage.from(AVATAR_BUCKET).download(pr.data.avatar_path);

@@ -11,3 +11,5 @@
 - **Salida completa del tapiz:** tus apuntes dicen que se reinicia de pie en el centro. El art. 30 reinicia según la última posición asegurada 3 s, también en el suelo.
 - **Taps:** tus apuntes dicen «mínimo 2 o 3 taps». El reglamento dice al menos dos veces.
 - **Pantalón:** tus apuntes dicen color neutro (negro o blanco). El reglamento también admite el color asignado y el gris.
+- **Técnicas no permitidas por edad (U13 y U15):** el art. 44 solo dice que «no está permitido» hacer guillotinas (salvo con brazo dentro), llaves de pie (salvo rectas), calf/bicep slicers y kneebars, sin fijar la sanción. El simulador las trata como acción ilegal: 1 amonestación y 1 punto al rival. No se aclara qué pasa si el rival se lesiona o se rinde por una de ellas, ni si hay descalificación si se reitera. Tus apuntes resumen «niños: sin técnicas de piernas salvo llave recta; sin llaves de rodilla», sin mencionar guillotinas ni slicers.
+- **Superioridad técnica en infantiles:** el reglamento no da otra cifra de superioridad técnica para U13 y U15, así que se usan 15 puntos.

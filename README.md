@@ -66,13 +66,22 @@ tests/                 # Vitest
 
 La pestaña **Perfil** guarda nombre, foto y estadísticas (aciertos por tema, secuencias del simulador, racha) en el navegador. Con una cuenta se copian además a Supabase, esquema `trainer`, y se recuperan en otros dispositivos.
 
-1. En Supabase, SQL Editor: ejecuta `supabase/01_esquema_trainer.sql` y después `supabase/02_foto_perfil.sql`.
+1. En Supabase, SQL Editor: ejecuta en orden `supabase/01_esquema_trainer.sql`, `02_foto_perfil.sql`, `03_versus.sql` y `04_graduacion.sql`.
 2. Settings > API > *Exposed schemas*: añade `trainer`.
 3. Authentication > URL Configuration: añade la URL de GitHub Pages en *Redirect URLs* (se usa en los emails de confirmación y de recuperar contraseña). El acceso es con email y contraseña; en Authentication > Providers > Email puedes desactivar *Confirm email* si no quieres confirmar por correo.
 4. En GitHub: Settings > Secrets and variables > Actions > *Variables*: crea `PUBLIC_SUPABASE_URL` con la URL del proyecto (`https://xxxx.supabase.co`).
 5. En local, copia `.env.example` a `.env`.
 
 La clave *publishable* va en el código y es pública por diseño; los datos los protege RLS (cada usuario solo ve sus filas y su carpeta de fotos). No pongas nunca la clave `service_role` ni la contraseña de la base de datos en el repositorio.
+
+### Entrar con Google
+
+1. Google Cloud Console > APIs y servicios > Credenciales > *Crear credenciales* > *ID de cliente de OAuth* (tipo «Aplicación web»). Si te lo pide, configura antes la pantalla de consentimiento (usuarios externos, con el nombre de la app y tu email).
+2. En *URI de redirección autorizados* pon `https://<tu-proyecto>.supabase.co/auth/v1/callback`.
+3. En Supabase > Authentication > Providers > Google: activa el proveedor y pega el *Client ID* y el *Client Secret*. El secreto solo va en Supabase, nunca en el repositorio ni en el chat.
+4. En Authentication > URL Configuration: *Site URL* y *Redirect URLs* deben incluir `http://localhost:4321` y la URL de GitHub Pages.
+
+Quien se registra con Google desde la pestaña «Crear cuenta» marca antes la casilla de visibilidad de datos. Si entra con Google sin haberla aceptado nunca, la app le pide aceptarla antes de sincronizar.
 
 ## Publicar en GitHub Pages
 

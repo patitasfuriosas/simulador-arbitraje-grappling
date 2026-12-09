@@ -1662,5 +1662,252 @@
   "a": 0,
   "w": "U13, U15 y Veteranos: 4 minutos. U17, U20 y Sénior: 5.",
   "r": "Art. 24"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Qué edades comprende la categoría U13?",
+  "o": [
+   "10-11 años",
+   "12-13 años (cumplidos en el año)",
+   "11-12 años",
+   "12-14 años"
+  ],
+  "a": 1,
+  "w": "U13 es de 12 a 13 años cumplidos en el año.",
+  "r": "Art. 7"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "Una luchadora cumple 13 años este año. ¿Puede competir en U15?",
+  "o": [
+   "No, nunca",
+   "Sí, sin ningún requisito",
+   "Sí, con permiso paterno y médico",
+   "Solo si pesa más de 40 kg"
+  ],
+  "a": 2,
+  "w": "U15 es de 14-15 años, y desde 13 años en el año con permiso paterno y médico.",
+  "r": "Art. 7"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "Un luchador cumple 15 años este año. ¿Puede competir en U17?",
+  "o": [
+   "Sí, con permiso paterno y médico",
+   "No, solo desde los 16",
+   "Sí, sin requisitos",
+   "Solo en torneos autonómicos"
+  ],
+  "a": 0,
+  "w": "U17 es de 16-17 años, y desde 15 años en el año con permiso paterno y médico.",
+  "r": "Art. 7"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "Un luchador cumple 17 años este año. ¿Puede competir en la categoría sénior?",
+  "o": [
+   "Sí, con permiso paterno",
+   "Sí, con certificado médico",
+   "Solo en campeonatos de España",
+   "No, en ningún caso"
+  ],
+  "a": 3,
+  "w": "Quienes cumplen 17 años en el año no serán en ningún caso autorizados a competir en sénior. Desde los 18 sí se puede, con certificado paterno y médico si aún no los ha cumplido.",
+  "r": "Art. 7"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Cuánto dura un combate de categoría U13?",
+  "o": [
+   "3 minutos",
+   "5 minutos",
+   "4 minutos",
+   "6 minutos"
+  ],
+  "a": 2,
+  "w": "U13, U15 y Veteranos luchan 4 minutos. U17, U20 y Sénior, 5.",
+  "r": "Art. 24"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿En qué categorías dura el combate 5 minutos?",
+  "o": [
+   "U13, U15 y Veteranos",
+   "U17, U20 y Sénior",
+   "Solo en sénior",
+   "En todas, salvo U13"
+  ],
+  "a": 1,
+  "w": "U17, U20 y Sénior: 5 minutos. U13, U15 y Veteranos: 4.",
+  "r": "Art. 24"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "El marcador cuenta el tiempo de 4 a 0 minutos en...",
+  "o": [
+   "U17 y U20",
+   "Sénior",
+   "U13, U15 y Veteranos",
+   "Solo en U13"
+  ],
+  "a": 2,
+  "w": "El tiempo se cuenta en sentido decreciente de 4 a 0 minutos en U13, U15 y Veteranos, y de 5 a 0 en el resto.",
+  "r": "Art. 24"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "En un combate U13 la diferencia llega a 15 puntos. ¿Qué ocurre?",
+  "o": [
+   "El combate sigue hasta el final",
+   "Gana por superioridad técnica",
+   "Se pide un mínimo de 20 puntos en infantiles",
+   "Gana por decisión"
+  ],
+  "a": 1,
+  "w": "Una diferencia de 15 puntos da victoria por superioridad técnica; el reglamento no establece una cifra distinta para infantiles.",
+  "r": "Arts. 24 y 40"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "En U13 y U15, ¿qué guillotina está permitida?",
+  "o": [
+   "Ninguna",
+   "Solo la guillotina con el brazo dentro",
+   "Todas",
+   "Solo la guillotina de pie"
+  ],
+  "a": 1,
+  "w": "En U13 y U15 no se permiten guillotinas, excepto la guillotina con brazo dentro.",
+  "r": "Art. 44, restricciones por edad"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "En U15, ¿qué llaves de pie están permitidas?",
+  "o": [
+   "Todas",
+   "Ninguna",
+   "Solo las llaves de pie rectas",
+   "Solo el toe hold"
+  ],
+  "a": 2,
+  "w": "En U13 y U15 no se permiten llaves de pie, excepto las llaves de pie rectas.",
+  "r": "Art. 44, restricciones por edad"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Cuál de estas técnicas está permitida en U13?",
+  "o": [
+   "Palanca de rodilla (kneebar)",
+   "Calf slicer",
+   "Guillotina con el brazo por fuera",
+   "Llave de pie recta"
+  ],
+  "a": 3,
+  "w": "Las llaves de pie rectas están permitidas; kneebars, calf/bicep slicers y las guillotinas con el brazo fuera no.",
+  "r": "Art. 44, restricciones por edad"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Qué técnicas no se permiten en U13 y U15, además de guillotinas y llaves de pie que no sean rectas?",
+  "o": [
+   "Las kimuras y los armbars",
+   "Los triángulos",
+   "Los calf/bicep slicers y las palancas de rodilla",
+   "Los estrangulamientos por detrás"
+  ],
+  "a": 2,
+  "w": "Tampoco se permiten las llaves dolorosas al gemelo o bíceps (calf/bicep slicers) ni las palancas de rodilla (kneebars).",
+  "r": "Art. 44, restricciones por edad"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Las restricciones por edad en palancas de rodilla y calf/bicep slicers se aplican en U17?",
+  "o": [
+   "Sí, en todas las categorías de edad",
+   "Sí, pero solo en no-Gi",
+   "No, solo se aplican en U13 y U15",
+   "Solo en femenino"
+  ],
+  "a": 2,
+  "w": "El reglamento fija estas restricciones únicamente para U13 y U15.",
+  "r": "Art. 44, restricciones por edad"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "En U13, Rojo aplica un heel hook a Azul. ¿Qué regla se aplica?",
+  "o": [
+   "Está permitido si es exterior",
+   "Está permitido si no hay lesión",
+   "Es una técnica ilegal para todas las categorías, no solo para niños",
+   "Solo es ilegal en el suelo"
+  ],
+  "a": 2,
+  "w": "Los heel hooks (interior o exterior) son técnica ilegal en todas las categorías: 1 amonestación si no hay lesión, 4 si lesiona antes de la intervención del árbitro.",
+  "r": "Art. 44"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Las categorías de peso U13 se separan por género?",
+  "o": [
+   "Sí, niños y niñas",
+   "No, son para ambos géneros",
+   "Solo por encima de 46 kg",
+   "Solo en campeonatos de España"
+  ],
+  "a": 1,
+  "w": "La tabla de pesos de U13 es para ambos géneros; desde U15 se separa por género.",
+  "r": "Art. 7"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Cuál es la categoría de peso U13 más ligera?",
+  "o": [
+   "24 kg",
+   "27 kg",
+   "30 kg",
+   "32 kg"
+  ],
+  "a": 1,
+  "w": "La primera categoría de peso U13 es 27 kg.",
+  "r": "Art. 7"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Se usan cabezas de serie en los emparejamientos de U13, U15, U17 y U20?",
+  "o": [
+   "Sí, los dos primeros inscritos",
+   "Sí, solo en U20",
+   "Solo si hay más de 16 luchadores",
+   "No, los emparejamientos se hacen sin cabezas de serie"
+  ],
+  "a": 3,
+  "w": "En U13, U15, U17 y U20 se empareja por sorteo, sin cabezas de serie; solo en sénior pueden usarse.",
+  "r": "Art. 8"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Qué debe presentar un luchador U13 en el reconocimiento médico y el pesaje?",
+  "o": [
+   "Solo el DNI",
+   "La licencia federativa del año en curso y la cartilla de competidor",
+   "Una autorización de su club",
+   "Un certificado de su colegio"
+  ],
+  "a": 1,
+  "w": "Todo grappler, también de U13 y U15, debe tener licencia federativa del año en curso y cartilla de competidor, y presentarlas en el reconocimiento médico y el pesaje.",
+  "r": "Art. 6"
+ },
+ {
+  "t": "Categorías infantiles (U13/U15)",
+  "q": "¿Las categorías de Veteranos tienen restricciones de técnicas por edad como las de U13 y U15?",
+  "o": [
+   "Sí, las mismas",
+   "No: solo tienen 4 minutos de combate, sin restricciones de técnicas por edad",
+   "Sí, solo en División E",
+   "Sí, pero solo en Gi"
+  ],
+  "a": 1,
+  "w": "Las restricciones por edad del art. 44 son solo para U13 y U15. Los Veteranos comparten con ellos la duración de 4 minutos.",
+  "r": "Arts. 24 y 44"
  }
 ]

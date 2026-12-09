@@ -166,3 +166,40 @@ describe('bloqueo y activity time en dos pasos',()=>{
     }
   });
 });
+
+describe('categoría infantil (U13/U15)',()=>{
+  const KIDS=['KNEEBAR','CALF','BICEP','TOEHOLD','GUILLOUT','GUILLIN','FOOTSTR','SUBGUILIN','SUBFOOT'];
+  it('las secuencias infantiles solo salen en la categoría infantil y las adultas prohibidas no',()=>{
+    for(let i=0;i<150;i++){
+      const a=genSim(300,'','adult').items.map(x=>x.id);
+      expect(a.some(id=>KIDS.includes(id))).toBe(false);
+      const k=genSim(240,'','kids').items.map(x=>x.id);
+      expect(k).not.toContain('GUILLSIT');
+    }
+  });
+  it('en infantil aparecen las secuencias propias en modo aleatorio',()=>{
+    const vistos=new Set();
+    for(let i=0;i<400;i++)genSim(240,'','kids').items.forEach(x=>vistos.add(x.id));
+    expect(KIDS.some(id=>vistos.has(id))).toBe(true);
+  });
+  it('técnica no permitida por edad: 1 amonestación y 1 punto al rival; permitida: 1 punto de ataque',()=>{
+    for(const id of ['KNEEBAR','CALF','BICEP','TOEHOLD','GUILLOUT']){
+      const q=SEQ.find(s=>s.id===id);expect(q.aw).toEqual([['O','ILL']]);
+    }
+    for(const id of ['GUILLIN','FOOTSTR']){const q=SEQ.find(s=>s.id===id);expect(q.aw).toEqual([['A','ATK']])}
+  });
+  for(const key of ['ninos1','ninos2','ninos3'])it('escenario '+key+': juego perfecto en verde y sin fugas',()=>{
+    for(let i=0;i<60;i++){
+      const g=genSim(240,key,'kids');
+      g.items.forEach(x=>expect(x.text).not.toMatch(LEAK));
+      const r=clasificar(g.items,play(g),null);
+      expect(r.bad+r.part).toBe(0);
+    }
+  });
+  it('ninos1: siempre hay una amonestación por técnica no permitida',()=>{
+    for(let i=0;i<60;i++){const g=genSim(240,'ninos1','kids');expect(g.items.some(x=>x.aw.some(a=>a.code==='ILL'))).toBe(true)}
+  });
+  it('ninos2: acaba por sumisión',()=>{
+    for(let i=0;i<60;i++){const g=genSim(240,'ninos2','kids');expect(result(g.exp).method).toBe('SUB')}
+  });
+});

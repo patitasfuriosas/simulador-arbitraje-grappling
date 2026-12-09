@@ -1,11 +1,12 @@
 /* Almacén local del perfil (localStorage). Local primero: todo funciona sin cuenta;
    la sincronización con Supabase lee de aquí los eventos con synced=false. */
 import {uuid} from '../util.js';
+import {normalizar} from './cinturon.js';
 
 export var CLAVE='grappling-referee.perfil.v1';
 var MAX_EVENTOS=5000;
 
-function vacio(){return {v:1,profile:{name:'',avatar:null,avatarDirty:false,nameDirty:false},attempts:[],sessions:[]}}
+function vacio(){return {v:1,profile:{name:'',avatar:null,avatarDirty:false,nameDirty:false,belt:null,stripes:0,beltDirty:false},attempts:[],sessions:[]}}
 
 export function crearStore(storage){
   var d=cargar();
@@ -26,6 +27,7 @@ export function crearStore(storage){
     perfil:function(){return d.profile},
     guardarPerfil:function(){return guardar()},
     setNombre:function(n){d.profile.name=String(n||'').trim().slice(0,40);d.profile.nameDirty=true;return guardar()},
+    setGraduacion:function(belt,stripes){var n=normalizar(belt,stripes);d.profile.belt=n.belt;d.profile.stripes=n.stripes;d.profile.beltDirty=true;return guardar()},
     setAvatar:function(dataUrl){d.profile.avatar=dataUrl||null;d.profile.avatarDirty=true;return guardar()},
     registrarRespuesta:function(o){
       d.attempts.push({id:uuid(),key:o.key,topic:o.topic,correct:!!o.correct,chosen:o.chosen,mode:o.mode||'practice',at:o.at||Date.now(),synced:false});

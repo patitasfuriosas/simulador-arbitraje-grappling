@@ -3,7 +3,9 @@ import {newState,add} from '../motor.js';
 import SEQ from './secuencias.js';
 import SCEN from './escenarios.js';
 
-export function genSim(limit,key){
+export function genSim(limit,key,cat){
+ var kids=cat==='kids';
+ var pool=SEQ.filter(function(q){return kids?!q.adulto:!q.ninos});
  var scen=key&&SCEN[key]?SCEN[key]:null;
  var X=Math.random()<0.5?'R':'B',Y=opp(X);
  var st={pos:'stand',top:null},used={},picks=[];
@@ -59,13 +61,13 @@ export function genSim(limit,key){
   var opening=Math.random()<0.5,target=6+Math.floor(Math.random()*4);
   if(opening)picks.push(build(SEQ[0]));
   while(picks.length<target){
-   var cand2=shuffle(SEQ).filter(eligible);
+   var cand2=shuffle(pool).filter(eligible);
    if(!cand2.length)break;
    picks.push(build(cand2[0]));
    var lastPk=picks[picks.length-1];
    if(lastPk.q.follow){var fq2=byId(lastPk.q.follow[Math.floor(Math.random()*lastPk.q.follow.length)]);picks.push(build(fq2,{forced:1,actor:lastPk.actor}))}
   }
-  if(Math.random()<0.3){var lsl=shuffle(SEQ.filter(function(q){return q.last&&(q.from==='stand'||q.from==='any'||st.pos==='ground')}));if(lsl.length)picks.push(build(lsl[0]))}
+  if(Math.random()<0.3){var lsl=shuffle(pool.filter(function(q){return q.last&&(q.from==='stand'||q.from==='any'||st.pos==='ground')}));if(lsl.length)picks.push(build(lsl[0]))}
  }
  var m=picks.length,items=[],exp=newState(limit);
  for(var i=0;i<m;i++){
@@ -80,5 +82,5 @@ export function genSim(limit,key){
   if(exp.end)break;
  }
  if(!exp.end)exp.remaining=0;
- return {items:items,idx:-1,exp:exp,checked:false,title:scen?scen.label:'Aleatorio',scenId:(scen&&key)||'random'};
+ return {items:items,idx:-1,exp:exp,checked:false,title:scen?scen.label:(kids?'Aleatorio infantil (U13/U15)':'Aleatorio'),cat:kids?'kids':'adult',scenId:(scen&&key)||'random'};
 }

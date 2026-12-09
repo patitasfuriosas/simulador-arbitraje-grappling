@@ -56,5 +56,14 @@
  "BLOCKSTAY": "Bloqueo que continúa",
  "BLOCKREACT": "Bloqueo que reacciona",
  "DQPUNCH": "Golpe a la cara",
- "DQEYE": "Dedos a los ojos"
+ "DQEYE": "Dedos a los ojos",
+ "KNEEBAR": "Palanca de rodilla (infantil)",
+ "CALF": "Calf slicer (infantil)",
+ "BICEP": "Bicep slicer (infantil)",
+ "TOEHOLD": "Toe hold (infantil)",
+ "GUILLOUT": "Guillotina con brazo fuera (infantil)",
+ "GUILLIN": "Guillotina con brazo dentro",
+ "FOOTSTR": "Llave de pie recta",
+ "SUBGUILIN": "Rendición: guillotina con brazo dentro",
+ "SUBFOOT": "Rendición: llave de pie recta"
 }

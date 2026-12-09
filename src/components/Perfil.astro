@@ -3,7 +3,7 @@
 <section id="v-perfil" hidden>
   <div class="card perfil-cab">
     <div class="avatar-wrap">
-      <div class="avatar" id="p-avatar" aria-label="Foto de perfil"><span id="p-ini">?</span></div>
+      <div id="p-avw"></div>
       <label class="btn sm" for="p-foto">Cambiar foto</label>
       <input type="file" id="p-foto" accept="image/jpeg,image/png,image/webp" hidden />
       <button class="btn sm" id="p-foto-del" hidden>Quitar</button>
@@ -11,6 +11,9 @@
     <div class="perfil-datos">
       <label for="p-nombre" class="muted">Nombre</label>
       <input id="p-nombre" maxlength="40" placeholder="Tu nombre de entrenador" autocomplete="nickname" />
+      <label for="p-cinturon" class="muted">Graduación</label>
+      <select id="p-cinturon"><option value="">Sin indicar</option><option value="white">Blanco</option><option value="blue">Azul</option><option value="purple">Morado</option><option value="brown">Marrón</option><option value="black">Negro</option></select>
+      <div class="seg" id="p-grados" role="group" aria-label="Grados"><button data-g="0">0</button><button data-g="1">1</button><button data-g="2">2</button><button data-g="3">3</button><button data-g="4">4</button></div>
       <p class="muted" id="p-racha"></p>
       <p class="muted" id="p-msg" role="status"></p>
     </div>

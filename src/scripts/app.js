@@ -2,6 +2,7 @@ import {$,toast} from '../lib/dom.js';
 import {NAMES,opp,fmt,esc,colorear} from '../lib/util.js';
 import {ACT,newState,score,add,undo,result} from '../lib/motor.js';
 import {genSim} from '../lib/simulador/generador.js';
+import {escenariosPara} from '../lib/simulador/escenarios.js';
 import {clasificar} from '../lib/simulador/comparar.js';
 import {initEntrenador} from './entrenador.js';
 import {initNotas} from './notas.js';
@@ -107,7 +108,7 @@ function render(){
 
 function startSim(){
  var limit=parseInt($('#dur').value,10);
- S=newState(limit);S.sim=genSim(limit,$('#scen').value);render();
+ S=newState(limit);S.sim=genSim(limit,$('#scen').value,$('#cat').value);render();
 }
 function sceneKey(e){return e.who+':'+e.code}
 function compareHtml(){
@@ -191,6 +192,12 @@ $('#b-run').addEventListener('click',function(){S.running=!S.running;lastTick=Da
 $('#b-undo').addEventListener('click',function(){undo(S);render()});
 $('#b-new').addEventListener('click',function(){mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
 $('#scen').addEventListener('change',function(){if(mode==='sim')startSim()});
+$('#cat').addEventListener('change',function(){
+ var kids=this.value==='kids';
+ $('#scen').innerHTML='<option value="">Aleatorio</option>'+escenariosPara(this.value).map(function(e){return '<option value="'+e[0]+'">'+esc(e[1].label)+'</option>'}).join('');
+ $('#dur').value=kids?'240':'300';
+ mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render());
+});
 $('#dur').addEventListener('change',function(){mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
 function setMode(m){mode=m;$('#m-free').setAttribute('aria-pressed',m==='free');$('#m-sim').setAttribute('aria-pressed',m==='sim');if(m==='sim')startSim();else{S=newState(parseInt($('#dur').value,10));render()}}
 $('#m-free').addEventListener('click',function(){setMode('free')});

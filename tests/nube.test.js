@@ -22,7 +22,7 @@ function falso(o){
   }
   return {log:log,c:{
     auth:{getSession:function(){return Promise.resolve({data:{session:o.sinSesion?null:{user:{id:'u1'}}}})},
-      signUp:function(x){log.push(['signUp',x]);return Promise.resolve({error:null,data:{session:o.sinSesionAlta?null:{}}})},signInWithPassword:function(x){log.push(['login',x]);return Promise.resolve({error:o.malaClave?{message:'Invalid login credentials'}:null})},resetPasswordForEmail:function(e,x){log.push(['reset',e,x]);return Promise.resolve({error:null})},signOut:function(){return Promise.resolve({})}},
+      signInWithOAuth:function(x){log.push(['oauth',x]);return Promise.resolve({error:null})},signUp:function(x){log.push(['signUp',x]);return Promise.resolve({error:null,data:{session:o.sinSesionAlta?null:{}}})},signInWithPassword:function(x){log.push(['login',x]);return Promise.resolve({error:o.malaClave?{message:'Invalid login credentials'}:null})},resetPasswordForEmail:function(e,x){log.push(['reset',e,x]);return Promise.resolve({error:null})},signOut:function(){return Promise.resolve({})}},
     from:q,
     storage:{from:function(){return {upload:function(r,b){log.push(['upload',r]);return Promise.resolve({error:null})},
       remove:function(r){log.push(['remove',r]);return Promise.resolve({})},
@@ -52,6 +52,11 @@ describe('nube',function(){
     var f=falso();await nube(f,crearStore(mem())).entrar('a@b.c','x');
     expect(f.log.some(function(x){return x[0]==='login'&&x[1].email==='a@b.c'})).toBe(true);
     await expect(nube(falso({malaClave:true}),crearStore(mem())).entrar('a@b.c','mal')).rejects.toThrow(/Invalid login/);
+  });
+  it('entrar con Google pide el proveedor y vuelve a la app',async function(){
+    var f=falso();await nube(f,crearStore(mem())).entrarGoogle();
+    var o=f.log.find(function(x){return x[0]==='oauth'})[1];
+    expect(o.provider).toBe('google');expect(o.options.redirectTo).toBe('https://r/');
   });
   it('recuperar contraseña usa el redirect',async function(){
     var f=falso();await nube(f,crearStore(mem())).recuperar('a@b.c');

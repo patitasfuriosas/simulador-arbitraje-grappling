@@ -6,6 +6,7 @@ import {crearStore} from '../lib/perfil/store.js';
 import {crearNube} from '../lib/perfil/nube.js';
 import {totales,porTema,temasDebiles,seleccionRepaso,porSecuencia,racha} from '../lib/perfil/stats.js';
 import {redimensionarAvatar} from '../lib/perfil/imagen.js';
+import {fotoHtml,etiqueta} from '../lib/perfil/cinturon.js';
 import {iniciarRepaso} from './entrenador.js';
 
 /* La clave "publishable" de Supabase es pública por diseño; la seguridad la dan las políticas RLS.
@@ -13,7 +14,9 @@ import {iniciarRepaso} from './entrenador.js';
 var SB_URL=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_URL)||'https://dceibddbmfngkcqufzoj.supabase.co';
 var SB_KEY=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_KEY)||'sb_publishable_33mCOn29uY6ve5a_K9jPzw__ujOd-Sh';
 
-var store=null,nube=null,usuario=null,timer=null,ocupado=false,modoCuenta='entrar';
+var store=null,nube=null,usuario=null,timer=null,ocupado=false,modoCuenta='entrar',consent=null;
+var GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> ';
+var FLAG_CONSENT='grappling-referee.consent.pendiente';
 var VERSION_CONSENTIMIENTO='1';
 var keyOf=function(q){return hash53(q.q)};
 
@@ -38,6 +41,7 @@ function programarSync(){
 var fallo=false,reintentos=0,estadoTxt='';
 async function sync(silencioso){
   if(ocupado||!nube||!usuario)return;
+  if(consent===false){estado('Acepta la visibilidad de tus datos para sincronizar.');return}
   ocupado=true;estado('Sincronizando…');
   try{var r=await nube.sincronizar();fallo=false;reintentos=0;
     estado('Todo sincronizado'+(r.subidas?' · '+r.subidas+' subidas':'')+(r.bajadas?' · '+r.bajadas+' descargadas':'')+'.');pintar()}
@@ -59,9 +63,11 @@ function pintarSiVisible(){var v=$('#v-perfil');if(v&&!v.hidden)pintar()}
 function pintar(){
   var d=getStore().datos(),p=d.profile;
   $('#p-nombre').value!==p.name&&document.activeElement!==$('#p-nombre')&&($('#p-nombre').value=p.name);
-  var av=$('#p-avatar');
-  if(p.avatar){av.innerHTML='<img alt="" src="'+esc(p.avatar)+'">'}
-  else{av.innerHTML='<span id="p-ini">'+esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'}
+  var inner=p.avatar?'<img alt="" src="'+esc(p.avatar)+'">':'<span>'+esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>';
+  $('#p-avw').innerHTML=fotoHtml(inner,p.belt,p.stripes,'lg');
+  $('#p-cinturon').value=p.belt||'';
+  $('#p-grados').hidden=!p.belt;
+  Array.prototype.forEach.call(document.querySelectorAll('#p-grados button'),function(b){b.setAttribute('aria-pressed',String(parseInt(b.dataset.g,10)===(p.stripes|0)))});
   $('#p-foto-del').hidden=!p.avatar;
   var t=totales(d.attempts,d.sessions),r=racha(d.attempts.concat(d.sessions));
   $('#p-racha').textContent=r?((r===1?'Racha: 1 día entrenando.':'Racha: '+r+' días seguidos entrenando.')):'Entrena hoy para empezar una racha.';
@@ -83,10 +89,28 @@ function pintar(){
   pintarCuenta();
 }
 
+/* Tras iniciar sesión (email o Google): registra el consentimiento si venía marcado en el alta
+   y, si falta, la cuenta queda sin sincronizar hasta que lo acepte. */
+async function postLogin(){
+  usuario=await nube.usuario();consent=null;
+  if(usuario){
+    try{
+      var ok=await nube.consentido();
+      var pend=null;try{pend=localStorage.getItem(FLAG_CONSENT);localStorage.removeItem(FLAG_CONSENT)}catch(e){}
+      if(!ok&&pend){await nube.aceptarConsentimiento(pend);ok=true}
+      consent=ok;
+    }catch(e){consent=null}
+  }
+  pintarCuenta();
+  if(usuario&&consent!==false)sync(true);
+}
+
 function pintarCuenta(){
   var c=$('#p-cuenta');
   if(!nube||!nube.configurada()){c.innerHTML='<p class="muted">La copia en la nube no está configurada: falta la URL de Supabase. Crea un archivo <code>.env</code> en la raíz del proyecto con <code>PUBLIC_SUPABASE_URL=https://TU-PROYECTO.supabase.co</code> y reinicia <code>npm run dev</code>.</p>';return}
-  if(usuario){
+  if(usuario&&consent===false){
+    c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>.</p><div class="consent-box"><p>Para usar la cuenta debes aceptar que tus datos de rendimiento en la app (aciertos, estadísticas del simulador, nombre y foto) sean visibles para el resto de usuarios registrados. Puedes retirarlo cuando quieras.</p><div class="row"><button class="btn pri" id="p-acepto">Acepto</button><button class="btn" id="p-salir">Cerrar sesión</button></div></div><p class="muted" id="p-cuenta-estado">'+esc(estadoTxt)+'</p>';
+  }else if(usuario){
     c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>. Tus datos se guardan en la nube automáticamente.</p><div class="row">'+(fallo?'<button class="btn pri" id="p-sync">Reintentar ahora</button>':'')+'<button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado">'+esc(estadoTxt)+'</p>';
   }else{
     var reg=modoCuenta==='registro';
@@ -95,6 +119,7 @@ function pintarCuenta(){
      '<input id="p-pass" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="Contraseña'+(reg?' (mín. 8 caracteres)':'')+'" />'+
      (reg?'<label class="consent"><input type="checkbox" id="p-consent" /> <span>Acepto que mis datos de rendimiento en la app (aciertos, estadísticas del simulador, nombre y foto) sean visibles para el resto de usuarios registrados. Puedo retirarlo cuando quiera.</span></label>':'')+
      '<div class="row"><button class="btn pri" type="submit" id="p-entrar">'+(reg?'Crear cuenta':'Entrar')+'</button>'+(reg?'':'<button class="btn" type="button" id="p-olvide">He olvidado la contraseña</button>')+'</div></form>'+
+     '<div class="o">o</div><button class="btn gbtn" type="button" id="p-google">'+GLOGO+(reg?'Registrarme con Google':'Entrar con Google')+'</button>'+
      '<p class="muted" id="p-cuenta-estado"></p>';
   }
 }
@@ -109,6 +134,13 @@ export function initPerfil(){
   $('#p-nombre').addEventListener('change',function(){
     var n=this.value.trim();if(!n){msg('Escribe un nombre.');return}
     store.setNombre(n);msg('Nombre guardado.');pintar();programarSync();
+  });
+  $('#p-cinturon').addEventListener('change',function(){
+    store.setGraduacion(this.value||null,this.value?store.perfil().stripes:0);msg(this.value?etiqueta(this.value,store.perfil().stripes)+' guardado.':'Graduación quitada.');pintar();programarSync();
+  });
+  $('#p-grados').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    store.setGraduacion(store.perfil().belt,parseInt(b.dataset.g,10));msg('Grados actualizados.');pintar();programarSync();
   });
   $('#p-foto').addEventListener('change',async function(){
     var f=this.files&&this.files[0];this.value='';if(!f)return;
@@ -141,8 +173,20 @@ export function initPerfil(){
       try{await nube.recuperar(e1);estado('Te hemos enviado un email para restablecer la contraseña.')}catch(err){estado(err.message)}
       return;
     }
+    if(id==='p-google'||e.target.closest&&e.target.closest('#p-google')){
+      if(modoCuenta==='registro'){
+        if(!$('#p-consent').checked){estado('Para crear la cuenta debes aceptar que tus datos de rendimiento sean visibles.');return}
+        try{localStorage.setItem(FLAG_CONSENT,VERSION_CONSENTIMIENTO)}catch(err){}
+      }
+      try{estado('Redirigiendo a Google…');await nube.entrarGoogle()}catch(err){estado(err.message)}
+      return;
+    }
+    if(id==='p-acepto'){
+      try{await nube.aceptarConsentimiento(VERSION_CONSENTIMIENTO);consent=true;pintarCuenta();sync(true)}catch(err){estado(err.message)}
+      return;
+    }
     if(id==='p-sync'){reintentos=0;sync(false)}
-    if(id==='p-salir'){try{await nube.salir()}catch(err){}usuario=null;pintarCuenta();estado('Sesión cerrada.')}
+    if(id==='p-salir'){try{await nube.salir()}catch(err){}usuario=null;consent=null;pintarCuenta();estado('Sesión cerrada.')}
   });
   $('#p-cuenta').addEventListener('submit',async function(e){
     e.preventDefault();
@@ -153,10 +197,10 @@ export function initPerfil(){
       if(!$('#p-consent').checked){estado('Para crear la cuenta debes aceptar que tus datos de rendimiento sean visibles.');return}
       try{estado('Creando cuenta…');var r=await nube.registrar(em,pw,VERSION_CONSENTIMIENTO);
         if(r.confirmar){estado('Cuenta creada. Revisa tu email y confirma la dirección; después entra aquí.');modoCuenta='entrar';return}
-        usuario=await nube.usuario();pintarCuenta();sync(true)}catch(err){estado(err.message)}
+        await postLogin()}catch(err){estado(err.message)}
     }else{
       if(!pw){estado('Escribe tu contraseña.');return}
-      try{estado('Entrando…');await nube.entrar(em,pw);usuario=await nube.usuario();pintarCuenta();sync(true)}
+      try{estado('Entrando…');await nube.entrar(em,pw);await postLogin()}
       catch(err){estado(/Invalid login/i.test(err.message)?'Email o contraseña incorrectos.':/not confirmed/i.test(err.message)?'Confirma primero tu email.':err.message)}
     }
   });
@@ -169,6 +213,6 @@ export function initPerfil(){
 
   /* Recuperar sesión al abrir (también al volver del enlace mágico) */
   if(nube.configurada()){
-    nube.usuario().then(function(u){usuario=u;pintarCuenta();if(u)sync(true)}).catch(function(){});
+    postLogin().catch(function(){});
   }
 }

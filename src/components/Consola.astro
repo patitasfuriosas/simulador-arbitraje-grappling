@@ -1,5 +1,5 @@
 ---
-import SCEN from '../lib/simulador/escenarios.js';
+import {escenariosPara} from '../lib/simulador/escenarios.js';
 ---
 <section id="v-consola">
   <div class="card row">
@@ -7,9 +7,11 @@ import SCEN from '../lib/simulador/escenarios.js';
       <button id="m-free" aria-pressed="true">Libre</button>
       <button id="m-sim" aria-pressed="false">Combate simulado</button>
     </div>
+    <label for="cat" class="muted">Categoría</label>
+    <select id="cat"><option value="adult">U17, U20, Sénior y Veteranos</option><option value="kids">Infantil (U13 y U15)</option></select>
     <label for="dur" class="muted">Duración</label>
     <select id="dur"><option value="300">5:00 (U17, U20, Sénior)</option><option value="240">4:00 (U13, U15, Veteranos)</option></select>
-    <label for="scen" class="muted">Tipo de combate</label><select id="scen"><option value="">Aleatorio</option>{Object.entries(SCEN).map(([k,v])=>(<option value={k}>{v.label}</option>))}</select>
+    <label for="scen" class="muted">Tipo de combate</label><select id="scen"><option value="">Aleatorio</option>{escenariosPara('adult').map(([k,v])=>(<option value={k}>{v.label}</option>))}</select>
     <button class="btn" id="b-new">Nuevo combate</button>
     <button class="btn" id="b-undo">Deshacer último</button>
   </div>
