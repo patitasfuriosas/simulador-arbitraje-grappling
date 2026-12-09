@@ -211,3 +211,6 @@ textarea{min-height:90px;resize:vertical}
 .gbtn{display:inline-flex;gap:10px;align-items:center;justify-content:center;max-width:380px;width:100%;background:var(--surface)}
 .consent-box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft);max-width:480px}
 .consent-box p{margin:0 0 8px}
+.cuenta-card h2{margin-top:0}
+.cuenta-nota{margin:10px 0 0}
+.cuenta-sesion{margin:0 0 8px}

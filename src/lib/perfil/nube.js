@@ -70,6 +70,8 @@ export function crearNube(opts){
       var c=await cliente();var d=await c.storage.from(AVATAR_BUCKET).download(ruta);
       return d.error||!d.data?null:await blobADataUrl(d.data);
     },
+    /* Avisa cuando cambia la sesión (entrada desde otra pestaña, caducidad, cierre). */
+    async escuchar(cb){var c=await cliente();c.auth.onAuthStateChange(function(ev,ses){cb(ev,ses)})},
     async salir(){var c=await cliente();await c.auth.signOut();return true},
 
     /* Sube lo pendiente y, en un dispositivo nuevo, baja el historial. */

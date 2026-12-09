@@ -16,6 +16,7 @@ var SB_KEY=(import.meta.env&&import.meta.env.PUBLIC_SUPABASE_KEY)||'sb_publishab
 
 var store=null,nube=null,usuario=null,timer=null,ocupado=false,modoCuenta='entrar',consent=null;
 var GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> ';
+var FLAG_VOLVER='grappling-referee.volver.perfil';
 var FLAG_CONSENT='grappling-referee.consent.pendiente';
 var VERSION_CONSENTIMIENTO='1';
 var keyOf=function(q){return hash53(q.q)};
@@ -93,6 +94,7 @@ function pintar(){
    y, si falta, la cuenta queda sin sincronizar hasta que lo acepte. */
 async function postLogin(){
   usuario=await nube.usuario();consent=null;
+  if(usuario){try{if(localStorage.getItem(FLAG_VOLVER)){localStorage.removeItem(FLAG_VOLVER);location.hash='#perfil'}}catch(e){}}
   if(usuario){
     try{
       var ok=await nube.consentido();
@@ -106,12 +108,12 @@ async function postLogin(){
 }
 
 function pintarCuenta(){
-  var c=$('#p-cuenta');
+  var c=$('#p-cuenta'),nota=$('#p-cuenta-nota');if(nota)nota.hidden=!!usuario;
   if(!nube||!nube.configurada()){c.innerHTML='<p class="muted">La copia en la nube no está configurada: falta la URL de Supabase. Crea un archivo <code>.env</code> en la raíz del proyecto con <code>PUBLIC_SUPABASE_URL=https://TU-PROYECTO.supabase.co</code> y reinicia <code>npm run dev</code>.</p>';return}
   if(usuario&&consent===false){
     c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>.</p><div class="consent-box"><p>Para usar la cuenta debes aceptar que tus datos de rendimiento en la app (aciertos, estadísticas del simulador, nombre y foto) sean visibles para el resto de usuarios registrados. Puedes retirarlo cuando quieras.</p><div class="row"><button class="btn pri" id="p-acepto">Acepto</button><button class="btn" id="p-salir">Cerrar sesión</button></div></div><p class="muted" id="p-cuenta-estado">'+esc(estadoTxt)+'</p>';
   }else if(usuario){
-    c.innerHTML='<p>Sesión iniciada como <b>'+esc(usuario.email||'')+'</b>. Tus datos se guardan en la nube automáticamente.</p><div class="row">'+(fallo?'<button class="btn pri" id="p-sync">Reintentar ahora</button>':'')+'<button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado">'+esc(estadoTxt)+'</p>';
+    c.innerHTML='<p class="cuenta-sesion">Conectado como <b>'+esc(usuario.email||'')+'</b> · tus datos se guardan en la nube automáticamente.</p><div class="row">'+(fallo?'<button class="btn pri" id="p-sync">Reintentar ahora</button>':'')+'<button class="btn" id="p-salir">Cerrar sesión</button></div><p class="muted" id="p-cuenta-estado">'+esc(estadoTxt)+'</p>';
   }else{
     var reg=modoCuenta==='registro';
     c.innerHTML='<div class="seg" role="group" aria-label="Acceso"><button id="p-m-entrar" aria-pressed="'+(!reg)+'">Entrar</button><button id="p-m-reg" aria-pressed="'+reg+'">Crear cuenta</button></div>'+
@@ -128,7 +130,7 @@ export function initPerfil(){
   getStore();
   nube=crearNube({store:store,url:SB_URL,key:SB_KEY,
     redirect:location.origin+location.pathname,
-    crearCliente:async function(url,key){var m=await import('@supabase/supabase-js');return m.createClient(url,key,{db:{schema:'trainer'}})}});
+    crearCliente:async function(url,key){var m=await import('@supabase/supabase-js');return m.createClient(url,key,{db:{schema:'trainer'},auth:{flowType:'pkce'}})}});
   pintar();
 
   $('#p-nombre').addEventListener('change',function(){
@@ -178,6 +180,7 @@ export function initPerfil(){
         if(!$('#p-consent').checked){estado('Para crear la cuenta debes aceptar que tus datos de rendimiento sean visibles.');return}
         try{localStorage.setItem(FLAG_CONSENT,VERSION_CONSENTIMIENTO)}catch(err){}
       }
+      try{localStorage.setItem(FLAG_VOLVER,'1')}catch(err){}
       try{estado('Redirigiendo a Google…');await nube.entrarGoogle()}catch(err){estado(err.message)}
       return;
     }
@@ -214,5 +217,9 @@ export function initPerfil(){
   /* Recuperar sesión al abrir (también al volver del enlace mágico) */
   if(nube.configurada()){
     postLogin().catch(function(){});
+  nube.escuchar(function(ev,ses){
+    var id=ses&&ses.user?ses.user.id:null,actual=usuario?usuario.id:null;
+    if((ev==='SIGNED_IN'&&id!==actual)||(ev==='SIGNED_OUT'&&actual)){postLogin().catch(function(){})}
+  }).catch(function(){});
   }
 }
