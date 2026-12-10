@@ -236,3 +236,9 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 .scen-wrap{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .scen-wrap[hidden]{display:none}
 @media (max-width:720px){.scen-wrap{flex:1 1 100%}.scen-wrap select{flex:1 1 auto;min-width:0}}
+
+/* Pie de página */
+.pie{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;margin:18px 0 8px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pie a{color:var(--ink);font-weight:600}
+/* Texto suelto sobre el tatami: dentro de un panel */
+#v-consola>.row:not(.card){background:var(--surface);padding:8px 12px;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
