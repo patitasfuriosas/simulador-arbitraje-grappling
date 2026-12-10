@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 const {title='Simulador de arbitraje Grappling'}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -8,6 +9,14 @@ const {title='Simulador de arbitraje Grappling'}=Astro.props;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="theme-color" content="#b32630">
+<link rel="manifest" href={`${base}manifest.webmanifest`}>
+<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`}>
+<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grappling Ref">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script is:inline>try{var t=localStorage.getItem("grappling-referee.tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,5 +24,8 @@ const {title='Simulador de arbitraje Grappling'}=Astro.props;
 </head>
 <body>
 <slot />
+<script is:inline define:vars={{sw: `${base}sw.js`}}>
+if('serviceWorker' in navigator&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'||location.search.indexOf('sw=1')>=0){window.addEventListener('load',function(){navigator.serviceWorker.register(sw).catch(function(){})})}
+</script>
 </body>
 </html>

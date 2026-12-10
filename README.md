@@ -94,3 +94,13 @@ Si usas un dominio propio o un repo `USUARIO.github.io`, ajusta `SITE` y `BASE_P
 ## Reglas dudosas
 
 Las contradicciones del texto del reglamento y las diferencias con los apuntes del curso están en `src/content/dudas.md` y `src/data/apuntes.json`. Si el curso aclara algo, actualiza ahí el texto y el motor.
+
+## App instalable y sin conexión (PWA)
+
+La build genera `dist/sw.js` (service worker, plantilla en `sw-template.js`) con todos los ficheros de la app, que se guardan en el dispositivo en la primera visita. Después funciona sin conexión; si hay red, carga siempre la versión más reciente. La sincronización con Supabase se reanuda sola al volver la conexión.
+
+- **Android (Chrome):** aparece el botón «Instalar app» en la cabecera, o menú ⋮ → «Instalar aplicación».
+- **iPhone/iPad (Safari):** Compartir → «Añadir a pantalla de inicio». Tiene que ser Safari.
+- En `localhost` el service worker no se registra (evita cachés raras al desarrollar). Para probarlo en local: `npm run build && npm run preview` y abre `http://localhost:4321/?sw=1`.
+- Los iconos están en `public/`. Cada despliegue crea una versión nueva de la caché; las anteriores se borran solas.
+- Nota iOS: la app instalada tiene su propio almacenamiento, separado de Safari. Hay que iniciar sesión de nuevo dentro de ella (el inicio de sesión con Google en modo app instalada puede abrirse en Safari; si falla, usa correo y contraseña).

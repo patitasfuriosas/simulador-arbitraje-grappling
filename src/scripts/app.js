@@ -8,6 +8,7 @@ import {initEntrenador} from './entrenador.js';
 import {initNotas} from './notas.js';
 import {initPerfil,registrarSesionSim} from './perfil.js';
 import {initRanking} from './ranking.js';
+import {initPwa} from './pwa.js';
 import {initTema} from './tema.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
@@ -229,5 +230,5 @@ setInterval(function(){
 },200);
 
 
-buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();render();
+buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();initPwa();render();
 showView(location.hash.slice(1)||'consola');

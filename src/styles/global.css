@@ -242,3 +242,6 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 .pie a{color:var(--ink);font-weight:600}
 /* Texto suelto sobre el tatami: dentro de un panel */
 #v-consola>.row:not(.card){background:var(--surface);padding:8px 12px;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.cab-btns{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.cab-btns .btn[hidden]{display:none}
