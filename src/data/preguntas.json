@@ -976,7 +976,7 @@
  },
  {
   "t": "Puntuación",
-  "q": "Rojo completa un derribo de amplitud y la acción sale del tapiz antes de los 3 s de control. ¿Puntos?",
+  "q": "Rojo completa un derribo de amplitud, pero la cabeza de uno de los dos sobrepasa la zona de protección antes de que haya 3 s de control. ¿Puntos?",
   "o": [
    "1 de ataque",
    "3",
@@ -984,7 +984,7 @@
    "0"
   ],
   "a": 0,
-  "w": "Un derribo de amplitud sin 3 s de control, por volver a pie o salir del tapiz, da solo 1 punto de ataque.",
+  "w": "Sin 3 s de control arriba no hay derribo: solo 1 punto de ataque (por salir del tapiz o por volver a pie). Si la acción continúa dentro de la zona de protección con las cabezas dentro, se espera 3 s y, si el control se asegura, se puntúa el derribo.",
   "r": "Art. 38, el ataque"
  },
  {
@@ -1974,5 +1974,31 @@
   "a": 1,
   "w": "Es una inversión desde posición de desventaja: 2 puntos con 3 s de control. La guardia cerrada no es posición dominante.",
   "r": "Arts. de Inversiones"
+ },
+ {
+  "t": "Puntuación",
+  "q": "A los 2 s del silbato inicial, Rojo levanta a Azul por encima de la cadera y lo derriba. Caen sobre la zona de protección, sin que la cabeza de nadie salga del tapiz, y Rojo se mantiene arriba en guardia cerrada de Azul 4 s. ¿Puntos?",
+  "o": [
+   "1 (ataque)",
+   "3",
+   "5 (3 + 2)",
+   "7"
+  ],
+  "a": 2,
+  "w": "Derribo de amplitud (3) más derribo rápido (+2). Con las cabezas dentro del área de protección se espera 3 s y, al asegurarse el control, se puntúa. La guardia cerrada no es posición dominante.",
+  "r": "Art. 38, derribo rápido y salida de límites"
+ },
+ {
+  "t": "Puntuación",
+  "q": "A los 2 s del silbato inicial, Rojo realiza un derribo de amplitud y, al caer, la cabeza de Azul sobrepasa la zona de protección antes de 3 s de control. ¿Puntos?",
+  "o": [
+   "5 (3 + 2)",
+   "3",
+   "1 (ataque)",
+   "0"
+  ],
+  "a": 2,
+  "w": "No se llegó a asegurar el control de 3 s: solo 1 punto de ataque. El derribo rápido también exige esos 3 s de control desde arriba.",
+  "r": "Art. 38, el ataque y derribo rápido"
  }
 ]

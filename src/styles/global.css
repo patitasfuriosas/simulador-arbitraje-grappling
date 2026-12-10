@@ -245,3 +245,11 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 
 .cab-btns{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
 .cab-btns .btn[hidden]{display:none}
+
+/* Comparación de marcadores al terminar un combate simulado */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.cmp-c{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px}
+.cmp-c.cok{border-color:var(--ok)}.cmp-c.cko{border-color:var(--red)}
+.cmp-h{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cmp-m{font-size:20px;font-family:var(--f-mono)}
+@media (max-width:560px){.cmp{grid-template-columns:1fr}}

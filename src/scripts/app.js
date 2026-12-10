@@ -139,7 +139,11 @@ function compareHtml(){
  var desc=function(r){return !r?'sin resultado':(r.pending?'empate, prórroga (defiende '+(r.defender?NAMES[r.defender]:'quien decida la moneda')+')':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')};
  var expEndT=exp.end?exp.ev[exp.ev.length-1].t:null;
  if(cut!==null&&!(exp.end&&expEndT>=cut))h+='<p><b>Diste el combate por terminado a las '+fmt(cut)+'</b> ('+colorear(esc(desc(ru)))+'), pero en ese momento el combate seguía en curso. Al final del combate completo el resultado era: <b>'+colorear(esc(desc(re)))+'</b>. Las acciones que no llegaste a ver no se cuentan como falladas.</p>';
- else h+='<p>Resultado esperado: <b>'+colorear(esc(desc(re)))+'</b>. El tuyo: <b>'+colorear(esc(desc(ru)))+'</b>.</p>';
+ var sE=score(exp),sU=score(S);
+ var igual=sE.R===sU.R&&sE.B===sU.B&&sE.C.R===sU.C.R&&sE.C.B===sU.C.B&&desc(re)===desc(ru);
+ var caja=function(tit,sc,r,cls){return '<div class="cmp-c '+cls+'"><span class="cmp-h">'+tit+'</span><b class="cmp-m"><span class="cn cr">Rojo</span> '+sc.R+' – '+sc.B+' <span class="cn cb">Azul</span></b><span>Amonestaciones: Rojo '+sc.C.R+' · Azul '+sc.C.B+'</span><span>'+colorear(esc(desc(r)))+'</span></div>'};
+ h+='<div class="cmp">'+caja('Debería haber sido',sE,re,'cok')+caja('Tu marcador',sU,ru,igual?'cok':'cko')+'</div>';
+ if(igual)h+='<p class="muted">Tu marcador coincide con el correcto.</p>';
  h+='<h3 style="margin-top:12px">Secuencia a secuencia</h3>'+rows;
  h+='<button class="btn pri" id="s-again">Generar otro combate</button>';
  return h;
