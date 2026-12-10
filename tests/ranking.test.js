@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {compararLista,marcador,ordenarRanking,resumen} from '../src/lib/perfil/versus.js';
-describe('versus',function(){
+import {compararLista,marcador,ordenarRanking,resumen} from '../src/lib/perfil/ranking.js';
+describe('ranking',function(){
   var A=[{topic:'Puntos',n:10,ok:9},{topic:'Sanciones',n:4,ok:1},{topic:'Solo A',n:2,ok:2}];
   var B=[{topic:'Puntos',n:5,ok:3},{topic:'Sanciones',n:4,ok:1},{topic:'Solo B',n:3,ok:0}];
   it('solo temas comunes, con ganador y empate',function(){

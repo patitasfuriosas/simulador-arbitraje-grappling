@@ -203,3 +203,20 @@ describe('categoría infantil (U13/U15)',()=>{
     for(let i=0;i<60;i++){const g=genSim(240,'ninos2','kids');expect(result(g.exp).method).toBe('SUB')}
   });
 });
+
+describe('guillotina, espalda e inversiones',()=>{
+  it('escenario espalda: juego perfecto en verde, sin fugas y con inversiones esperadas',()=>{
+    for(let i=0;i<80;i++){
+      const g=genSim(300,'espalda');
+      g.items.forEach(x=>expect(x.text).not.toMatch(LEAK));
+      const r=clasificar(g.items,play(g),null);
+      expect(r.bad+r.part).toBe(0);
+      expect(g.items.some(x=>x.aw.some(a=>a.code==='REV'))).toBe(true);
+    }
+  });
+  it('guillotina desde montada: ataque solo con 3 s o más de peligro',()=>{
+    const q=SEQ.find(s=>s.id==='GUILREV');
+    expect(q.aw(2).map(a=>a[1])).toEqual(['MOUNT','REV']);
+    expect(q.aw(3).map(a=>a[1])).toEqual(['MOUNT','ATK','REV']);
+  });
+});

@@ -1,7 +1,7 @@
 import NOMBRES from '../data/secuencias_nombres.json';
 import {$} from '../lib/dom.js';
 import {esc} from '../lib/util.js';
-import {compararLista,marcador,ordenarRanking,resumen} from '../lib/perfil/versus.js';
+import {compararLista,marcador,ordenarRanking,resumen} from '../lib/perfil/ranking.js';
 import {fotoHtml} from '../lib/perfil/cinturon.js';
 import {contexto,versionConsentimiento,sincronizarYa} from './perfil.js';
 
@@ -18,10 +18,10 @@ async function cargar(){
   try{
     if(!c.nube||!c.nube.configurada()){estado('<div class="card"><p class="muted">La comparación necesita la copia en la nube, que no está configurada.</p></div>');return}
     var u=c.usuario||await c.nube.usuario();
-    if(!u){estado('<div class="card"><h2>Versus</h2><p>Para compararte con otros árbitros, inicia sesión o crea una cuenta en la pestaña <a href="#perfil">Perfil</a>.</p></div>');return}
+    if(!u){estado('<div class="card"><h2>Ranking</h2><p>Para compararte con otros árbitros, inicia sesión o crea una cuenta en la pestaña <a href="#perfil">Perfil</a>.</p></div>');return}
     yo=u.id;
     if(!(await c.nube.consentido())){
-      estado('<div class="card"><h2>Versus</h2><p>Para ver y comparar a otros árbitros, tus datos de rendimiento (aciertos, estadísticas del simulador, nombre y foto) tienen que ser visibles para el resto de usuarios registrados.</p><button class="btn pri" id="vs-acepto">Acepto que mis datos sean visibles</button> <span class="muted" id="vs-msg"></span></div>');return}
+      estado('<div class="card"><h2>Ranking</h2><p>Para ver y comparar a otros árbitros, tus datos de rendimiento (aciertos, estadísticas del simulador, nombre y foto) tienen que ser visibles para el resto de usuarios registrados.</p><button class="btn pri" id="vs-acepto">Acepto que mis datos sean visibles</button> <span class="muted" id="vs-msg"></span></div>');return}
     estado('<p class="muted">Cargando…</p>');
     await sincronizarYa();
     lista=ordenarRanking(await c.nube.ranking());
@@ -72,11 +72,11 @@ async function duelo(uid){
   }catch(e){$('#vs-duelo').innerHTML='<div class="card"><p>No se pudo comparar: '+esc(e.message)+'</p></div>'}
 }
 
-export function initVersus(){
-  document.querySelector('#tabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(t&&t.dataset.v==='versus')cargar()});
-  window.addEventListener('hashchange',function(){if(location.hash==='#versus')cargar()});
-  if(location.hash==='#versus')setTimeout(cargar,300);
-  $('#v-versus').addEventListener('click',async function(e){
+export function initRanking(){
+  document.querySelector('#tabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(t&&t.dataset.v==='ranking')cargar()});
+  window.addEventListener('hashchange',function(){if(location.hash==='#ranking')cargar()});
+  if(location.hash==='#ranking')setTimeout(cargar,300);
+  $('#v-ranking').addEventListener('click',async function(e){
     var c=contexto(),b=e.target.closest('[data-vs]');
     if(b){duelo(b.dataset.vs);return}
     if(e.target.id==='vs-acepto'){

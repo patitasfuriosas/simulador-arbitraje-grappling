@@ -4,23 +4,28 @@ import Consola from '../components/Consola.astro';
 import Entrenador from '../components/Entrenador.astro';
 import Referencia from '../components/Referencia.astro';
 import Perfil from '../components/Perfil.astro';
-import Versus from '../components/Versus.astro';
+import Ranking from '../components/Ranking.astro';
 ---
 <Base>
 <div class="wrap">
-<h1>Simulador de arbitraje Grappling</h1>
-<p class="sub">Reglamento nacional FELODA/UWW, noviembre 2025. Grappling y Grappling-Gi.</p>
+<header class="cab">
+<div class="cab-top">
+<div><h1>Simulador de arbitraje Grappling</h1>
+<p class="sub">Reglamento nacional FELODA/UWW, noviembre 2025. Grappling y Grappling-Gi.</p></div>
+<button class="btn sm" id="tema" type="button" aria-label="Cambiar tema de color">Tema: Auto</button>
+</div>
 <div class="tabs" role="tablist" id="tabs">
   <button class="tab" role="tab" data-v="consola" aria-selected="true">Consola de mesa</button>
   <button class="tab" role="tab" data-v="entrenador" aria-selected="false">Entrenador de decisiones</button>
   <button class="tab" role="tab" data-v="referencia" aria-selected="false">Referencia y notas</button>
-  <button class="tab" role="tab" data-v="versus" aria-selected="false">Versus</button>
+  <button class="tab" role="tab" data-v="ranking" aria-selected="false">Ranking</button>
   <button class="tab" role="tab" data-v="perfil" aria-selected="false">Perfil</button>
 </div>
+</header>
 <Consola />
 <Entrenador />
 <Referencia />
-<Versus />
+<Ranking />
 <Perfil />
 </div>
 <div class="toast" id="toast" role="status" hidden></div>

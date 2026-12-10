@@ -16,6 +16,7 @@ export const SCEN={
  prog:{label:'Puntos: progresión y combinaciones',plan:[['T3MOUNT','X'],['REVSIDE','Y'],['ATK2','Y'],['T3BACK','X']]},
  block:{label:'Bloqueo y activity time',plan:[['T2','X',4],['BLOCK','Y'],['ATK','X',4]]},
  tramp:{label:'Trampas: casi nada puntúa',plan:[['T2','X',4],['REV','Y',2],['ATK','X',2],['RNC','Y'],['WRIST','X'],['ACTIVEGUARD','Y'],['GRIPNOGI','X'],['ZONE','Y']]},
+ espalda:{label:'Guillotinas, espaldas e inversiones desde la montada',plan:[['T2','X',4],[['BACKINV','GUILREV'],'X'],['REVBACK','X'],['BACKESC','Y']]},
  ninos1:{kids:1,label:'Infantil: técnicas no permitidas por edad',plan:[['T2','X',4],[['KNEEBAR','TOEHOLD','CALF','BICEP'],'Y'],['REV','Y',4],['GUILLOUT','X']]},
  ninos2:{kids:1,label:'Infantil: técnicas permitidas (brazo dentro y llave recta)',plan:[['T2','X',4],['FOOTSTR','Y'],['GUILLIN','X'],[['SUBGUILIN','SUBFOOT'],'Y']]},
  ninos3:{kids:1,label:'Infantil: trampas de edad',plan:[['T3SIDE','X'],['ATK','Y',4],[['KNEEBAR','CALF'],'X'],['GUILLIN','Y'],['PAS','X']]}

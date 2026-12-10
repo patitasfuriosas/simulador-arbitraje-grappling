@@ -48,7 +48,7 @@ export function crearNube(opts){
       var r=await c.auth.resetPasswordForEmail(email,{redirectTo:redirect});
       fallo(r.error,'Recuperación');return true;
     },
-    /* ---- Visibilidad y Versus (migración 3) ---- */
+    /* ---- Visibilidad y Ranking (migración 3) ---- */
     async consentido(){
       var c=await cliente(),u=await this.usuario();if(!u)return false;
       var r=await c.from('profiles').select('consent_at').eq('user_id',u.id).maybeSingle();

@@ -1909,5 +1909,70 @@
   "a": 1,
   "w": "Las restricciones por edad del art. 44 son solo para U13 y U15. Los Veteranos comparten con ellos la duración de 4 minutos.",
   "r": "Arts. 24 y 44"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo, en montada total, aprieta una guillotina con peligro real 4 s. Azul invierte con la cabeza atrapada y luego se libera y mantiene 3 s el control arriba en la guardia cerrada de Rojo. ¿Qué se anota?",
+  "o": [
+   "Solo 2 puntos de inversión a Azul",
+   "1 punto de ataque a Rojo y 2 de inversión a Azul",
+   "1 punto de ataque a Rojo y 4 por la guardia a Azul",
+   "Nada: la guillotina anula todo"
+  ],
+  "a": 1,
+  "w": "Ataque (1) a Rojo al escapar Azul con 3 s o más de peligro real; inversión (2) a Azul, con los 3 s de control contados desde que está libre. La guardia cerrada no es posición dominante.",
+  "r": "Arts. de El Ataque y de Inversiones"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Un grappler invierte una posición mientras sigue bajo una guillotina. ¿Cuándo empiezan a contar sus 3 s de control?",
+  "o": [
+   "Al invertir la posición",
+   "Cuando el rival suelta el agarre o él escapa de la sumisión",
+   "A los 3 s de empezar la guillotina",
+   "No cuentan en ningún caso"
+  ],
+  "a": 1,
+  "w": "El de arriba no obtiene el control si está bajo un ataque de sumisión; debe primero escapar del intento.",
+  "r": "Situaciones de Control"
+ },
+ {
+  "t": "Puntuación",
+  "q": "¿Qué se exige para puntuar montada trasera (4 puntos)?",
+  "o": [
+   "Pecho en la espalda del rival, talones entre sus muslos o pies cruzados, hasta un brazo atrapado, 3 s",
+   "Solo agarrar la espalda con los brazos 3 s",
+   "Pecho en la espalda y estar siempre arriba, sin ganchos",
+   "Ganchos con las dos piernas y los dos brazos libres"
+  ],
+  "a": 0,
+  "w": "Montada trasera: control desde detrás con pecho en la espalda, talones entre los muslos o pies cruzados, atrapando hasta un brazo, 3 s. El body triangle también vale 4.",
+  "r": "Montada trasera"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo anota la montada total (4) y después toma la espalda con ganchos 3 s. ¿Puntúa la espalda?",
+  "o": [
+   "No, ya ha anotado una posición dominante",
+   "Sí, es progresión (lateral < total < trasera)",
+   "Solo si Azul no se mueve",
+   "Solo si hubo reseteo"
+  ],
+  "a": 1,
+  "w": "La progresión es lateral > total > trasera: tras la montada total se puede anotar la trasera. Lo regresivo no puntúa.",
+  "r": "Sistema de anotación progresiva"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Azul se libera de la espalda de Rojo y queda arriba en la guardia cerrada de Rojo con 3 s de control. ¿Qué se le anota?",
+  "o": [
+   "Nada, escapar no puntúa",
+   "Inversión: 2 puntos",
+   "Inversión más 4 por la guardia",
+   "Derribo: 2 puntos"
+  ],
+  "a": 1,
+  "w": "Es una inversión desde posición de desventaja: 2 puntos con 3 s de control. La guardia cerrada no es posición dominante.",
+  "r": "Arts. de Inversiones"
  }
 ]

@@ -7,7 +7,8 @@ import {clasificar} from '../lib/simulador/comparar.js';
 import {initEntrenador} from './entrenador.js';
 import {initNotas} from './notas.js';
 import {initPerfil,registrarSesionSim} from './perfil.js';
-import {initVersus} from './versus.js';
+import {initRanking} from './ranking.js';
+import {initTema} from './tema.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
 var S=newState(300);
@@ -146,9 +147,9 @@ function compareHtml(){
 /* ---------- Eventos ---------- */
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)showView(b.dataset.v)});
 function showView(v){
- if(['consola','entrenador','referencia','perfil','versus'].indexOf(v)<0)v='consola';
+ if(['consola','entrenador','referencia','perfil','ranking'].indexOf(v)<0)v='consola';
  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v?'true':'false')});
- ['consola','entrenador','referencia','perfil','versus'].forEach(function(x){$('#v-'+x).hidden=x!==v});
+ ['consola','entrenador','referencia','perfil','ranking'].forEach(function(x){$('#v-'+x).hidden=x!==v});
  if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
 }
 window.addEventListener('hashchange',function(){showView(location.hash.slice(1))});
@@ -199,7 +200,7 @@ $('#cat').addEventListener('change',function(){
  mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render());
 });
 $('#dur').addEventListener('change',function(){mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
-function setMode(m){mode=m;$('#m-free').setAttribute('aria-pressed',m==='free');$('#m-sim').setAttribute('aria-pressed',m==='sim');if(m==='sim')startSim();else{S=newState(parseInt($('#dur').value,10));render()}}
+function setMode(m){mode=m;$('#scen-wrap').hidden=(m!=='sim');$('#m-free').setAttribute('aria-pressed',m==='free');$('#m-sim').setAttribute('aria-pressed',m==='sim');if(m==='sim')startSim();else{S=newState(parseInt($('#dur').value,10));render()}}
 $('#m-free').addEventListener('click',function(){setMode('free')});
 $('#m-sim').addEventListener('click',function(){setMode('sim')});
 $('#simbox').addEventListener('click',function(e){
@@ -228,5 +229,5 @@ setInterval(function(){
 },200);
 
 
-buildCols();initEntrenador();initNotas();initPerfil();initVersus();render();
+buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();render();
 showView(location.hash.slice(1)||'consola');

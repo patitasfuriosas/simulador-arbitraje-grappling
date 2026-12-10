@@ -65,5 +65,10 @@
  "GUILLIN": "Guillotina con brazo dentro",
  "FOOTSTR": "Llave de pie recta",
  "SUBGUILIN": "Rendición: guillotina con brazo dentro",
- "SUBFOOT": "Rendición: llave de pie recta"
+ "SUBFOOT": "Rendición: llave de pie recta",
+ "GUILREV": "Guillotina desde la montada con inversión",
+ "BACKINV": "Espalda desde la montada y liberación",
+ "MOUNTBACK": "Montada y toma de espalda",
+ "BACKESC": "Espalda tras derribo y liberación",
+ "REVBACK": "Inversión directa a la espalda"
 }
