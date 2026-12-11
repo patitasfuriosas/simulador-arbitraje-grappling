@@ -9,6 +9,8 @@ import {initNotas} from './notas.js';
 import {initPerfil,registrarSesionSim} from './perfil.js';
 import {initRanking} from './ranking.js';
 import {initPwa} from './pwa.js';
+import {initAlegaciones,prepararReportes} from './alegaciones.js';
+import {contextoFila} from '../lib/perfil/alegaciones.js';
 import {initTema} from './tema.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
@@ -118,7 +120,7 @@ function compareHtml(){
  var stop=sm.stopIdx!=null?sm.stopIdx:null,cut=stop!==null?sm.items[stop].t:null;
  var ENDLAB={SUB:'Gana por sumisión',DQ:'Gana por descalificación del rival',INJ:'Gana por lesión del rival',PRO:'Gana la prórroga'};
  var lab=function(k){var p=k.split(':'),c=p[1];return NAMES[p[0]]+': '+(c.indexOf('END')===0?ENDLAB[c.slice(3)]:ACT[c].lab)};
- var cl=clasificar(sm.items,S.ev,stop),rows='';
+ var cl=clasificar(sm.items,S.ev,stop),rows='',reps=[];
  sm.items.forEach(function(it,ix){
   var r=cl.rows[ix],st=r.st,msg,det=[];
   if(st==='unseen')msg='No llegaste a verla.';
@@ -131,8 +133,10 @@ function compareHtml(){
    if(!r.done.length&&r.expected.length)det.push('No anotaste nada.');
   }
   var a=it.aw.filter(function(x){return x.who!=='*'}).map(function(x){var d=ACT[x.code];return NAMES[x.who]+': '+d.lab+(d.pen?' (a '+NAMES[x.who]+', puntos al rival)':'')});
-  rows+='<div class="ev '+st+'"><span class="t">'+fmt(it.t)+'</span>'+colorear(esc(it.text))+'<span class="st">'+colorear(esc(msg+(det.length?' '+det.join(' '):'')))+'</span><span class="muted">Solución: '+(a.length?colorear(esc(a.join(' + '))):'sin puntos')+'. '+colorear(esc(it.why))+'</span></div>';
+  reps[ix]=contextoFila(it,r,a.join(' + '));
+  rows+='<div class="ev '+st+'"><span class="t">'+fmt(it.t)+'</span>'+colorear(esc(it.text))+'<span class="st">'+colorear(esc(msg+(det.length?' '+det.join(' '):'')))+'</span><span class="muted">Solución: '+(a.length?colorear(esc(a.join(' + '))):'sin puntos')+'. '+colorear(esc(it.why))+'</span>'+(st!=='unseen'?'<button class="btn sm rep-b" type="button" data-rep="'+ix+'">Reportar o preguntar sobre esta acción</button><div class="rep-f" id="rep-'+ix+'" hidden></div>':'')+'</div>';
  });
+ prepararReportes(reps);
  var h='<h3>Resultado de la comprobación</h3>';
  h+='<div class="tally"><span class="t-ok">✓ '+cl.ok+' correctas</span><span class="t-part">! '+cl.part+' incompletas</span><span class="t-bad">✗ '+cl.bad+' con fallo</span></div>';
  var re=result(exp),ru=result(S);
@@ -152,9 +156,9 @@ function compareHtml(){
 /* ---------- Eventos ---------- */
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)showView(b.dataset.v)});
 function showView(v){
- if(['consola','entrenador','referencia','perfil','ranking'].indexOf(v)<0)v='consola';
+ if(['consola','entrenador','referencia','ranking','alegaciones','perfil','faq'].indexOf(v)<0)v='consola';
  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v?'true':'false')});
- ['consola','entrenador','referencia','perfil','ranking'].forEach(function(x){$('#v-'+x).hidden=x!==v});
+ ['consola','entrenador','referencia','ranking','alegaciones','perfil','faq'].forEach(function(x){$('#v-'+x).hidden=x!==v});
  if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
 }
 window.addEventListener('hashchange',function(){showView(location.hash.slice(1))});
@@ -234,5 +238,5 @@ setInterval(function(){
 },200);
 
 
-buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();initPwa();render();
+buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();initPwa();initAlegaciones();render();
 showView(location.hash.slice(1)||'consola');

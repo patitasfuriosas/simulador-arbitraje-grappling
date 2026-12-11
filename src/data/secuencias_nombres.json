@@ -70,5 +70,7 @@
  "BACKINV": "Espalda desde la montada y liberación",
  "MOUNTBACK": "Montada y toma de espalda",
  "BACKESC": "Espalda tras derribo y liberación",
- "REVBACK": "Inversión directa a la espalda"
+ "REVBACK": "Inversión directa a la espalda",
+ "T3FAST": "Derribo de amplitud en los primeros 3 s, sobre la zona de protección",
+ "T3FASTHEAD": "Derribo de amplitud en los primeros 3 s, cabeza fuera de la zona de protección"
 }

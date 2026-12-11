@@ -253,3 +253,21 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 .cmp-h{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .cmp-m{font-size:20px;font-family:var(--f-mono)}
 @media (max-width:560px){.cmp{grid-template-columns:1fr}}
+
+/* Alegaciones y FAQ */
+.tab .badge{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.rep-b{margin-top:6px}
+.rep-f{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.rep-f textarea,.al textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.rep-ok{margin:0}
+.al{border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--surface)}
+.al-pend{border-left-color:var(--warn)}.al-ok{border-left-color:var(--ok)}
+.al-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.al p{margin:6px 0}
+.chip{color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:12px;background:var(--soft)}
+.st-chip{margin-left:auto;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;border:1px solid}
+.st-chip.ok{color:var(--ok);border-color:var(--ok)}.st-chip.pend{color:var(--warn);border-color:var(--warn)}.st-chip.sin{color:var(--red);border-color:var(--red)}
+.al-r{margin-top:6px;padding:8px 10px;border-radius:6px;background:var(--soft);border-left:3px solid var(--ok)}
+.faq details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--surface)}
+.faq summary{cursor:pointer;font-weight:600}
+.faq ol,.faq ul{padding-left:20px}.faq li{margin:6px 0}

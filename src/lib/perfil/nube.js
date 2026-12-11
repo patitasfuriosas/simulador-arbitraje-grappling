@@ -65,6 +65,21 @@ export function crearNube(opts){
       return {temas:(t.data||[]).map(function(x){return Object.assign({topic:x.topic},num(x))}),
               secuencias:(q.data||[]).map(function(x){return Object.assign({sequence_id:x.sequence_id},num(x))})};
     },
+    /* ---- Alegaciones (quejas y dudas) ---- */
+    async enviarAlegacion(a){
+      var c=await cliente();var u=await this.usuario();
+      if(!u)throw new Error('Necesitas iniciar sesión para enviar alegaciones.');
+      var r=await c.from('alegaciones').upsert({id:a.id,tipo:a.tipo,sequence_id:a.sequence_id,situacion:a.situacion,solucion:a.solucion,mi_respuesta:a.mi_respuesta,comentario:a.comentario},{onConflict:'id',ignoreDuplicates:true});
+      fallo(r.error,'Alegación');return true;
+    },
+    async misAlegaciones(){
+      var c=await cliente();var r=await c.from('alegaciones').select('*').order('created_at',{ascending:false});
+      fallo(r.error,'Alegaciones');return r.data||[];
+    },
+    async retirarAlegacion(id){var c=await cliente();var r=await c.from('alegaciones').delete().eq('id',id);fallo(r.error,'Alegación');return true},
+    async esAdmin(){var c=await cliente();var r=await c.rpc('es_admin');if(r.error)return false;return r.data===true},
+    async alegacionesAdmin(){var c=await cliente();var r=await c.rpc('alegaciones_admin');fallo(r.error,'Alegaciones');return r.data||[]},
+    async responderAlegacion(id,texto){var c=await cliente();var r=await c.rpc('responder_alegacion',{p_id:id,p_respuesta:texto});fallo(r.error,'Respuesta');return true},
     async foto(ruta){
       if(!ruta)return null;
       var c=await cliente();var d=await c.storage.from(AVATAR_BUCKET).download(ruta);

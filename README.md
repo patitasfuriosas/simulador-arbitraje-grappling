@@ -66,7 +66,7 @@ tests/                 # Vitest
 
 La pestaña **Perfil** guarda nombre, foto y estadísticas (aciertos por tema, secuencias del simulador, racha) en el navegador. Con una cuenta se copian además a Supabase, esquema `trainer`, y se recuperan en otros dispositivos.
 
-1. En Supabase, SQL Editor: ejecuta en orden `supabase/01_esquema_trainer.sql`, `02_foto_perfil.sql`, `03_versus.sql` y `04_graduacion.sql`.
+1. En Supabase, SQL Editor: ejecuta en orden `supabase/01_esquema_trainer.sql`, `02_foto_perfil.sql`, `03_versus.sql`, `04_graduacion.sql` y `05_alegaciones.sql`.
 2. Settings > API > *Exposed schemas*: añade `trainer`.
 3. Authentication > URL Configuration: añade la URL de GitHub Pages en *Redirect URLs* (se usa en los emails de confirmación y de recuperar contraseña). El acceso es con email y contraseña; en Authentication > Providers > Email puedes desactivar *Confirm email* si no quieres confirmar por correo.
 4. En GitHub: Settings > Secrets and variables > Actions > *Variables*: crea `PUBLIC_SUPABASE_URL` con la URL del proyecto (`https://xxxx.supabase.co`).
@@ -104,3 +104,12 @@ La build genera `dist/sw.js` (service worker, plantilla en `sw-template.js`) con
 - En `localhost` el service worker no se registra (evita cachés raras al desarrollar). Para probarlo en local: `npm run build && npm run preview` y abre `http://localhost:4321/?sw=1`.
 - Los iconos están en `public/`. Cada despliegue crea una versión nueva de la caché; las anteriores se borran solas.
 - Nota iOS: la app instalada tiene su propio almacenamiento, separado de Safari. Hay que iniciar sesión de nuevo dentro de ella (el inicio de sesión con Google en modo app instalada puede abrirse en Safari; si falla, usa correo y contraseña).
+
+## Alegaciones (quejas y dudas) y administrador
+
+Al terminar un combate simulado, cada acción tiene un botón para reportar o preguntar. Las alegaciones se guardan en `trainer.alegaciones`; cada usuario ve las suyas y su estado (pendiente / contestada) en la pestaña **Alegaciones**. Si no hay red, se guardan en el dispositivo y se envían solas.
+
+- El administrador es el primer usuario del proyecto (`05_alegaciones.sql` lo añade a `trainer.admins` si la tabla está vacía). Comprueba quién es:
+  `select u.email from trainer.admins a join auth.users u on u.id = a.user_id;`
+- Cambiar de administrador: `delete from trainer.admins; insert into trainer.admins values ('<uuid>');`
+- El administrador ve en esa pestaña un panel con todas las alegaciones, filtros y un cuadro para contestar. Los usuarios no pueden editar ni contestar; solo retirar las propias mientras estén pendientes. Límite: 30 por usuario cada 24 h.

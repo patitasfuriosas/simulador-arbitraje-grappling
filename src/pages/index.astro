@@ -5,6 +5,8 @@ import Entrenador from '../components/Entrenador.astro';
 import Referencia from '../components/Referencia.astro';
 import Perfil from '../components/Perfil.astro';
 import Ranking from '../components/Ranking.astro';
+import Alegaciones from '../components/Alegaciones.astro';
+import Faq from '../components/Faq.astro';
 ---
 <Base>
 <div class="wrap">
@@ -19,14 +21,18 @@ import Ranking from '../components/Ranking.astro';
   <button class="tab" role="tab" data-v="entrenador" aria-selected="false">Entrenador de decisiones</button>
   <button class="tab" role="tab" data-v="referencia" aria-selected="false">Referencia y notas</button>
   <button class="tab" role="tab" data-v="ranking" aria-selected="false">Ranking</button>
+  <button class="tab" role="tab" data-v="alegaciones" aria-selected="false">Alegaciones</button>
   <button class="tab" role="tab" data-v="perfil" aria-selected="false">Perfil</button>
+  <button class="tab" role="tab" data-v="faq" aria-selected="false">FAQ</button>
 </div>
 </header>
 <Consola />
 <Entrenador />
 <Referencia />
 <Ranking />
+<Alegaciones />
 <Perfil />
+<Faq />
 <footer class="pie">
 <span>© {new Date().getFullYear()} José María García Serra. Todos los derechos reservados.</span>
 <a href="https://www.linkedin.com/in/jmgarciaserra/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
