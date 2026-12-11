@@ -113,7 +113,22 @@ async function postLogin(){
   if(usuario&&consent!==false)sync(true);
 }
 
+/* Texto de la pestaña: «Conectar / Registrar» sin sesión, «Perfil» con sesión (o si no hay nube). Se recuerda el último estado para no parpadear. */
+var CLAVE_SESION='grappling-referee.sesion.activa';
+function etiquetaTab(){
+  var t=document.querySelector('.tab[data-v="perfil"]');if(!t)return;
+  var txt='Perfil';
+  if(nube&&nube.configurada()){
+    var hay;
+    if(sesionComprobada){hay=!!usuario;try{localStorage.setItem(CLAVE_SESION,hay?'1':'0')}catch(e){}}
+    else{try{hay=localStorage.getItem(CLAVE_SESION)==='1'}catch(e){hay=false}}
+    if(!hay)txt='Conectar / Registrar';
+  }
+  if(t.textContent!==txt)t.textContent=txt;
+}
+
 function pintarCuenta(){
+  etiquetaTab();
   var c=$('#p-cuenta'),nota=$('#p-cuenta-nota');if(nota)nota.hidden=!!usuario||!sesionComprobada;
   /* Sin sesión (o mientras se comprueba) solo se ve el acceso; con sesión, el perfil. */
   $('#v-perfil').classList.toggle('perfil-bloqueado',!!(nube&&nube.configurada()&&!usuario));
@@ -141,6 +156,7 @@ export function initPerfil(){
     redirect:location.origin+location.pathname,
     crearCliente:async function(url,key){var m=await import('@supabase/supabase-js');return m.createClient(url,key,{db:{schema:'trainer'},auth:{flowType:'pkce'}})}});
   pintar();
+  etiquetaTab();
 
   $('#p-nombre').addEventListener('change',function(){
     var n=this.value.trim();if(!n){msg('Escribe un nombre.');return}

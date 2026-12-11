@@ -284,16 +284,18 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 :root[data-theme="pizarra"] .cab{background:none;border:0;box-shadow:none;padding:0;margin-bottom:0}
 :root[data-theme="pizarra"] .cab .sub{margin-bottom:8px}
 :root[data-theme="pizarra"] .cab .tabs{margin:12px 0 0;padding:6px 0 0 14px;border:0;gap:4px;align-items:flex-end;position:relative;z-index:2;margin-bottom:-6px}
-:root[data-theme="pizarra"] .tab{--tc:#ffd84d;background:var(--tc);color:#1f2933;border:0;border-radius:12px 12px 0 0;padding:9px 16px 11px;font-weight:600;box-shadow:0 -2px 4px rgba(0,0,0,.12)}
-:root[data-theme="pizarra"] .tab:nth-child(2){--tc:#8fd19e}
-:root[data-theme="pizarra"] .tab:nth-child(3){--tc:#8ec5ff}
-:root[data-theme="pizarra"] .tab:nth-child(4){--tc:#ffb36b}
-:root[data-theme="pizarra"] .tab:nth-child(5){--tc:#ff9fb8}
-:root[data-theme="pizarra"] .tab:nth-child(6){--tc:#c5a6ff}
-:root[data-theme="pizarra"] .tab:nth-child(7){--tc:#7fd6d0}
+:root[data-theme="pizarra"] .tab{background:var(--tc);color:#1f2933;border:0;border-radius:12px 12px 0 0;padding:9px 16px 11px;font-weight:600;box-shadow:0 -2px 4px rgba(0,0,0,.12)}
 :root[data-theme="pizarra"] .tab[aria-selected="true"]{padding-top:13px;padding-bottom:13px;font-weight:700;color:#1f2933}
-/* la pizarra: marco de aluminio y superficie blanca */
-:root[data-theme="pizarra"] section[id^="v-"]{position:relative;z-index:1;background:#fcfcf9;border:10px solid #c9ced6;border-radius:12px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+/* color de cada pestaña y del borde de su pizarra */
+:root[data-theme="pizarra"] .tab[data-v="consola"],:root[data-theme="pizarra"] #v-consola{--tc:#ffd84d}
+:root[data-theme="pizarra"] .tab[data-v="entrenador"],:root[data-theme="pizarra"] #v-entrenador{--tc:#8fd19e}
+:root[data-theme="pizarra"] .tab[data-v="referencia"],:root[data-theme="pizarra"] #v-referencia{--tc:#8ec5ff}
+:root[data-theme="pizarra"] .tab[data-v="ranking"],:root[data-theme="pizarra"] #v-ranking{--tc:#ffb36b}
+:root[data-theme="pizarra"] .tab[data-v="alegaciones"],:root[data-theme="pizarra"] #v-alegaciones{--tc:#ff9fb8}
+:root[data-theme="pizarra"] .tab[data-v="faq"],:root[data-theme="pizarra"] #v-faq{--tc:#7fd6d0}
+:root[data-theme="pizarra"] .tab[data-v="perfil"],:root[data-theme="pizarra"] #v-perfil{--tc:#c5a6ff}
+/* la pizarra: marco del color de la pestaña activa */
+:root[data-theme="pizarra"] section[id^="v-"]{position:relative;z-index:1;background:#fcfcf9;border:10px solid var(--tc,#c9ced6);border-radius:12px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
 :root[data-theme="pizarra"] .card{background:#fff;border-color:#dfe2e6;box-shadow:none}
 /* marcador */
 :root[data-theme="pizarra"] .board{background:none;color:var(--ink);overflow:visible;gap:12px;margin-top:16px;align-items:stretch}
@@ -328,3 +330,6 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 :root[data-theme="pizarra"] #logbox td,:root[data-theme="pizarra"] #logbox th{border-bottom-color:#bcd3ee}
 :root[data-theme="pizarra"] .pie{margin-top:22px}
 @media (max-width:720px){:root[data-theme="pizarra"] section[id^="v-"]{padding:12px;border-width:7px}:root[data-theme="pizarra"] .pts{font-size:56px}:root[data-theme="pizarra"] .clock{font-size:36px}:root[data-theme="pizarra"] .tab{padding:8px 12px 10px}}
+/* El cuadro de reporte debe respetar «hidden» (display:flex lo anulaba y salía vacío) */
+.rep-f[hidden]{display:none}
+.rep-b{display:block}
