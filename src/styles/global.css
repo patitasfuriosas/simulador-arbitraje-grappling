@@ -271,3 +271,60 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 .faq details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--surface)}
 .faq summary{cursor:pointer;font-weight:600}
 .faq ol,.faq ul{padding-left:20px}.faq li{margin:6px 0}
+
+/* =====================================================================
+   Estilo opcional «Pizarra»: pizarra de entrenador, pestañas de cuaderno y post-its.
+   Se activa con el botón Tema (data-theme="pizarra"). Va al final para ganar a los temas claro/oscuro.
+   ===================================================================== */
+:root[data-theme="pizarra"]{--bg:#e4dfd3;--surface:#fff;--ink:#1f2933;--muted:#4a5560;--line:#cfd3d8;--red:#c4262e;--blue:#1f5fbf;--ok:#1d7a4b;--warn:#9a5b00;--board:#fff;--boardink:#1f2933;--soft:#eef0f2;--marker:'Permanent Marker','Segoe Print','Bradley Hand','Comic Sans MS',cursive;color-scheme:light}
+:root[data-theme="pizarra"] body{background:#e4dfd3 radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px) 0 0/6px 6px}
+:root[data-theme="pizarra"] h1,:root[data-theme="pizarra"] h2{font-family:var(--marker);font-weight:400;letter-spacing:0}
+:root[data-theme="pizarra"] h1{font-size:30px}
+/* cabecera y pestañas de cuaderno */
+:root[data-theme="pizarra"] .cab{background:none;border:0;box-shadow:none;padding:0;margin-bottom:0}
+:root[data-theme="pizarra"] .cab .sub{margin-bottom:8px}
+:root[data-theme="pizarra"] .cab .tabs{margin:12px 0 0;padding:6px 0 0 14px;border:0;gap:4px;align-items:flex-end;position:relative;z-index:2;margin-bottom:-6px}
+:root[data-theme="pizarra"] .tab{--tc:#ffd84d;background:var(--tc);color:#1f2933;border:0;border-radius:12px 12px 0 0;padding:9px 16px 11px;font-weight:600;box-shadow:0 -2px 4px rgba(0,0,0,.12)}
+:root[data-theme="pizarra"] .tab:nth-child(2){--tc:#8fd19e}
+:root[data-theme="pizarra"] .tab:nth-child(3){--tc:#8ec5ff}
+:root[data-theme="pizarra"] .tab:nth-child(4){--tc:#ffb36b}
+:root[data-theme="pizarra"] .tab:nth-child(5){--tc:#ff9fb8}
+:root[data-theme="pizarra"] .tab:nth-child(6){--tc:#c5a6ff}
+:root[data-theme="pizarra"] .tab:nth-child(7){--tc:#7fd6d0}
+:root[data-theme="pizarra"] .tab[aria-selected="true"]{padding-top:13px;padding-bottom:13px;font-weight:700;color:#1f2933}
+/* la pizarra: marco de aluminio y superficie blanca */
+:root[data-theme="pizarra"] section[id^="v-"]{position:relative;z-index:1;background:#fcfcf9;border:10px solid #c9ced6;border-radius:12px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+:root[data-theme="pizarra"] .card{background:#fff;border-color:#dfe2e6;box-shadow:none}
+/* marcador */
+:root[data-theme="pizarra"] .board{background:none;color:var(--ink);overflow:visible;gap:12px;margin-top:16px;align-items:stretch}
+:root[data-theme="pizarra"] .side{position:relative;background:#fff;border:3px solid var(--c);border-radius:14px;padding:16px 14px 10px}
+:root[data-theme="pizarra"] .side .nm{position:absolute;top:-13px;left:14px;background:var(--c);color:#fff;font-family:var(--marker);font-weight:400;font-size:15px;letter-spacing:.04em;padding:0 10px;border-radius:4px;transform:rotate(-2deg)}
+:root[data-theme="pizarra"] .side.b .nm{left:auto;right:14px;transform:rotate(2deg)}
+:root[data-theme="pizarra"] .pts{font-family:var(--marker);font-weight:400;font-size:84px;color:var(--c)}
+:root[data-theme="pizarra"] .cs{color:var(--muted)}
+:root[data-theme="pizarra"] .clock{font-family:var(--marker);font-weight:400;font-size:56px;color:var(--ink)}
+:root[data-theme="pizarra"] .clock.low,:root[data-theme="pizarra"] .act{color:#b45309}
+:root[data-theme="pizarra"] .board .btn{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px;font-weight:700;text-align:center}
+:root[data-theme="pizarra"] .board .btn.pri{background:var(--ink);color:#fff}
+/* columnas de acciones: post-its */
+:root[data-theme="pizarra"] .col{background:none;border:0;padding:0}
+:root[data-theme="pizarra"] .col h2{font-size:20px;text-transform:none;letter-spacing:0;color:var(--c)}
+:root[data-theme="pizarra"] .col h3{font-family:var(--marker);font-weight:400;font-size:14px;color:#3d4852}
+:root[data-theme="pizarra"] .col.r{--pi:#ff9f9f}
+:root[data-theme="pizarra"] .col.b{--pi:#a5c8ff}
+:root[data-theme="pizarra"] .grid{gap:10px}
+:root[data-theme="pizarra"] .grid .btn{flex-direction:column-reverse;align-items:flex-start;justify-content:space-between;min-height:62px;padding:8px 10px;border:0;border-radius:2px;background-color:var(--pi);background-image:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,0) 14px);box-shadow:0 4px 8px rgba(0,0,0,.28);color:#1f2933;font-weight:700;line-height:1.2;transition:transform .12s}
+:root[data-theme="pizarra"] .grid .btn b{font-family:var(--marker);font-weight:400;font-size:19px;color:#1f2933}
+:root[data-theme="pizarra"] .grid .btn.pen{background-color:#ffc470}
+:root[data-theme="pizarra"] .grid .btn.pen b{color:#4a3300;font-size:15px}
+:root[data-theme="pizarra"] .grid .btn.end{background-color:#ffe566;flex-direction:row;align-items:center;min-height:48px}
+:root[data-theme="pizarra"] .grid .btn:nth-child(4n+1){transform:rotate(-1.2deg)}
+:root[data-theme="pizarra"] .grid .btn:nth-child(4n+2){transform:rotate(1deg)}
+:root[data-theme="pizarra"] .grid .btn:nth-child(4n+3){transform:rotate(-.6deg)}
+:root[data-theme="pizarra"] .grid .btn:nth-child(4n){transform:rotate(1.4deg)}
+:root[data-theme="pizarra"] .grid .btn:hover:not(:disabled){transform:rotate(0) scale(1.03);border:0}
+/* planilla: hoja de cuaderno */
+:root[data-theme="pizarra"] .card:has(#logbox){border-left:4px solid #ef9a9a;transform:rotate(.3deg);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+:root[data-theme="pizarra"] #logbox td,:root[data-theme="pizarra"] #logbox th{border-bottom-color:#bcd3ee}
+:root[data-theme="pizarra"] .pie{margin-top:22px}
+@media (max-width:720px){:root[data-theme="pizarra"] section[id^="v-"]{padding:12px;border-width:7px}:root[data-theme="pizarra"] .pts{font-size:56px}:root[data-theme="pizarra"] .clock{font-size:36px}:root[data-theme="pizarra"] .tab{padding:8px 12px 10px}}
