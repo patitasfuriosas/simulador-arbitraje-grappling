@@ -77,8 +77,13 @@ export function genSim(limit,key,cat){
   var rep=function(x){return x.replace(/\{A\}/g,NAMES[actor]).replace(/\{O\}/g,NAMES[other])};
   var aw=pk.r.aw.map(function(a){return {who:a[0]==='A'?actor:(a[0]==='O'?other:'*'),code:a[1]}});
   exp.remaining=t;
-  aw.forEach(function(a){if(!exp.end)add(exp,a.who==='*'?'R':a.who,a.code)});
-  items.push({id:pk.q.id,t:t,text:rep(pk.bridge+pk.r.txt),why:rep(pk.r.why),aw:aw,at:!!pk.q.at,atStart:!!pk.q.atStart,atEnd:!!(pk.q.id==='BLOCKSTAY'||pk.q.id==='BLOCKREACT')});
+  /* Si el combate termina a mitad de la secuencia (15 de diferencia, 4 amonestaciones…), lo que sigue ya no puntúa y no se espera. */
+  var hechas=[];
+  aw.forEach(function(a){if(!exp.end){add(exp,a.who==='*'?'R':a.who,a.code);hechas.push(a)}});
+  var nota='';
+  if(hechas.length<aw.length)nota=' El combate ya había terminado'+(exp.end&&exp.end.method==='SUP'?' por superioridad técnica (15 puntos de diferencia)':'')+' al puntuar lo anterior, así que lo que sigue en esta secuencia ya no puntúa.';
+  aw=hechas;
+  items.push({id:pk.q.id,t:t,text:rep(pk.bridge+pk.r.txt),why:rep(pk.r.why)+nota,aw:aw,at:!!pk.q.at,atStart:!!pk.q.atStart,atEnd:!!(pk.q.id==='BLOCKSTAY'||pk.q.id==='BLOCKREACT')});
   if(exp.end)break;
  }
  if(!exp.end)exp.remaining=0;
