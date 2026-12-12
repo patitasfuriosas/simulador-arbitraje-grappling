@@ -86,6 +86,19 @@ describe('nube',function(){
     expect(f.log.some(function(l){return l[0]==='update'&&l[2].avatar_path==='u1/avatar.webp'})).toBe(true);
     expect(s.perfil().avatarDirty).toBe(false);
   });
+  it('dispositivo con datos: también recibe lo de otro dispositivo sin duplicar lo propio',async function(){
+    var s=crearStore(mem());
+    s.registrarSesion({scenario:'x',ok:1,part:0,bad:0,results:[{seq:'T2',status:'ok'}]});
+    var propia=s.datos().sessions[0];
+    var f=falso({tablas:{
+      quiz_attempts:[],
+      sim_sessions:[{id:propia.id,scenario:'x',early_stop:false,n_ok:1,n_part:0,n_bad:0,created_at:new Date(propia.at).toISOString()},
+        {id:'otro',scenario:'y',early_stop:false,n_ok:2,n_part:0,n_bad:0,created_at:'2026-01-02T10:00:00Z'}],
+      sim_results:[{sequence_id:'T3',status:'ok'}],profiles:[{display_name:'Ana'}]}});
+    var n=nube(f,s);await n.sincronizar();
+    expect(s.datos().sessions.length).toBe(2);
+    await n.sincronizar();expect(s.datos().sessions.length).toBe(2);
+  });
   it('dispositivo nuevo: baja historial, nombre y foto',async function(){
     var s=crearStore(mem());
     var f=falso({tablas:{

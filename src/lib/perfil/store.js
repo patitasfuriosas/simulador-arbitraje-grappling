@@ -53,22 +53,12 @@ export function crearStore(storage){
     /* Incorpora eventos descargados de la nube sin duplicar por id; ya vienen sincronizados. */
     fusionar:function(attempts,sessions){
       var ids={};d.attempts.forEach(function(a){ids[a.id]=1});d.sessions.forEach(function(s){ids[s.id]=1});
-      (attempts||[]).forEach(function(a){if(!ids[a.id]){ids[a.id]=1;d.attempts.push(Object.assign({},a,{synced:true}))}});
+      /* Las respuestas propias ya subidas conservan su id local y en la nube tienen otro: se reconocen por pregunta + instante. */
+      var sig={};d.attempts.forEach(function(a){sig[a.key+'|'+a.at]=1});
+      (attempts||[]).forEach(function(a){var f=a.key+'|'+a.at;if(!ids[a.id]&&!sig[f]){ids[a.id]=1;sig[f]=1;d.attempts.push(Object.assign({},a,{synced:true}))}});
       (sessions||[]).forEach(function(s){if(!ids[s.id]){ids[s.id]=1;d.sessions.push(Object.assign({results:[]},s,{synced:true}))}});
       d.attempts.sort(function(a,b){return a.at-b.at});d.sessions.sort(function(a,b){return a.at-b.at});
       return guardar();
-    },
-    exportar:function(){return JSON.stringify(d)},
-    importar:function(texto){
-      var x;try{x=JSON.parse(texto)}catch(e){return {ok:false,error:'El archivo no es JSON válido.'}}
-      if(!x||x.v!==1||!Array.isArray(x.attempts)||!Array.isArray(x.sessions))return {ok:false,error:'No parece una copia de este entrenador.'};
-      var ids={};d.attempts.forEach(function(a){ids[a.id]=1});d.sessions.forEach(function(s){ids[s.id]=1});
-      var nuevos=0;
-      x.attempts.forEach(function(a){if(a&&a.id&&!ids[a.id]){ids[a.id]=1;nuevos++;d.attempts.push(Object.assign({},a,{synced:false}))}});
-      x.sessions.forEach(function(s){if(s&&s.id&&!ids[s.id]){ids[s.id]=1;nuevos++;d.sessions.push(Object.assign({results:[]},s,{synced:false}))}});
-      d.attempts.sort(function(a,b){return a.at-b.at});d.sessions.sort(function(a,b){return a.at-b.at});
-      if(x.profile&&!d.profile.name&&x.profile.name){d.profile.name=String(x.profile.name).slice(0,40);d.profile.nameDirty=true}
-      return {ok:guardar(),nuevos:nuevos};
     },
     borrar:function(){d=vacio();return guardar()}
   };

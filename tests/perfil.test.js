@@ -65,19 +65,16 @@ describe('store',function(){
     var m=mem();m.setItem(CLAVE,'{no json');expect(crearStore(m).datos().attempts).toEqual([]);
     m.setItem(CLAVE,JSON.stringify({v:9}));expect(crearStore(m).datos().sessions).toEqual([]);
   });
-  it('exportar/importar fusiona sin duplicar y deja lo nuevo pendiente',function(){
-    var a=crearStore(mem());a.setNombre('Ana');a.registrarRespuesta({key:'k',topic:'T',correct:true});
-    var txt=a.exportar();
-    var b=crearStore(mem());
-    expect(b.importar(txt).nuevos).toBe(1);expect(b.importar(txt).nuevos).toBe(0);
-    expect(b.datos().attempts.length).toBe(1);expect(b.pendientes().attempts.length).toBe(1);
-    expect(b.perfil().name).toBe('Ana');
-    expect(b.importar('xx').ok).toBe(false);expect(b.importar('{"v":2}').ok).toBe(false);
-  });
   it('fusionar desde la nube no duplica y llega sincronizado',function(){
     var s=crearStore(mem());
     s.fusionar([{id:'1',key:'k',topic:'T',correct:true,at:1}],[]);s.fusionar([{id:'1',key:'k',topic:'T',correct:true,at:1}],[]);
     expect(s.datos().attempts.length).toBe(1);expect(s.pendientes().attempts.length).toBe(0);
+  });
+  it('fusionar reconoce respuestas propias ya subidas (otro id, mismo instante)',function(){
+    var s=crearStore(mem());s.registrarRespuesta({key:'k',topic:'T',correct:true});
+    var a=s.datos().attempts[0];
+    s.fusionar([{id:'srv-9',key:'k',topic:'T',correct:true,at:a.at}],[]);
+    expect(s.datos().attempts.length).toBe(1);
   });
   it('borrar vacía y avatar se guarda',function(){
     var s=crearStore(mem());s.setAvatar('data:image/webp;base64,AAA');expect(s.perfil().avatarDirty).toBe(true);

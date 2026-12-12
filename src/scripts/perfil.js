@@ -41,10 +41,11 @@ function programarSync(){
   clearTimeout(timer);timer=setTimeout(function(){sync(true)},3000);
 }
 var fallo=false,reintentos=0,estadoTxt='';
+var ultimaSync=0;
 async function sync(silencioso){
   if(ocupado||!nube||!usuario)return;
   if(consent===false){estado('Acepta la visibilidad de tus datos para sincronizar.');return}
-  ocupado=true;estado('Sincronizando…');
+  ocupado=true;ultimaSync=Date.now();estado('Sincronizando…');
   try{var r=await nube.sincronizar();fallo=false;reintentos=0;
     estado('Todo sincronizado'+(r.subidas?' · '+r.subidas+' subidas':'')+(r.bajadas?' · '+r.bajadas+' descargadas':'')+'.');pintar()}
   catch(e){fallo=true;
@@ -179,19 +180,6 @@ export function initPerfil(){
     var l=seleccionRepaso(Q,keyOf,store.datos().attempts,10);if(!l.length)return;
     iniciarRepaso(l);location.hash='#entrenador';
   });
-  $('#p-export').addEventListener('click',function(){
-    var a=document.createElement('a'),u=URL.createObjectURL(new Blob([store.exportar()],{type:'application/json'}));
-    a.href=u;a.download='copia-entrenador-grappling.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
-  });
-  $('#p-import').addEventListener('change',async function(){
-    var f=this.files&&this.files[0];this.value='';if(!f)return;
-    var r=store.importar(await f.text());
-    msg(r.ok?'Importadas '+r.nuevos+' entradas nuevas.':(r.error||'No se pudo importar.'));pintar();programarSync();
-  });
-  $('#p-reset').addEventListener('click',function(){
-    if(!confirm('Se borrarán las estadísticas y la foto de este navegador. Lo que ya esté en la nube se conserva. ¿Continuar?'))return;
-    store.borrar();msg('Datos borrados.');pintar();
-  });
   $('#p-cuenta').addEventListener('click',async function(e){
     var id=e.target.id;
     if(id==='p-m-entrar'||id==='p-m-reg'){modoCuenta=id==='p-m-reg'?'registro':'entrar';pintarCuenta();return}
@@ -214,7 +202,16 @@ export function initPerfil(){
       return;
     }
     if(id==='p-sync'){reintentos=0;sync(false)}
-    if(id==='p-salir'){try{await nube.salir()}catch(err){}usuario=null;consent=null;pintarCuenta();estado('Sesión cerrada.')}
+    if(id==='p-salir'){
+      estado('Cerrando sesión…');
+      /* Todo vive en la nube: se sube lo pendiente y se limpia este navegador. */
+      try{if(nube.pendiente&&nube.pendiente()&&consent!==false)await sync(true)}catch(err){}
+      if(nube.pendiente&&nube.pendiente()&&!confirm('Hay datos que aún no se han subido a la nube (¿sin conexión?). Si cierras sesión ahora se perderán. ¿Cerrar sesión igualmente?')){estado('');pintarCuenta();return}
+      try{await nube.salir()}catch(err){}
+      store.borrar();
+      try{localStorage.removeItem(CLAVE_SESION)}catch(err){}
+      usuario=null;consent=null;sesionComprobada=true;pintar();estado('Sesión cerrada. Los datos de este navegador se han borrado; siguen en tu cuenta.');
+    }
   });
   $('#p-cuenta').addEventListener('submit',async function(e){
     e.preventDefault();
@@ -237,7 +234,12 @@ export function initPerfil(){
 
   /* Sincronización automática: al volver la conexión y al salir de la pestaña */
   window.addEventListener('online',function(){if(usuario){reintentos=0;sync(true)}});
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&usuario&&nube.pendiente&&nube.pendiente())sync(true)});
+  document.addEventListener('visibilitychange',function(){
+    if(!usuario)return;
+    if(document.visibilityState==='hidden'){if(nube.pendiente&&nube.pendiente())sync(true)}
+    /* al volver a la app (p. ej. la PWA que llevaba horas en segundo plano) se recibe lo de otros dispositivos */
+    else if(Date.now()-ultimaSync>60000){reintentos=0;sync(true)}
+  });
 
   /* Recuperar sesión al abrir (también al volver del enlace mágico) */
   if(nube.configurada()){

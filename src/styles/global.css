@@ -235,7 +235,7 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 /* Tipo de combate: etiqueta y selector juntos; solo en combate simulado */
 .scen-wrap{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .scen-wrap[hidden]{display:none}
-@media (max-width:720px){.scen-wrap{flex:1 1 100%}.scen-wrap select{flex:1 1 auto;min-width:0}}
+@media (max-width:720px){.scen-wrap{flex:1 1 100%;min-width:0;max-width:100%}.scen-wrap select{flex:1 1 0;min-width:0;max-width:100%;width:100%}.scen-wrap label{display:none}}
 
 /* Pie de página */
 .pie{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;margin:18px 0 8px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -333,3 +333,14 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 /* El cuadro de reporte debe respetar «hidden» (display:flex lo anulaba y salía vacío) */
 .rep-f[hidden]{display:none}
 .rep-b{display:block}
+
+/* Pantalla ancha: la consola usa dos columnas y el resultado + la planilla quedan a la derecha */
+@media (min-width:1200px){
+ .wrap:has(#v-consola:not([hidden])){max-width:1340px}
+ #v-consola:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:20px;align-items:start}
+ #v-consola>*{grid-column:1}
+ #v-consola>.lado{grid-column:2;grid-row:1/span 40;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:2px}
+ #v-consola>.lado>.card{margin-bottom:0}
+ #v-consola>.lado>#resbox:not(:empty){margin-bottom:12px}
+}
+@media (max-width:1100px){:root[data-theme="pizarra"] .tab{padding:9px 11px 11px;font-size:14px}}

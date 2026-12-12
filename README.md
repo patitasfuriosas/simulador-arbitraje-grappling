@@ -64,7 +64,7 @@ tests/                 # Vitest
 
 ## Perfil de entrenador (opcional, con Supabase)
 
-La pestaña **Perfil** guarda nombre, foto y estadísticas (aciertos por tema, secuencias del simulador, racha) en el navegador. Con una cuenta se copian además a Supabase, esquema `trainer`, y se recuperan en otros dispositivos.
+La pestaña **Perfil** guarda nombre, foto y estadísticas (aciertos por tema, secuencias del simulador, racha) en el navegador. Con una cuenta se copian además a Supabase, esquema `trainer`, y se recuperan en otros dispositivos. Al cerrar sesión se suben los datos pendientes y se borra la copia local, de modo que la nube es la única fuente de verdad (no hay importar/exportar).
 
 1. En Supabase, SQL Editor: ejecuta en orden `supabase/01_esquema_trainer.sql`, `02_foto_perfil.sql`, `03_versus.sql`, `04_graduacion.sql` y `05_alegaciones.sql`.
 2. Settings > API > *Exposed schemas*: añade `trainer`.

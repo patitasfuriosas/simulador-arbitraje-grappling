@@ -89,7 +89,7 @@ export function crearNube(opts){
     async escuchar(cb){var c=await cliente();c.auth.onAuthStateChange(function(ev,ses){cb(ev,ses)})},
     async salir(){var c=await cliente();await c.auth.signOut();return true},
 
-    /* Sube lo pendiente y, en un dispositivo nuevo, baja el historial. */
+    /* Sube lo pendiente y baja lo que hayan guardado otros dispositivos. */
     async sincronizar(){
       var c=await cliente(),u=await this.usuario();
       if(!u)throw new Error('Inicia sesión para sincronizar.');
@@ -142,23 +142,25 @@ export function crearNube(opts){
         store.marcarSincronizado([s.id]);res.subidas++;
       }
 
-      /* 4) dispositivo nuevo: sin historial local, se baja el de la nube */
+      /* 4) bajar siempre lo de la nube (otros dispositivos); fusionar descarta lo que ya está aquí */
       var d=store.datos();
-      if(!d.attempts.length&&!d.sessions.length){
-        var ga=await T('quiz_attempts').select('id,question_key,topic,correct,chosen,mode,created_at').order('created_at',{ascending:false}).limit(2000);
-        fallo(ga.error,'Descarga');
-        var at=(ga.data||[]).map(function(a){return {id:'srv-'+a.id,key:a.question_key,topic:a.topic,correct:a.correct,chosen:a.chosen,mode:a.mode,at:Date.parse(a.created_at)}});
-        var gs=await T('sim_sessions').select('id,scenario,early_stop,n_ok,n_part,n_bad,created_at').order('created_at',{ascending:false}).limit(500);
-        fallo(gs.error,'Descarga');
-        var ses=[];
-        for(var k=0;k<(gs.data||[]).length;k++){
-          var g=gs.data[k];
-          var gr=await T('sim_results').select('sequence_id,status').eq('session_id',g.id);fallo(gr.error,'Descarga');
-          ses.push({id:g.id,scenario:g.scenario,early:g.early_stop,ok:g.n_ok,part:g.n_part,bad:g.n_bad,at:Date.parse(g.created_at),
-            results:(gr.data||[]).map(function(x){return {seq:x.sequence_id,status:x.status}})});
-        }
-        store.fusionar(at,ses);res.bajadas=at.length+ses.length;
+      var ga=await T('quiz_attempts').select('id,question_key,topic,correct,chosen,mode,created_at').order('created_at',{ascending:false}).limit(2000);
+      fallo(ga.error,'Descarga');
+      var at=(ga.data||[]).map(function(a){return {id:'srv-'+a.id,key:a.question_key,topic:a.topic,correct:a.correct,chosen:a.chosen,mode:a.mode,at:Date.parse(a.created_at)}});
+      var gs=await T('sim_sessions').select('id,scenario,early_stop,n_ok,n_part,n_bad,created_at').order('created_at',{ascending:false}).limit(500);
+      fallo(gs.error,'Descarga');
+      var locales={};d.sessions.forEach(function(x){locales[x.id]=1});
+      var ses=[];
+      for(var k=0;k<(gs.data||[]).length;k++){
+        var g=gs.data[k];
+        if(locales[g.id])continue;
+        var gr=await T('sim_results').select('sequence_id,status').eq('session_id',g.id);fallo(gr.error,'Descarga');
+        ses.push({id:g.id,scenario:g.scenario,early:g.early_stop,ok:g.n_ok,part:g.n_part,bad:g.n_bad,at:Date.parse(g.created_at),
+          results:(gr.data||[]).map(function(x){return {seq:x.sequence_id,status:x.status}})});
       }
+      var antes=store.datos().attempts.length+store.datos().sessions.length;
+      store.fusionar(at,ses);
+      res.bajadas=store.datos().attempts.length+store.datos().sessions.length-antes;
       /* 5) perfil remoto (nombre y foto) si aquí está vacío */
       var pr=await T('profiles').select('*').eq('user_id',u.id).maybeSingle();
       fallo(pr.error,'Perfil');
