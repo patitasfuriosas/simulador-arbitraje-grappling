@@ -1,4 +1,13 @@
 /* Estadísticas puras del perfil: no tocan DOM ni almacenamiento. */
+import {esReal} from '../simulador/realista.js';
+
+/* Los combates simulados realistas se guardan con scenario «real:…» y tienen estadísticas propias. */
+export function separar(sessions){
+  var n=[],r=[];
+  sessions.forEach(function(s){(esReal(s.scenario)?r:n).push(s)});
+  return {normal:n,real:r};
+}
+
 
 export function totales(attempts, sessions){
   var ok=0;attempts.forEach(function(a){if(a.correct)ok++});

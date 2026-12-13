@@ -4,7 +4,8 @@ import {$,toast} from '../lib/dom.js';
 import {esc,hash53} from '../lib/util.js';
 import {crearStore} from '../lib/perfil/store.js';
 import {crearNube} from '../lib/perfil/nube.js';
-import {totales,porTema,temasDebiles,seleccionRepaso,porSecuencia,racha} from '../lib/perfil/stats.js';
+import {totales,porTema,temasDebiles,seleccionRepaso,porSecuencia,racha,separar} from '../lib/perfil/stats.js';
+import {PREFIJO} from '../lib/simulador/realista.js';
 import {redimensionarAvatar} from '../lib/perfil/imagen.js';
 import {fotoHtml,etiqueta} from '../lib/perfil/cinturon.js';
 import {iniciarRepaso} from './entrenador.js';
@@ -29,10 +30,10 @@ export function registrarRespuesta(q,elegida,mode){
   getStore().registrarRespuesta({key:keyOf(q),topic:q.t,correct:elegida===q.a,chosen:elegida,mode:mode||'practice'});
   programarSync();pintarSiVisible();
 }
-export function registrarSesionSim(sim,cl){
+export function registrarSesionSim(sim,cl,esRealista){
   var res=[];
   sim.items.forEach(function(it,i){var r=cl.rows[i];if(r&&r.st!=='unseen'&&it.id)res.push({seq:it.id,status:r.st})});
-  getStore().registrarSesion({scenario:sim.scenId||'random',early:sim.stopIdx!=null,ok:cl.ok,part:cl.part,bad:cl.bad,results:res});
+  getStore().registrarSesion({scenario:(esRealista?PREFIJO:'')+(sim.scenId||'random'),early:sim.stopIdx!=null,ok:cl.ok,part:cl.part,bad:cl.bad,results:res});
   programarSync();pintarSiVisible();
 }
 
@@ -72,7 +73,7 @@ function pintar(){
   $('#p-grados').hidden=!p.belt;
   Array.prototype.forEach.call(document.querySelectorAll('#p-grados button'),function(b){b.setAttribute('aria-pressed',String(parseInt(b.dataset.g,10)===(p.stripes|0)))});
   $('#p-foto-del').hidden=!p.avatar;
-  var t=totales(d.attempts,d.sessions),r=racha(d.attempts.concat(d.sessions));
+  var sep=separar(d.sessions),t=totales(d.attempts,sep.normal),tr=totales([],sep.real),r=racha(d.attempts.concat(d.sessions));
   $('#p-racha').textContent=r?((r===1?'Racha: 1 día entrenando.':'Racha: '+r+' días seguidos entrenando.')):'Entrena hoy para empezar una racha.';
 
   var h='<div class="kpis"><div class="kpi"><b>'+t.preguntas+'</b><span>preguntas</span></div>'+
@@ -82,9 +83,14 @@ function pintar(){
   var temas=porTema(d.attempts);
   h+='<h3 style="margin-top:14px">Entrenador por tema</h3>';
   h+=temas.length?temas.map(function(x){return '<div class="barra"><span class="bl">'+esc(x.topic)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aún no has respondido preguntas.</p>';
-  var seqs=porSecuencia(d.sessions).filter(function(x){return x.n>=2}).slice(0,5);
+  var seqs=porSecuencia(sep.normal).filter(function(x){return x.n>=2}).slice(0,5);
   h+='<h3 style="margin-top:14px">Secuencias que más se te resisten</h3>';
   h+=seqs.length?seqs.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Se mostrarán cuando una secuencia te haya salido al menos dos veces en el simulador.</p>';
+  var sr=porSecuencia(sep.real).filter(function(x){return x.n>=2}).slice(0,5);
+  h+='<h3 style="margin-top:18px">Combate simulado realista</h3>';
+  h+='<div class="kpis"><div class="kpi"><b>'+tr.sesiones+'</b><span>combates realistas</span></div>'+
+   '<div class="kpi"><b>'+(tr.seqPct===null?'—':tr.seqPct+'%')+'</b><span>secuencias correctas</span></div></div>';
+  h+=sr.length?sr.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aquí verás las secuencias que más fallas con el marcador a mano cuando juegues algunos combates realistas.</p>';
   $('#p-stats').innerHTML=h;
   var rep=seleccionRepaso(Q,keyOf,d.attempts,10);
   $('#p-repaso').disabled=!rep.length;

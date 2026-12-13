@@ -11,11 +11,15 @@ import {initRanking} from './ranking.js';
 import {initPwa} from './pwa.js';
 import {initAlegaciones,prepararReportes} from './alegaciones.js';
 import {contextoFila} from '../lib/perfil/alegaciones.js';
+import {esperado,clasificar as clasificarReal,copia,vacio,terminado,ajustar} from '../lib/simulador/realista.js';
 import {initTema} from './tema.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
 var S=newState(300);
 var mode='free';
+function isSim(){return mode==='sim'||mode==='real'}
+function real(){return !!(S.sim&&S.sim.real)}
+function curScore(){return real()?{R:S.man.R,B:S.man.B,C:{R:S.man.CR,B:S.man.CB}}:score(S)}
 
 function buildCols(){
  var groups=[['Puntos',['T2','T3','FT','REV','SIDE','MOUNT','BACK','ATK','OUT']],['Sanciones a este competidor',['PAS','ILL','SIT','CHL','INJ']],['Final: sumisión, descalificación (slam, golpes, ojos) o lesión',['ENDSUB','ENDDQ','ENDINJ']]];
@@ -37,14 +41,23 @@ function buildCols(){
 }
 
 function renderLive(){
- var sc=score(S);
+ var sc=curScore();
  $('#p-R').textContent=sc.R;$('#p-B').textContent=sc.B;
  ['R','B'].forEach(function(w){var h='';for(var i=0;i<4;i++)h+='<span class="pip'+(i<sc.C[w]?' on':'')+'"></span>';$('#c-'+w).innerHTML='<span style="display:inline-flex;gap:5px">'+h+'</span>'}.bind(null));
  var ck=$('#clock');ck.textContent=fmt(S.remaining);ck.classList.toggle('low',S.remaining<=30&&S.remaining>0);
  $('#act').textContent=S.act?'Activity time '+NAMES[S.act.who]+': '+Math.max(0,Math.ceil(S.act.left))+' s':'';
  $('#b-act-cancel').hidden=!S.act;
 }
+function renderLogReal(){
+ var rows='',R=0,B=0;
+ (S.mlog||[]).forEach(function(l){
+  var amon=l.tipo==='C',n=l.d>0?'+1':'−1';
+  rows+='<tr><td class="n">'+fmt(l.t)+'</td><td><span class="chip '+l.who+'">'+NAMES[l.who]+'</span></td><td>'+n+(amon?' amonestación':' punto')+'</td><td class="n">'+l.R+' - '+l.B+'</td></tr>';
+ });
+ $('#logbox').innerHTML=rows?'<table><tr><th class="n">Tiempo</th><th>Competidor</th><th>Cambio</th><th class="n">Rojo - Azul</th></tr>'+rows+'</table>':'<p class="muted">Aún no has tocado el marcador.</p>';
+}
 function renderLog(){
+ if(real()){renderLogReal();return}
  var run={R:0,B:0},lastId=null;
  S.ev.forEach(function(e){if(e.tech&&e.pts>0)lastId=e.id});
  var rows='';
@@ -57,7 +70,15 @@ function renderLog(){
  });
  $('#logbox').innerHTML=S.ev.length?'<table><tr><th class="n">Tiempo</th><th>Competidor</th><th>Acción</th><th class="n">Rojo - Azul</th></tr>'+rows+'</table><p class="muted" style="margin-top:8px">La fila marcada es el último punto técnico. Quien lo anotó defiende en la prórroga.</p>':'<p class="muted">Sin acciones todavía. Anota con los botones de cada competidor.</p>';
 }
+function renderResReal(){
+ var m=S.man,diff=Math.abs(m.R-m.B),fin=terminado(m),h;
+ if(fin==='SUP')h='<div class="card res"><span class="pill">Fin</span> Diferencia de '+diff+' puntos: superioridad técnica.</div>';
+ else if(fin==='AMO')h='<div class="card res"><span class="pill">Fin</span> Cuarta amonestación: el combate termina.</div>';
+ else h='<div class="card res run"><span class="pill">En curso</span> Diferencia '+diff+' de 15 para superioridad técnica.</div>';
+ $('#resbox').innerHTML=h;
+}
 function renderRes(){
+ if(real()){renderResReal();return}
  var r=result(S),sc=score(S),h='';
  if(!r){
   var diff=Math.abs(sc.R-sc.B);
@@ -85,7 +106,7 @@ function renderSim(){
  var box=$('#simbox');
  if(!S.sim){box.hidden=true;box.innerHTML='';document.body.classList.remove('sim-bar');return}
  box.hidden=false;
- var sm=S.sim,h='<h2>Combate simulado · '+esc(sm.title)+'</h2><p class="muted">Solo se describe lo que pasa en el tapiz. Decide como equipo arbitral si hay que puntuar, sancionar o no hacer nada, y anótalo en la consola. Algunas acciones no puntúan. El reloj no corre en este modo. Tú decides cuándo iniciar el activity time pulsando su botón; la descripción te dirá después si el competidor reaccionó o no en esos 15 s. Pulsa Comprobar al final. Duración '+fmt(S.limit)+', '+sm.items.length+' secuencias.</p>';
+ var sm=S.sim,h=sm.real?'<h2>Combate simulado realista · '+esc(sm.title)+'</h2><p class="muted">Solo se describe lo que pasa en el tapiz. Como mesa de control, no eliges acciones: sube o baja los puntos y las amonestaciones de cada competidor con los botones + y − del marcador, según lo que concedería el árbitro. El reloj no corre en este modo. Pulsa Comprobar al final. Duración '+fmt(S.limit)+', '+sm.items.length+' secuencias.</p>':'<h2>Combate simulado · '+esc(sm.title)+'</h2><p class="muted">Solo se describe lo que pasa en el tapiz. Decide como equipo arbitral si hay que puntuar, sancionar o no hacer nada, y anótalo en la consola. Algunas acciones no puntúan. El reloj no corre en este modo. Tú decides cuándo iniciar el activity time pulsando su botón; la descripción te dirá después si el competidor reaccionó o no en esos 15 s. Pulsa Comprobar al final. Duración '+fmt(S.limit)+', '+sm.items.length+' secuencias.</p>';
  if(!sm.checked)h+='<div class="evlist" id="evlist">';
  for(var i=0;i<=sm.idx&&!sm.checked;i++){var it=sm.items[i];h+='<div class="ev'+(i===sm.idx?' new':'')+'"><span class="t">'+fmt(it.t)+'</span>'+colorear(esc(it.text))+'</div>'}
  if(!sm.checked)h+='</div>';
@@ -105,6 +126,7 @@ function render(){
  document.querySelectorAll('#cols button[data-c]').forEach(function(b){b.disabled=over});
  document.querySelectorAll('#cols button[data-act]').forEach(function(b){b.disabled=over||!!S.act});
  $('#b-rst').disabled=over;
+ document.querySelectorAll('.board [data-m]').forEach(function(b){b.disabled=!(real()&&S.sim.idx>=0&&!S.sim.checked)});
  var sim=!!S.sim;
  $('#b-run').hidden=sim;$('#b-run').textContent=S.running?'Pausar':'Iniciar';$('#b-run').disabled=over;
  $('#dur').disabled=false;
@@ -112,10 +134,13 @@ function render(){
 
 function startSim(){
  var limit=parseInt($('#dur').value,10);
- S=newState(limit);S.sim=genSim(limit,$('#scen').value,$('#cat').value);render();
+ S=newState(limit);S.sim=genSim(limit,$('#scen').value,$('#cat').value);
+ if(mode==='real'){S.sim.real=true;S.sim.snaps=[];S.sim.expR=esperado(S.sim.items,limit);S.man=vacio();S.mlog=[]}
+ render();
 }
 function sceneKey(e){return e.who+':'+e.code}
 function compareHtml(){
+ if(S.sim.real)return compareReal();
  var sm=S.sim,exp=sm.exp;
  var stop=sm.stopIdx!=null?sm.stopIdx:null,cut=stop!==null?sm.items[stop].t:null;
  var ENDLAB={SUB:'Gana por sumisión',DQ:'Gana por descalificación del rival',INJ:'Gana por lesión del rival',PRO:'Gana la prórroga'};
@@ -147,6 +172,42 @@ function compareHtml(){
  var igual=sE.R===sU.R&&sE.B===sU.B&&sE.C.R===sU.C.R&&sE.C.B===sU.C.B&&desc(re)===desc(ru);
  var caja=function(tit,sc,r,cls){return '<div class="cmp-c '+cls+'"><span class="cmp-h">'+tit+'</span><b class="cmp-m"><span class="cn cr">Rojo</span> '+sc.R+' – '+sc.B+' <span class="cn cb">Azul</span></b><span>Amonestaciones: Rojo '+sc.C.R+' · Azul '+sc.C.B+'</span><span>'+colorear(esc(desc(r)))+'</span></div>'};
  h+='<div class="cmp">'+caja('Debería haber sido',sE,re,'cok')+caja('Tu marcador',sU,ru,igual?'cok':'cko')+'</div>';
+ if(igual)h+='<p class="muted">Tu marcador coincide con el correcto.</p>';
+ h+='<h3 style="margin-top:12px">Secuencia a secuencia</h3>'+rows;
+ h+='<button class="btn pri" id="s-again">Generar otro combate</button>';
+ return h;
+}
+
+function descRes(r){return !r?'sin resultado':(r.pending?'empate, prórroga (defiende '+(r.defender?NAMES[r.defender]:'quien decida la moneda')+')':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')}
+function compareReal(){
+ var sm=S.sim,ex=sm.expR,stop=sm.stopIdx!=null?sm.stopIdx:null,cut=stop!==null?sm.items[stop].t:null;
+ var cl=clasificarReal(sm.items,ex,sm.snaps,stop),rows='',reps=[];
+ sm.items.forEach(function(it,ix){
+  var r=cl.rows[ix],st=r.st,msg,det=[];
+  if(st==='unseen')msg='No llegaste a verla.';
+  else if(st==='bad')msg='✗ Fallo.';
+  else if(st==='part')msg='! Incompleto.';
+  else msg='✓ Correcto'+(r.expected.length?'.':': no había que tocar el marcador.');
+  if(st!=='unseen'){
+   if(r.miss.length)det.push('Te faltó: '+r.miss.join('; ')+'.');
+   if(r.extra.length)det.push((r.expected.length?'Anotaste de más o distinto: ':'No había que anotar: ')+r.extra.join('; ')+'.');
+   if(!r.done.length&&r.expected.length)det.push('No tocaste el marcador.');
+  }
+  var a=it.aw.filter(function(x){return x.who!=='*'}).map(function(x){var d=ACT[x.code];return NAMES[x.who]+': '+d.lab+(d.pen?' (a '+NAMES[x.who]+', puntos al rival)':'')});
+  var ctx=contextoFila(it,r,a.join(' + '));
+  ctx.mi_respuesta=(r.done.length?'Marcador: '+r.done.join('; ')+'.':'No tocaste el marcador.')+(r.expected.length?' Esperado: '+r.expected.join('; ')+'.':'');
+  reps[ix]=ctx;
+  rows+='<div class="ev '+st+'"><span class="t">'+fmt(it.t)+'</span>'+colorear(esc(it.text))+'<span class="st">'+colorear(esc(msg+(det.length?' '+det.join(' '):'')))+'</span><span class="muted">Solución: '+(a.length?colorear(esc(a.join(' + '))):'sin puntos')+'. '+colorear(esc(it.why))+'</span>'+(st!=='unseen'?'<button class="btn sm rep-b" type="button" data-rep="'+ix+'">Reportar o preguntar sobre esta acción</button><div class="rep-f" id="rep-'+ix+'" hidden></div>':'')+'</div>';
+ });
+ prepararReportes(reps);
+ var h='<h3>Resultado de la comprobación</h3>';
+ h+='<div class="tally"><span class="t-ok">✓ '+cl.ok+' correctas</span><span class="t-part">! '+cl.part+' incompletas</span><span class="t-bad">✗ '+cl.bad+' con fallo</span></div>';
+ var re=result(sm.exp),sE=ex.final,sU=S.man;
+ var expEndT=sm.exp.end?sm.exp.ev[sm.exp.ev.length-1].t:null;
+ if(cut!==null&&!(sm.exp.end&&expEndT>=cut))h+='<p><b>Diste el combate por terminado a las '+fmt(cut)+'</b>, pero en ese momento el combate seguía en curso. Al final del combate completo el resultado era: <b>'+colorear(esc(descRes(re)))+'</b>.</p>';
+ var igual=sE.R===sU.R&&sE.B===sU.B&&sE.CR===sU.CR&&sE.CB===sU.CB;
+ var caja=function(tit,m,txt,cls){return '<div class="cmp-c '+cls+'"><span class="cmp-h">'+tit+'</span><b class="cmp-m"><span class="cn cr">Rojo</span> '+m.R+' – '+m.B+' <span class="cn cb">Azul</span></b><span>Amonestaciones: Rojo '+m.CR+' · Azul '+m.CB+'</span>'+(txt?'<span>'+colorear(esc(txt))+'</span>':'')+'</div>'};
+ h+='<div class="cmp">'+caja('Debería haber sido',sE,descRes(re),'cok')+caja('Tu marcador',sU,'',igual?'cok':'cko')+'</div>';
  if(igual)h+='<p class="muted">Tu marcador coincide con el correcto.</p>';
  h+='<h3 style="margin-top:12px">Secuencia a secuencia</h3>'+rows;
  h+='<button class="btn pri" id="s-again">Generar otro combate</button>';
@@ -195,34 +256,57 @@ function setSide(w){$('#cols').dataset.side=w;$('#sw-R').setAttribute('aria-pres
 $('#sw-R').addEventListener('click',function(){setSide('R')});
 $('#sw-B').addEventListener('click',function(){setSide('B')});
 setSide('R');
+function manual(w,tipo,d){
+ var sm=S.sim;if(!real()||sm.checked)return;
+ if(sm.idx<0){toast('Pulsa «Siguiente acción» para empezar el combate.');return}
+ if(d>0&&sm.autoStop){toast('El combate ya terminó. Si te equivocaste, resta con «−» o usa Deshacer.');return}
+ if(!ajustar(S.man,w,tipo,d)){toast(d<0?'No hay nada que restar.':'Máximo 4 amonestaciones.');return}
+ S.mlog.push({t:S.remaining,who:w,tipo:tipo,d:d,R:S.man.R,B:S.man.B});
+ var fin=terminado(S.man);
+ if(fin&&sm.stopIdx==null){sm.stopIdx=sm.idx;sm.autoStop=true;toast(fin==='SUP'?'Diferencia de 15 puntos: superioridad técnica. El combate termina.':'Cuarta amonestación: el combate termina.')}
+ else if(!fin&&sm.autoStop){sm.stopIdx=null;sm.autoStop=false}
+ render();
+}
+function undoMan(){
+ var l=S.mlog&&S.mlog.pop();if(!l)return;
+ S.man[l.tipo==='C'?'C'+l.who:l.who]-=l.d;
+ if(!terminado(S.man)&&S.sim.autoStop){S.sim.stopIdx=null;S.sim.autoStop=false}
+}
+document.querySelector('.board').addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(b)manual(b.dataset.w,b.dataset.m,parseInt(b.dataset.d,10))});
 $('#b-rst').addEventListener('click',function(){doAdd('R','RST')});
 $('#b-act-cancel').addEventListener('click',function(){S.act=null;toast('Activity time cancelado: el competidor mostró actividad.');renderLive()});
 var lastTick=Date.now();
 $('#b-run').addEventListener('click',function(){S.running=!S.running;lastTick=Date.now();render()});
-$('#b-undo').addEventListener('click',function(){undo(S);render()});
-$('#b-new').addEventListener('click',function(){mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
-$('#scen').addEventListener('change',function(){if(mode==='sim')startSim()});
+$('#b-undo').addEventListener('click',function(){if(real())undoMan();else undo(S);render()});
+$('#b-new').addEventListener('click',function(){isSim()?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
+$('#scen').addEventListener('change',function(){if(isSim())startSim()});
 $('#cat').addEventListener('change',function(){
  var kids=this.value==='kids';
  $('#scen').innerHTML='<option value="">Aleatorio</option>'+escenariosPara(this.value).map(function(e){return '<option value="'+e[0]+'">'+esc(e[1].label)+'</option>'}).join('');
  $('#dur').value=kids?'240':'300';
- mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render());
+ isSim()?startSim():(S=newState(parseInt($('#dur').value,10)),render());
 });
-$('#dur').addEventListener('change',function(){mode==='sim'?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
-function setMode(m){mode=m;$('#scen-wrap').hidden=(m!=='sim');$('#m-free').setAttribute('aria-pressed',m==='free');$('#m-sim').setAttribute('aria-pressed',m==='sim');if(m==='sim')startSim();else{S=newState(parseInt($('#dur').value,10));render()}}
+$('#dur').addEventListener('change',function(){isSim()?startSim():(S=newState(parseInt($('#dur').value,10)),render())});
+function setMode(m){mode=m;$('#scen-wrap').hidden=!isSim();$('#v-consola').classList.toggle('real',m==='real');['free','sim','real'].forEach(function(x){$('#m-'+x).setAttribute('aria-pressed',String(m===x))});if(isSim())startSim();else{S=newState(parseInt($('#dur').value,10));render()}}
 $('#m-free').addEventListener('click',function(){setMode('free')});
 $('#m-sim').addEventListener('click',function(){setMode('sim')});
+$('#m-real').addEventListener('click',function(){setMode('real')});
 $('#simbox').addEventListener('click',function(e){
  var id=e.target.id;
  if(id==='s-next'){var sm=S.sim,prev=sm.items[sm.idx];
-  if(prev&&!S.end&&prev.aw.some(function(x){return x.who==='*'}))add(S,'R','RST',{auto:true});
+  if(sm.real&&sm.idx>=0)sm.snaps[sm.idx]=copia(S.man);
+  if(!sm.real&&prev&&!S.end&&prev.aw.some(function(x){return x.who==='*'}))add(S,'R','RST',{auto:true});
   sm.idx++;S.remaining=sm.items[sm.idx].t;
   if(sm.pend){var p=sm.pend,it2=sm.items[sm.idx];sm.pend=null;
    if(it2.atEnd&&it2.aw.some(function(x){return x.who===p.who&&x.code==='PAS'})){add(S,p.who,'PAS');toast('Activity time a '+NAMES[p.who]+': no reacciona en los 15 s. Se anota pasividad (C y 1 punto al rival).')}
    else if(it2.atEnd)toast('Activity time a '+NAMES[p.who]+': según la descripción actúa antes de que se agoten los 15 s. No se anota nada.');
    else toast('El activity time iniciado se da por cancelado: la situación cambió.')}
   render()}
- else if(id==='s-check'){S.remaining=0;S.running=false;S.sim.checked=true;registrarSesionSim(S.sim,clasificar(S.sim.items,S.ev,S.sim.stopIdx!=null?S.sim.stopIdx:null));render()}
+ else if(id==='s-check'){
+  var sm2=S.sim;S.remaining=0;S.running=false;
+  if(sm2.real){if(sm2.idx>=0&&!sm2.snaps[sm2.idx])sm2.snaps[sm2.idx]=copia(S.man);sm2.checked=true;registrarSesionSim(sm2,clasificarReal(sm2.items,sm2.expR,sm2.snaps,sm2.stopIdx!=null?sm2.stopIdx:null),true)}
+  else{sm2.checked=true;registrarSesionSim(sm2,clasificar(sm2.items,S.ev,sm2.stopIdx!=null?sm2.stopIdx:null))}
+  render()}
  else if(id==='s-again')startSim();
 });
 

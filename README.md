@@ -4,7 +4,7 @@ Herramienta para preparar la certificación de arbitraje de Grappling (reglament
 
 Tiene tres partes:
 
-- **Consola de mesa:** marcador, reloj, planilla, activity time y cálculo del resultado (superioridad técnica, 4 amonestaciones, desempates, prórroga y puntos de clasificación). El modo *Combate simulado* describe lo que pasa en el tapiz sin decir qué decisión toca; tú anotas y luego compruebas con la solución.
+- **Consola de mesa:** marcador, reloj, planilla, activity time y cálculo del resultado (superioridad técnica, 4 amonestaciones, desempates, prórroga y puntos de clasificación). El modo *Combate simulado* describe lo que pasa en el tapiz sin decir qué decisión toca; tú anotas y luego compruebas con la solución. El modo *Combate simulado realista* usa las mismas secuencias pero sin tarjetas de acciones: solo botones + y − para puntos y amonestaciones (`src/lib/simulador/realista.js`), comparación por secuencia y estadísticas propias (sus sesiones se guardan con `scenario = 'real:…'`, sin cambios en la base de datos).
 - **Entrenador de decisiones:** preguntas de opción múltiple, en orden aleatorio, por temas.
 - **Referencia y notas:** tablas de puntos, dudas abiertas del reglamento, apuntes del curso presencial y notas propias (se guardan en el navegador).
 

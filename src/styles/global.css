@@ -233,9 +233,11 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 .board .btn:hover:not(:disabled){border-color:#f2f5f8}
 
 /* Tipo de combate: etiqueta y selector juntos; solo en combate simulado */
-.scen-wrap{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+/* etiqueta + selector siempre juntos: si no caben en la línea, pasan juntos a la siguiente */
+.fld{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fld select{max-width:280px}
 .scen-wrap[hidden]{display:none}
-@media (max-width:720px){.scen-wrap{flex:1 1 100%;min-width:0;max-width:100%}.scen-wrap select{flex:1 1 0;min-width:0;max-width:100%;width:100%}.scen-wrap label{display:none}}
+@media (max-width:720px){.fld{flex:1 1 140px;min-width:0;max-width:100%}.fld select{flex:1 1 0;min-width:0;max-width:100%;width:100%}.fld label{display:none}.scen-wrap{flex:1 1 100%}.card.row .seg button{white-space:normal;line-height:1.2;padding:7px 6px;font-size:13px}}
 
 /* Pie de página */
 .pie{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;margin:18px 0 8px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -344,3 +346,20 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
  #v-consola>.lado>#resbox:not(:empty){margin-bottom:12px}
 }
 @media (max-width:1100px){:root[data-theme="pizarra"] .tab{padding:9px 11px 11px;font-size:14px}}
+
+/* Combate simulado realista: marcador con + y −, sin tarjetas de acciones */
+.adj{display:none}
+#v-consola.real .adj{display:flex;gap:10px;justify-content:center;margin-top:10px}
+#v-consola.real .adj-c{display:inline-flex;gap:4px;margin:0 0 0 8px}
+.adj .btn{min-width:54px;min-height:46px;font-size:26px;line-height:1;padding:0 14px;font-weight:700}
+.adj-c .btn{min-width:30px;min-height:28px;font-size:18px;padding:0 8px}
+.adj .btn:disabled{opacity:.35}
+#v-consola.real #cols,#v-consola.real .sidesw,#v-consola.real>.row:not(.card){display:none}
+@media (max-width:720px){.adj .btn{min-width:48px;min-height:44px}.cs>.adj-c{margin-left:2px}}
+@media (max-width:720px){
+ #v-consola.real .adj{gap:6px;margin-top:6px}
+ #v-consola.real .adj .btn{min-width:42px;min-height:40px;font-size:22px;padding:0 8px}
+ #v-consola.real .cs{flex-wrap:wrap;row-gap:4px;justify-content:center}
+ #v-consola.real .adj-c{margin-left:0}
+ #v-consola.real .adj-c .btn{min-width:28px;min-height:26px;font-size:16px;padding:0 6px}
+}
