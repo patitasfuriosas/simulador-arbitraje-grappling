@@ -6,6 +6,7 @@ import {crearStore} from '../lib/perfil/store.js';
 import {crearNube} from '../lib/perfil/nube.js';
 import {totales,porTema,temasDebiles,seleccionRepaso,porSecuencia,racha,separar} from '../lib/perfil/stats.js';
 import {PREFIJO} from '../lib/simulador/realista.js';
+import {quesito} from '../lib/perfil/graficas.js';
 import {redimensionarAvatar} from '../lib/perfil/imagen.js';
 import {fotoHtml,etiqueta} from '../lib/perfil/cinturon.js';
 import {iniciarRepaso} from './entrenador.js';
@@ -76,10 +77,12 @@ function pintar(){
   var sep=separar(d.sessions),t=totales(d.attempts,sep.normal),tr=totales([],sep.real),r=racha(d.attempts.concat(d.sessions));
   $('#p-racha').textContent=r?((r===1?'Racha: 1 día entrenando.':'Racha: '+r+' días seguidos entrenando.')):'Entrena hoy para empezar una racha.';
 
-  var h='<div class="kpis"><div class="kpi"><b>'+t.preguntas+'</b><span>preguntas</span></div>'+
-   '<div class="kpi"><b>'+(t.pct===null?'—':t.pct+'%')+'</b><span>aciertos</span></div>'+
-   '<div class="kpi"><b>'+t.sesiones+'</b><span>combates simulados</span></div>'+
-   '<div class="kpi"><b>'+(t.seqPct===null?'—':t.seqPct+'%')+'</b><span>secuencias correctas</span></div></div>';
+  var ts=totales([],sep.normal);
+  var h='<div class="quesitos">'+
+   quesito([{v:t.aciertos,cls:'s-g',label:'Aciertos'},{v:t.preguntas-t.aciertos,cls:'s-r',label:'Fallos'}],{titulo:'Entrenador',centro:t.pct===null?'—':t.pct+'%',sub:t.preguntas+' preguntas'})+
+   quesito([{v:ts.seqOk,cls:'s-g',label:'Correctas'},{v:ts.seqPart,cls:'s-a',label:'Incompletas'},{v:ts.seqBad,cls:'s-r',label:'Con fallo'}],{titulo:'Combate simulado',centro:ts.seqPct===null?'—':ts.seqPct+'%',sub:ts.sesiones+(ts.sesiones===1?' combate':' combates')})+
+   quesito([{v:tr.seqOk,cls:'s-g',label:'Correctas'},{v:tr.seqPart,cls:'s-a',label:'Incompletas'},{v:tr.seqBad,cls:'s-r',label:'Con fallo'}],{titulo:'Combate realista',centro:tr.seqPct===null?'—':tr.seqPct+'%',sub:tr.sesiones+(tr.sesiones===1?' combate':' combates')})+
+   '</div>';
   var temas=porTema(d.attempts);
   h+='<h3 style="margin-top:14px">Entrenador por tema</h3>';
   h+=temas.length?temas.map(function(x){return '<div class="barra"><span class="bl">'+esc(x.topic)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aún no has respondido preguntas.</p>';
@@ -87,9 +90,7 @@ function pintar(){
   h+='<h3 style="margin-top:14px">Secuencias que más se te resisten</h3>';
   h+=seqs.length?seqs.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Se mostrarán cuando una secuencia te haya salido al menos dos veces en el simulador.</p>';
   var sr=porSecuencia(sep.real).filter(function(x){return x.n>=2}).slice(0,5);
-  h+='<h3 style="margin-top:18px">Combate simulado realista</h3>';
-  h+='<div class="kpis"><div class="kpi"><b>'+tr.sesiones+'</b><span>combates realistas</span></div>'+
-   '<div class="kpi"><b>'+(tr.seqPct===null?'—':tr.seqPct+'%')+'</b><span>secuencias correctas</span></div></div>';
+  h+='<h3 style="margin-top:14px">Secuencias que más se te resisten en el combate realista</h3>';
   h+=sr.length?sr.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aquí verás las secuencias que más fallas con el marcador a mano cuando juegues algunos combates realistas.</p>';
   $('#p-stats').innerHTML=h;
   var rep=seleccionRepaso(Q,keyOf,d.attempts,10);
