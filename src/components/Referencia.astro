@@ -21,7 +21,7 @@ import {Content as Dudas} from '../content/dudas.md';
     <div class="dl"><Dudas /></div>
   </div>
   <div class="card"><h2>Apuntes del curso presencial</h2>
-    <p class="muted">Transcritos de tus fotos y comparados con el reglamento escrito. <b>Igual</b>: coincide. <b>Distinto</b>: contradice el reglamento y se ha aplicado tu apunte. <b>Aclarar</b>: no está claro y se anota como duda.</p>
+    <p class="muted">Transcritos de tus fotos y comparados con el reglamento escrito. <b>Igual</b>: coincide. <b>Distinto</b>: contradice el reglamento y se ha aplicado tu apunte. <b>Aclarar</b>: no está claro y se anota como duda. <b>Aclarado</b>: duda resuelta después, por ejemplo con la federación (respuestas orales, no oficiales).</p>
     <div class="tw"><table>
       <tr><th>Apunte</th><th>Estado</th></tr>
       {apuntes.map(r=>(<tr><td set:html={r.apunte.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}></td><td><span class="pill">{r.estado}</span>{r.comentario?' '+r.comentario:''}</td></tr>))}

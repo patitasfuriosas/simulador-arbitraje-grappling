@@ -6,8 +6,8 @@
  },
  {
   "apunte": "**Descalificaciones:** slams",
-  "estado": "Distinto",
-  "comentario": "el reglamento da 1 amonestación"
+  "estado": "Aclarado",
+  "comentario": "el reglamento escrito da 1 amonestación (resuelto con la federación, 15-12-26: es descalificación si el slam es claro, es decir, levantar y estampar)"
  },
  {
   "apunte": "**Amonestaciones:** técnica ilegal y pasividad dan +1 punto al adversario",
@@ -17,7 +17,7 @@
  {
   "apunte": "**4 amonestaciones:** descalificación",
   "estado": "Aclarar",
-  "comentario": "puntos de clasificación"
+  "comentario": "puntos de clasificación (resuelto en parte: la federación confirma la descalificación automática, pero no sabe si el rival suma 3 o 5)"
  },
  {
   "apunte": "Por norma general no se habla al árbitro",
@@ -76,8 +76,8 @@
  },
  {
   "apunte": "**Interrupciones:** tap mínimo 2 o 3 taps; también al salir del tapiz",
-  "estado": "Aclarar",
-  "comentario": "el reglamento dice 2"
+  "estado": "Aclarado",
+  "comentario": "el reglamento dice 2 (resuelto con la federación: al menos 2, a criterio del árbitro, porque un tap puede ser falso)"
  },
  {
   "apunte": "**Reinicios:** de pie al centro; guardia abierta, cerrada o media; montada lateral, total o trasera",
@@ -95,9 +95,39 @@
   "comentario": ""
  },
  {
+  "apunte": "**Uniforme:** tiempo para corregirlo",
+  "estado": "Aclarado",
+  "comentario": "(resuelto con la federación: 1 minuto; en torneos regionales puede darse algo más de margen)"
+ },
+ {
+  "apunte": "**Superioridad técnica en infantiles:** 15 puntos",
+  "estado": "Aclarado",
+  "comentario": "(resuelto con la federación: siempre 15, sea cual sea la edad)"
+ },
+ {
+  "apunte": "**Espalda:** puntúa 4 con el atacante arriba o abajo; vale cruzar las piernas, los dos ganchos o un triángulo de piernas en la cadera o el estómago, con 3 s",
+  "estado": "Aclarado",
+  "comentario": "(resuelto con la federación: el triángulo ya no suma el punto de ataque de los manuales antiguos; pendiente de revisar el simulador)"
+ },
+ {
+  "apunte": "**Inversión:** «desde desventaja» es estar debajo de un control lateral, una montada o una espalda; la guardia es reinicio y rodar sin llegar a una posición clara no puntúa",
+  "estado": "Aclarado",
+  "comentario": "(resuelto con la federación)"
+ },
+ {
+  "apunte": "**Pisar fuera de pie:** 1 punto al rival, salvo durante una técnica de proyección o si te empujan de forma clara",
+  "estado": "Aclarado",
+  "comentario": "(resuelto con la federación)"
+ },
+ {
+  "apunte": "**Desempate:** el derribo rápido (+2) no cuenta como técnica aparte",
+  "estado": "Aclarado",
+  "comentario": "(resuelto con la federación, con reservas: la respuesta no fue del todo clara)"
+ },
+ {
   "apunte": "Pantalón de color neutro (negro o blanco)",
-  "estado": "Distinto",
-  "comentario": "el reglamento admite también el color asignado y gris"
+  "estado": "Aclarado",
+  "comentario": "el reglamento admite también el color asignado y gris (resuelto con la federación: se pide gris neutro y en la práctica se suele tolerar un tono sobrio, como el verde oscuro)"
  },
  {
   "apunte": "**Niños:** sin técnicas de piernas salvo llave recta; sin llaves de rodilla",
