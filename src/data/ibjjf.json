@@ -1,0 +1,215 @@
+{
+ "version": "IBJJF Rules Book v7.0 (nov 2026) más las novedades de enero de 2027",
+ "acciones": [
+  {
+   "accion": "Derribo (parte de pie, rival cae de espalda, de lado o sentado; 3 s de control arriba)",
+   "pts": "2",
+   "art": "4.1"
+  },
+  {
+   "accion": "Barrido (inversión desde la guardia o media guardia; 3 s)",
+   "pts": "2",
+   "art": "4.6"
+  },
+  {
+   "accion": "Rodilla en el abdomen (3 s, la otra rodilla sin tocar el suelo)",
+   "pts": "2",
+   "art": "4.3"
+  },
+  {
+   "accion": "Pase de guardia (control lateral o norte-sur 3 s)",
+   "pts": "3",
+   "art": "4.2"
+  },
+  {
+   "accion": "Montada (3 s, como mucho un brazo atrapado)",
+   "pts": "4",
+   "art": "4.4"
+  },
+  {
+   "accion": "Espalda (talones entre los muslos, sin cruzar las piernas; 3 s)",
+   "pts": "4",
+   "art": "4.5"
+  },
+  {
+   "accion": "Ventaja (posición casi conseguida o sumisión en peligro real)",
+   "pts": "1 ventaja",
+   "art": "5"
+  },
+  {
+   "accion": "2.ª falta: ventaja al rival",
+   "pts": "1 ventaja al rival",
+   "art": "7.2.2"
+  },
+  {
+   "accion": "3.ª falta: 2 puntos al rival",
+   "pts": "2 al rival",
+   "art": "7.2.3"
+  },
+  {
+   "accion": "Huir del tapiz para evitar una posición inferior o que se consolide el marcador",
+   "pts": "2 al rival y una falta",
+   "art": "6.2.2 M"
+  },
+  {
+   "accion": "Sumisión en curso e interrupción por motivos no atribuibles a nadie",
+   "pts": "2 a quien somete",
+   "art": "1.3.7"
+  }
+ ],
+ "notaPuntos": "Todo se puntúa con **3 segundos de estabilización**. Las puntuaciones se acumulan si el control es continuo (pase de guardia y montada: 3+4 = 7). Con empate a puntos decide quien tiene más ventajas, después quien tiene menos faltas, y por último la decisión arbitral.",
+ "empate": [
+  "Más puntos.",
+  "Más ventajas.",
+  "Menos faltas.",
+  "Decisión del árbitro (o de los tres árbitros por mayoría) según quién ha mostrado más ofensiva y ha estado más cerca de posiciones de puntos o de sumisión.",
+  "Sorteo si los dos se lesionan en una final con empate."
+ ],
+ "victorias": [
+  {
+   "victoria": "Sumisión (doble tap, tap con el pie si los brazos están atrapados, rendición verbal, grito de dolor)"
+  },
+  {
+   "victoria": "Parada por calambres, lesión, sangrado que no se controla tras 2 atenciones, vómito o incontinencia"
+  },
+  {
+   "victoria": "Descalificación (falta grave, descalificación disciplinaria o 4.ª falta)"
+  },
+  {
+   "victoria": "Pérdida de conocimiento"
+  },
+  {
+   "victoria": "Puntos al terminar el tiempo"
+  },
+  {
+   "victoria": "Decisión arbitral"
+  },
+  {
+   "victoria": "Sorteo"
+  }
+ ],
+ "notaVictorias": "No hay superioridad técnica por diferencia de puntos ni puntos de clasificación: el combate se gana, se pierde y se pasa de ronda (eliminación simple).",
+ "faltas": [
+  {
+   "nivel": "Falta de combatividad",
+   "detalle": "20 s sin buscar progresión posicional (ver ejemplos en 6.2.1). Doble guard pull: cuenta atrás de 20 s; si nadie llega arriba ni puntúa, falta a los dos y se reinicia de pie, aunque haya sumisión puesta (novedad 2027). Con agarre a la solapa o al cinturón y pierna envuelta, 20 s para progresar (novedad 2027).",
+   "sancion": "Secuencia de faltas"
+  },
+  {
+   "nivel": "Falta seria",
+   "detalle": "Sentarse o tirar de guardia sin agarre, salir del tapiz, meter los dedos en la manga o el pantalón, agarrar por dentro del gi, desobedecer al árbitro, etc. (6.2.2).",
+   "sancion": "Secuencia de faltas"
+  },
+  {
+   "nivel": "Falta grave",
+   "detalle": "Técnicas ilegales según la categoría, saltar a guardia cerrada en categorías de hasta 15 años y en cinturones blancos (novedad 2027), huir del tapiz para no rendirse, sustancias resbaladizas, etc. (6.2.3).",
+   "sancion": "Descalificación en el momento"
+  },
+  {
+   "nivel": "Falta disciplinaria",
+   "detalle": "Lenguaje obsceno, golpes intencionados, mordiscos, conductas hostiles. Nuevo en 2027: la IBJJF puede convertir una falta grave en descalificación disciplinaria si fue intencionada o asumiendo el riesgo de lesionar, y también sancionar cualquier acción con intención de lesionar aunque no figure en la lista (6.1.7 y 6.1.8).",
+   "sancion": "Descalificación del combate y del torneo"
+  }
+ ],
+ "secuenciaFaltas": [
+  {
+   "falta": "1.ª",
+   "efecto": "Se marca la falta"
+  },
+  {
+   "falta": "2.ª",
+   "efecto": "Ventaja al rival y se marca la falta"
+  },
+  {
+   "falta": "3.ª",
+   "efecto": "2 puntos al rival y se marca la falta"
+  },
+  {
+   "falta": "4.ª",
+   "efecto": "Descalificación"
+  }
+ ],
+ "notaFaltas": "Las faltas de combatividad y las serias se suman en la misma secuencia. En menores de 15 años, la 4.ª y la 5.ª dan 2 puntos al rival y una falta más cada una, y solo la 6.ª descalifica. Si los dos reciben la 3.ª falta por falta de combatividad, el combate se reinicia de pie.",
+ "tiempos": [
+  {
+   "cat": "Mighty Mite I-III (4-6 años)",
+   "t": "2 min"
+  },
+  {
+   "cat": "Pee Wee I-III (7-9 años)",
+   "t": "3 min"
+  },
+  {
+   "cat": "Junior I-III (10-12) y Teen I-III (13-15)",
+   "t": "4 min"
+  },
+  {
+   "cat": "Juvenil I-II (16-17)",
+   "t": "5 min"
+  },
+  {
+   "cat": "Adulto",
+   "t": "5 blanco · 6 azul · 7 morado · 8 marrón · 10 negro"
+  },
+  {
+   "cat": "Master 1 (30+)",
+   "t": "5 blanco y azul · 6 morado, marrón y negro"
+  },
+  {
+   "cat": "Master 2 a Master 7 (36+ a 61+)",
+   "t": "5 min"
+  },
+  {
+   "cat": "Master 8 (66+, nuevo en 2027)",
+   "t": "4 min"
+  }
+ ],
+ "notaTiempos": "Master 7 pasa a ser de 61 a 65 años. El descanso mínimo entre combates es igual a la duración del combate hasta semifinales y el doble en las finales.",
+ "novedades2027": [
+  {
+   "t": "Saltar a guardia cerrada es falta grave",
+   "d": "En menores de 15 años (todos los cinturones) y en todos los blancos. Incluye cualquier ataque iniciado con el salto, como triángulo o armbar volador. Descalificación en el momento (6.2.3 M)."
+  },
+  {
+   "t": "Llave recta al pie",
+   "d": "Los cinturones azul y morado (adulto a Master 8) pueden girar hacia el lado del pie no atacado. Pasa a ser ilegal para juveniles de 16 y 17 años (todos los cinturones) y para blancos (adulto a Master 8). Quien no puede aplicar la llave recta tampoco puede hacerlo con giro."
+  },
+  {
+   "t": "Derribo con guardia cerrada suspendida",
+   "d": "Si el rival tira de guardia cerrada y se queda colgado, hay que hacerle caer de espaldas, de lado o sentado para puntuar el derribo, además de los 3 s (4.1.12)."
+  },
+  {
+   "t": "Doble guard pull",
+   "d": "Pasados los 20 s sin que nadie llegue arriba ni puntúe, se para el combate aunque haya sumisión puesta o puntuación inminente, falta a los dos y se reinicia de pie (6.2.1 C)."
+  },
+  {
+   "t": "Agarre a solapa o cinturón con pierna envuelta",
+   "d": "20 s para progresar; si no, falta de combatividad aunque no haya intención (6.2.1 G)."
+  },
+  {
+   "t": "Descalificación disciplinaria ampliada",
+   "d": "Conversión de una falta grave y sanción de acciones con intención de lesionar (6.1.7 y 6.1.8)."
+  },
+  {
+   "t": "Gesto de «calmaos»",
+   "d": "Manos a la altura del pecho con las palmas hacia los atletas y luego los brazos bajan extendidos con las palmas hacia el suelo."
+  },
+  {
+   "t": "Combate interrumpido con una sumisión puesta",
+   "d": "Si el motivo no es atribuible a nadie y el reglamento no marca otro procedimiento, se reinicia de pie en el centro y se dan 2 puntos a quien aplicaba la sumisión (1.3.7)."
+  },
+  {
+   "t": "Concepto de progresión en el pase de guardia",
+   "d": "Ya se aplicaba en los barridos y ahora también en el pase. No cambia el texto del reglamento."
+  },
+  {
+   "t": "Ropa de No-Gi",
+   "d": "Solo los cinturones de color (gris a marrón) llevan al menos un 10 % del color de su cinturón, visible por delante o por detrás. Blanco: camiseta mayoritariamente blanca (más del 50 %), con el negro como único color secundario. Negro: mayoritariamente negra, con el blanco como único secundario. Pantalón corto hasta la rodilla y como mucho a 15 cm por encima de la mitad de la rodilla. Hombres: se permiten mallas o licras debajo, en negro, blanco o color del cinturón (8.1.16)."
+  },
+  {
+   "t": "Master 8",
+   "d": "Nueva división de 66 años en adelante, con combates de 4 minutos. Master 7 pasa a 61-65 años."
+  }
+ ],
+ "pendiente": "Falta revisar la tabla de técnicas ilegales por categoría (art. 6.2.3 N), que es una tabla con marcas y el texto del PDF no las recoge. Se añadirá en una segunda pasada."
+}

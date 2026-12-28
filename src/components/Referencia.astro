@@ -1,9 +1,55 @@
 ---
 import puntos from '../data/puntos.json';
 import apuntes from '../data/apuntes.json';
+import ib from '../data/ibjjf.json';
 import {Content as Dudas} from '../content/dudas.md';
 ---
 <section id="v-referencia" hidden>
+  <div class="card row" style="gap:8px;align-items:center">
+    <span class="muted">Reglamento:</span>
+    <button class="btn pri" type="button" data-reg="feloda" aria-pressed="true">FELODA / UWW</button>
+    <button class="btn" type="button" data-reg="ibjjf" aria-pressed="false">IBJJF</button>
+  </div>
+  <div id="ref-ibjjf" hidden>
+    <div class="card"><h2>IBJJF · Gi y No-Gi</h2>
+      <p class="muted">{ib.version}. Las novedades de 2027 están recogidas más abajo. Aún no está conectado a la consola, el simulador ni el entrenador, que siguen con FELODA.</p>
+    </div>
+    <div class="two">
+      <div class="card"><h2>Puntos</h2><div class="tw"><table>
+        <tr><th>Acción</th><th class="n">Pts</th></tr>
+        {ib.acciones.map(r=>(<tr><td>{r.accion}</td><td class="n">{r.pts}</td></tr>))}
+      </table></div>
+      <p class="muted" style="margin-top:8px" set:html={ib.notaPuntos.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}></p></div>
+      <div class="card"><h2>Cómo se gana y cómo se desempata</h2>
+        <div class="tw"><table><tr><th>Formas de ganar</th></tr>
+        {ib.victorias.map(r=>(<tr><td>{r.victoria}</td></tr>))}</table></div>
+        <p class="muted" style="margin-top:8px">{ib.notaVictorias}</p>
+        <h3 style="margin-top:12px">Orden de desempate</h3>
+        <ol class="muted">{ib.empate.map(x=>(<li>{x}</li>))}</ol>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card"><h2>Faltas</h2><div class="tw"><table>
+        <tr><th>Tipo</th><th>Qué es</th><th>Sanción</th></tr>
+        {ib.faltas.map(r=>(<tr><td><b>{r.nivel}</b></td><td>{r.detalle}</td><td>{r.sancion}</td></tr>))}
+      </table></div></div>
+      <div class="card"><h2>Secuencia de faltas</h2><div class="tw"><table>
+        <tr><th>Falta</th><th>Efecto</th></tr>
+        {ib.secuenciaFaltas.map(r=>(<tr><td>{r.falta}</td><td>{r.efecto}</td></tr>))}
+      </table></div>
+      <p class="muted" style="margin-top:8px">{ib.notaFaltas}</p></div>
+    </div>
+    <div class="card"><h2>Duración de los combates</h2><div class="tw"><table>
+      <tr><th>Categoría</th><th>Tiempo</th></tr>
+      {ib.tiempos.map(r=>(<tr><td>{r.cat}</td><td>{r.t}</td></tr>))}
+    </table></div><p class="muted" style="margin-top:8px">{ib.notaTiempos}</p></div>
+    <div class="card"><h2>Novedades de enero de 2027</h2><div class="tw"><table>
+      <tr><th>Novedad</th><th>Qué cambia</th></tr>
+      {ib.novedades2027.map(r=>(<tr><td><b>{r.t}</b></td><td>{r.d}</td></tr>))}
+    </table></div></div>
+    <div class="card"><h2>Pendiente</h2><p class="muted">{ib.pendiente}</p></div>
+  </div>
+  <div id="ref-feloda">
   <div class="two">
     <div class="card"><h2>Puntos de acción</h2><div class="tw"><table>
       <tr><th>Acción</th><th class="n">Pts</th></tr>
@@ -34,4 +80,21 @@ import {Content as Dudas} from '../content/dudas.md';
     <div class="row" style="margin:8px 0 12px"><button class="btn pri" id="n-add">Añadir nota</button></div>
     <div id="n-list"></div>
   </div>
+  </div>
 </section>
+<script>
+  var KEY='grappling-referee.reglamento.ref';
+  function pon(r){
+    var a=document.getElementById('ref-feloda'),b=document.getElementById('ref-ibjjf');
+    if(!a||!b)return;
+    a.hidden=r==='ibjjf';b.hidden=r!=='ibjjf';
+    document.querySelectorAll('[data-reg]').forEach(function(x){
+      var on=x.getAttribute('data-reg')===r;
+      x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('pri',on);
+    });
+    try{localStorage.setItem(KEY,r)}catch(e){}
+  }
+  document.querySelectorAll('[data-reg]').forEach(function(x){x.addEventListener('click',function(){pon(x.getAttribute('data-reg'))})});
+  var g='feloda';try{g=localStorage.getItem(KEY)||'feloda'}catch(e){}
+  pon(g);
+</script>
