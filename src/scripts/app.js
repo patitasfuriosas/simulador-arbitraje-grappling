@@ -13,6 +13,8 @@ import {initAlegaciones,prepararReportes} from './alegaciones.js';
 import {contextoFila} from '../lib/perfil/alegaciones.js';
 import {esperado,clasificar as clasificarReal,copia,vacio,terminado,ajustar} from '../lib/simulador/realista.js';
 import {initTema} from './tema.js';
+import {initReglamento,reglamento} from '../lib/reglamento.js';
+import {initIbjjf} from './ibjjf.js';
 
 /* ---------- Consola y combate simulado (interfaz) ---------- */
 var S=newState(300);
@@ -219,10 +221,13 @@ $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');i
 function showView(v){
  if(['consola','entrenador','referencia','ranking','alegaciones','perfil','faq'].indexOf(v)<0)v='consola';
  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v?'true':'false')});
- ['consola','entrenador','referencia','ranking','alegaciones','perfil','faq'].forEach(function(x){$('#v-'+x).hidden=x!==v});
+ var ib=reglamento()==='ibjjf';
+ ['consola','entrenador','referencia','ranking','alegaciones','perfil','faq'].forEach(function(x){$('#v-'+x).hidden=x!==v||(x==='consola'&&ib)});
+ $('#v-consola-ibjjf').hidden=!(v==='consola'&&ib);
  if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
 }
 window.addEventListener('hashchange',function(){showView(location.hash.slice(1))});
+window.addEventListener('reglamento',function(){showView(location.hash.slice(1))});
 $('#cols').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  var w=b.dataset.w;
@@ -322,5 +327,5 @@ setInterval(function(){
 },200);
 
 
-buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();initPwa();initAlegaciones();render();
+buildCols();initEntrenador();initNotas();initPerfil();initRanking();initTema();initReglamento();initIbjjf();initPwa();initAlegaciones();render();
 showView(location.hash.slice(1)||'consola');

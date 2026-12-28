@@ -1,0 +1,35 @@
+---
+---
+<section id="v-consola-ibjjf" hidden>
+  <div class="card row">
+    <span class="fld"><label for="ib-cat" class="muted">Categoría</label>
+    <select id="ib-cat"><option value="adult">Juvenil, adulto y master</option><option value="kids">Menores de 15 años</option></select></span>
+    <span class="fld"><label for="ib-dur" class="muted">Duración</label>
+    <select id="ib-dur">
+      <option value="120">2:00 (Mighty Mite, 4-6 años)</option>
+      <option value="180">3:00 (Pee Wee, 7-9 años)</option>
+      <option value="240">4:00 (Junior y Teen, 10-15 años; Master 8)</option>
+      <option value="300" selected>5:00 (Juvenil, blanco, Master 1 blanco y azul, Master 2-7)</option>
+      <option value="360">6:00 (azul adulto; Master 1 morado, marrón y negro)</option>
+      <option value="420">7:00 (morado adulto)</option>
+      <option value="480">8:00 (marrón adulto)</option>
+      <option value="600">10:00 (negro adulto)</option>
+    </select></span>
+    <button class="btn" id="ib-new">Nuevo combate</button>
+    <button class="btn" id="ib-undo">Deshacer último</button>
+  </div>
+  <div class="board" aria-label="Marcador IBJJF">
+    <div class="side r"><div class="nm">ROJO</div><div class="pts" id="ib-p-R">0</div><div class="cs cs-ib"><span>Ventajas</span><b id="ib-a-R">0</b></div><div class="cs cs-ib"><span>Faltas</span><span id="ib-f-R"></span></div></div>
+    <div class="mid">
+      <div class="clock" id="ib-clock">5:00</div>
+      <div class="row" style="justify-content:center"><button class="btn sm" id="ib-run">Iniciar</button></div>
+    </div>
+    <div class="side b"><div class="nm">AZUL</div><div class="pts" id="ib-p-B">0</div><div class="cs cs-ib"><span>Ventajas</span><b id="ib-a-B">0</b></div><div class="cs cs-ib"><span>Faltas</span><span id="ib-f-B"></span></div></div>
+  </div>
+  <div class="cols" id="ib-cols"></div>
+  <aside class="lado">
+    <div id="ib-res"></div>
+    <div class="card"><h2>Planilla del juez</h2><div class="tw" id="ib-log"></div></div>
+  </aside>
+  <p class="muted">Modo libre con el reglamento IBJJF. Las ventajas, las faltas y el desempate se calculan solos. El simulador de combates y el modo realista todavía son solo de FELODA.</p>
+</section>

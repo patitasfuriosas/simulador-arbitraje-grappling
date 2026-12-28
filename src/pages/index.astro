@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Consola from '../components/Consola.astro';
+import ConsolaIbjjf from '../components/ConsolaIbjjf.astro';
 import Entrenador from '../components/Entrenador.astro';
 import Referencia from '../components/Referencia.astro';
 import Perfil from '../components/Perfil.astro';
@@ -13,8 +14,8 @@ import Faq from '../components/Faq.astro';
 <header class="cab">
 <div class="cab-top">
 <div><h1>Simulador de arbitraje Grappling</h1>
-<p class="sub">Reglamento nacional FELODA/UWW, noviembre 2025. Grappling y Grappling-Gi.</p></div>
-<div class="cab-btns"><button class="btn sm" id="instalar" type="button" hidden>Instalar app</button><button class="btn sm" id="tema" type="button" aria-label="Cambiar tema de color">Tema: Auto</button></div>
+<p class="sub" id="sub">Reglamento nacional FELODA/UWW, noviembre 2025. Grappling y Grappling-Gi.</p></div>
+<div class="cab-btns"><label class="reg-sel"><span class="muted">Reglas</span> <select id="reglamento" class="btn sm" aria-label="Reglamento"><option value="feloda">FELODA / UWW</option><option value="ibjjf">IBJJF</option></select></label><button class="btn sm" id="instalar" type="button" hidden>Instalar app</button><button class="btn sm" id="tema" type="button" aria-label="Cambiar tema de color">Tema: Auto</button></div>
 </div>
 <div class="tabs" role="tablist" id="tabs">
   <button class="tab" role="tab" data-v="consola" aria-selected="true">Consola de mesa</button>
@@ -27,6 +28,7 @@ import Faq from '../components/Faq.astro';
 </div>
 </header>
 <Consola />
+<ConsolaIbjjf />
 <Entrenador />
 <Referencia />
 <Ranking />
