@@ -1,9 +1,16 @@
 ---
+import SCEN from '../lib/ibjjf/escenarios.js';
 ---
 <section id="v-consola-ibjjf" hidden>
   <div class="card row">
+    <div class="seg" role="group" aria-label="Modo">
+      <button id="ib-m-free" aria-pressed="true">Libre</button>
+      <button id="ib-m-sim" aria-pressed="false">Combate simulado</button>
+    </div>
+    <span class="fld"><label for="ib-gi" class="muted">Modalidad</label>
+    <select id="ib-gi"><option value="gi">Gi (kimono)</option><option value="nogi">No-Gi</option></select></span>
     <span class="fld"><label for="ib-cat" class="muted">Categoría</label>
-    <select id="ib-cat"><option value="adult">Juvenil, adulto y master</option><option value="kids">Menores de 15 años</option></select></span>
+    <select id="ib-cat"><option value="blue">Azul y morado</option><option value="white">Blanco</option><option value="brown">Marrón y negro</option><option value="kids">Menores de 15 años</option></select></span>
     <span class="fld"><label for="ib-dur" class="muted">Duración</label>
     <select id="ib-dur">
       <option value="120">2:00 (Mighty Mite, 4-6 años)</option>
@@ -15,9 +22,11 @@
       <option value="480">8:00 (marrón adulto)</option>
       <option value="600">10:00 (negro adulto)</option>
     </select></span>
+    <span class="fld scen-wrap" id="ib-scen-wrap" hidden><label for="ib-scen" class="muted">Tipo de combate</label><select id="ib-scen"><option value="">Aleatorio</option>{Object.entries(SCEN).map(([k,v])=>(<option value={k}>{v.label}</option>))}</select></span>
     <button class="btn" id="ib-new">Nuevo combate</button>
     <button class="btn" id="ib-undo">Deshacer último</button>
   </div>
+  <div id="ib-simbox" class="card" hidden></div>
   <div class="board" aria-label="Marcador IBJJF">
     <div class="side r"><div class="nm">ROJO</div><div class="pts" id="ib-p-R">0</div><div class="cs cs-ib"><span>Ventajas</span><b id="ib-a-R">0</b></div><div class="cs cs-ib"><span>Faltas</span><span id="ib-f-R"></span></div></div>
     <div class="mid">
@@ -31,5 +40,5 @@
     <div id="ib-res"></div>
     <div class="card"><h2>Planilla del juez</h2><div class="tw" id="ib-log"></div></div>
   </aside>
-  <p class="muted">Modo libre con el reglamento IBJJF. Las ventajas, las faltas y el desempate se calculan solos. El simulador de combates y el modo realista todavía son solo de FELODA.</p>
+  <p class="muted">Modo libre con el reglamento IBJJF. Las ventajas, las faltas y el desempate se calculan solos. El combate simulado propone acciones y compara tu planilla. El modo realista y el entrenador todavía son solo de FELODA.</p>
 </section>

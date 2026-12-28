@@ -109,7 +109,7 @@ textarea{min-height:90px;resize:vertical}
  .card{padding:11px;margin-bottom:10px}
  #v-consola:not([hidden]),#v-consola-ibjjf:not([hidden]){display:flex;flex-direction:column}
  #v-consola>.board,#v-consola-ibjjf>.board{order:-3;position:sticky;top:0;z-index:6;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
- #v-consola>#simbox{order:-2}
+ #v-consola>#simbox,#v-consola-ibjjf>#ib-simbox{order:-2}
  #v-consola>.card.row,#v-consola-ibjjf>.card.row{order:-1}
  body.sim-bar #v-consola>.card.row{order:9}
  .board{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
@@ -395,3 +395,11 @@ html[data-reg="ibjjf"] #v-entrenador>:not(.aviso-reg){display:none}
 table.ilegales th.n{font-size:10px;line-height:1.2;min-width:70px;vertical-align:bottom}
 table.ilegales td.n{text-align:center;color:var(--red)}
 table.ilegales td:first-child{min-width:240px}
+.cab-tit{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-reg{flex:none;display:inline-flex;align-items:center;background:#111820;border-radius:8px;padding:6px 10px}
+.logo-reg img{height:40px;width:auto;display:block}
+.lg-ibjjf{display:none!important}
+html[data-reg="ibjjf"] .lg-ibjjf{display:block!important}
+html[data-reg="ibjjf"] .lg-feloda{display:none!important}
+@media (max-width:720px){.logo-reg{padding:4px 7px}.logo-reg img{height:30px}.cab-tit{gap:8px}}
+@media (max-width:720px){.cab-top{flex-wrap:wrap}.cab-btns{flex:1 1 100%;justify-content:flex-start;align-items:center}.logo-reg img{height:26px}}
