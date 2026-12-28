@@ -107,10 +107,10 @@ textarea{min-height:90px;resize:vertical}
  h1{font-size:19px}.sub{margin-bottom:10px;font-size:14px}
  .tab{padding:9px 10px;font-size:14px}
  .card{padding:11px;margin-bottom:10px}
- #v-consola:not([hidden]){display:flex;flex-direction:column}
- #v-consola>.board{order:-3;position:sticky;top:0;z-index:6;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+ #v-consola:not([hidden]),#v-consola-ibjjf:not([hidden]){display:flex;flex-direction:column}
+ #v-consola>.board,#v-consola-ibjjf>.board{order:-3;position:sticky;top:0;z-index:6;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
  #v-consola>#simbox{order:-2}
- #v-consola>.card.row{order:-1}
+ #v-consola>.card.row,#v-consola-ibjjf>.card.row{order:-1}
  body.sim-bar #v-consola>.card.row{order:9}
  .board{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
  .side{padding:6px 6px 8px;border-top-width:5px}
@@ -289,7 +289,7 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 :root[data-theme="pizarra"] .tab{background:var(--tc);color:#1f2933;border:0;border-radius:12px 12px 0 0;padding:9px 16px 11px;font-weight:600;box-shadow:0 -2px 4px rgba(0,0,0,.12)}
 :root[data-theme="pizarra"] .tab[aria-selected="true"]{padding-top:13px;padding-bottom:13px;font-weight:700;color:#1f2933}
 /* color de cada pestaña y del borde de su pizarra */
-:root[data-theme="pizarra"] .tab[data-v="consola"],:root[data-theme="pizarra"] #v-consola{--tc:#ffd84d}
+:root[data-theme="pizarra"] .tab[data-v="consola"],:root[data-theme="pizarra"] #v-consola,:root[data-theme="pizarra"] #v-consola-ibjjf{--tc:#ffd84d}
 :root[data-theme="pizarra"] .tab[data-v="entrenador"],:root[data-theme="pizarra"] #v-entrenador{--tc:#8fd19e}
 :root[data-theme="pizarra"] .tab[data-v="referencia"],:root[data-theme="pizarra"] #v-referencia{--tc:#8ec5ff}
 :root[data-theme="pizarra"] .tab[data-v="ranking"],:root[data-theme="pizarra"] #v-ranking{--tc:#ffb36b}
@@ -338,12 +338,12 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 
 /* Pantalla ancha: la consola usa dos columnas y el resultado + la planilla quedan a la derecha */
 @media (min-width:1200px){
- .wrap:has(#v-consola:not([hidden])){max-width:1340px}
- #v-consola:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:20px;align-items:start}
- #v-consola>*{grid-column:1}
- #v-consola>.lado{grid-column:2;grid-row:1/span 40;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:2px}
- #v-consola>.lado>.card{margin-bottom:0}
- #v-consola>.lado>#resbox:not(:empty){margin-bottom:12px}
+ .wrap:has(#v-consola:not([hidden])),.wrap:has(#v-consola-ibjjf:not([hidden])){max-width:1340px}
+ #v-consola:not([hidden]),#v-consola-ibjjf:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:20px;align-items:start}
+ #v-consola>*,#v-consola-ibjjf>*{grid-column:1}
+ #v-consola>.lado,#v-consola-ibjjf>.lado{grid-column:2;grid-row:1/span 40;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:2px}
+ #v-consola>.lado>.card,#v-consola-ibjjf>.lado>.card{margin-bottom:0}
+ #v-consola>.lado>#resbox:not(:empty),#v-consola-ibjjf>.lado>#ib-res:not(:empty){margin-bottom:12px}
 }
 @media (max-width:1100px){:root[data-theme="pizarra"] .tab{padding:9px 11px 11px;font-size:14px}}
 
@@ -380,3 +380,18 @@ body{background:var(--bg) var(--tatami) 0 0/120px 120px repeat;min-height:100vh}
 .quesito li i.s-g{background:var(--ok)}.quesito li i.s-a{background:var(--warn)}.quesito li i.s-r{background:var(--red)}
 .quesito li span{flex:1}.quesito li b{font:12px var(--f-mono);color:var(--muted);font-weight:400}
 @media (max-width:720px){.quesito svg{max-width:110px}.quesito{padding:10px}}
+
+/* Reglamento activo */
+.reg-sel{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.reg-sel select{width:auto}
+#ref-ibjjf,.aviso-reg{display:none}
+html[data-reg="ibjjf"] #ref-ibjjf,html[data-reg="ibjjf"] .aviso-reg{display:block}
+html[data-reg="ibjjf"] #ref-feloda{display:none}
+html[data-reg="ibjjf"] #v-entrenador>:not(.aviso-reg){display:none}
+@media (max-width:720px){.reg-sel .muted{display:none}}
+.grid .btn.pen.end b{white-space:normal;text-align:right}
+.cs-ib>span:first-child{font-size:12px!important}
+.cs-ib>span:first-child::before{content:none!important}
+table.ilegales th.n{font-size:10px;line-height:1.2;min-width:70px;vertical-align:bottom}
+table.ilegales td.n{text-align:center;color:var(--red)}
+table.ilegales td:first-child{min-width:240px}

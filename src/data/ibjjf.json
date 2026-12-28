@@ -211,5 +211,153 @@
    "d": "Nueva división de 66 años en adelante, con combates de 4 minutos. Master 7 pasa a 61-65 años."
   }
  ],
- "pendiente": "Falta revisar la tabla de técnicas ilegales por categoría (art. 6.2.3 N), que es una tabla con marcas y el texto del PDF no las recoge. Se añadirá en una segunda pasada."
+ "ilegales": {
+  "cols": [
+   "4-12 años",
+   "13-15 años",
+   "16-17 años (todos) y blancos (adulto a Master 8)",
+   "Azul y morado (adulto a Master 8)",
+   "Marrón y negro (adulto a Master 8), salvo adulto No-Gi",
+   "Marrón y negro adulto No-Gi"
+  ],
+  "rows": [
+   {
+    "n": 1,
+    "t": "Técnicas de sumisión que abren las piernas del rival",
+    "hasta": 1
+   },
+   {
+    "n": 2,
+    "t": "Estrangulación con bloqueo de columna",
+    "hasta": 2
+   },
+   {
+    "n": 3,
+    "t": "Estrangulación con el antebrazo usando la manga (Ezequiel)",
+    "hasta": 2
+   },
+   {
+    "n": 4,
+    "t": "Guillotina frontal",
+    "hasta": 2
+   },
+   {
+    "n": 5,
+    "t": "Omoplata",
+    "hasta": 2
+   },
+   {
+    "n": 6,
+    "t": "Triángulo tirando de la cabeza",
+    "hasta": 2
+   },
+   {
+    "n": 7,
+    "t": "Triángulo de brazo (arm triangle)",
+    "hasta": 2
+   },
+   {
+    "n": 8,
+    "t": "Llave recta al pie (straight foot lock)",
+    "hasta": 3
+   },
+   {
+    "n": 9,
+    "t": "Llave dentro de la guardia cerrada con las piernas comprimiendo riñones o costillas",
+    "hasta": 3
+   },
+   {
+    "n": 10,
+    "t": "Llave de muñeca",
+    "hasta": 3
+   },
+   {
+    "n": 11,
+    "t": "Derribo a una pierna con la cabeza del atacante por fuera del cuerpo del rival (está prohibido, pero no se sanciona)",
+    "hasta": 3
+   },
+   {
+    "n": 12,
+    "t": "En la llave recta al pie, girar hacia el lado del pie no atacado",
+    "hasta": 3
+   },
+   {
+    "n": 13,
+    "t": "Bicep slicer",
+    "hasta": 4
+   },
+   {
+    "n": 14,
+    "t": "Calf slicer",
+    "hasta": 4
+   },
+   {
+    "n": 15,
+    "t": "Knee bar",
+    "hasta": 4
+   },
+   {
+    "n": 16,
+    "t": "Toe hold",
+    "hasta": 4
+   },
+   {
+    "n": 17,
+    "t": "Heel hook",
+    "hasta": 5
+   },
+   {
+    "n": 18,
+    "t": "Llaves que tuercen las rodillas",
+    "hasta": 5
+   },
+   {
+    "n": 19,
+    "t": "Knee reaping (definición abajo)",
+    "hasta": 5
+   },
+   {
+    "n": 20,
+    "t": "En el toe hold, presión hacia fuera sobre el pie",
+    "hasta": 5
+   },
+   {
+    "n": 21,
+    "t": "Slam",
+    "hasta": 6
+   },
+   {
+    "n": 22,
+    "t": "Bloqueo de columna sin estrangulación",
+    "hasta": 6
+   },
+   {
+    "n": 23,
+    "t": "Derribo de tijera (scissor takedown)",
+    "hasta": 6
+   },
+   {
+    "n": 24,
+    "t": "Doblar los dedos hacia atrás",
+    "hasta": 6
+   },
+   {
+    "n": 25,
+    "t": "Agarrar el cinturón del rival y lanzarlo de cabeza al suelo al defender una pierna con su cabeza por fuera",
+    "hasta": 6
+   },
+   {
+    "n": 26,
+    "t": "Suplex dejando caer al rival sobre la cabeza o el cuello",
+    "hasta": 6
+   }
+  ]
+ },
+ "ilegalesNotas": [
+  "La prohibición va de izquierda a derecha en la tabla del reglamento: las categorías más pequeñas y los cinturones más bajos tienen más técnicas prohibidas. Para marrones y negros adultos con kimono están prohibidas las filas 17 a 26, y en adulto No-Gi solo las filas 21 a 26. Aplicar una técnica prohibida es una falta grave y supone descalificación en el momento. Los slicers, las llaves de rodilla y el heel hook se van permitiendo al subir de cinturón.",
+  "Otras faltas graves técnicas de la lista 6.2.3: estrangular con las manos sin usar el gi o apretar la tráquea con el pulgar, tapar la nariz o la boca con las manos, y los suplex que proyectan la cabeza o el cuello contra el suelo (el suplex es legal mientras no se fuerce la cabeza o el cuello contra el suelo).",
+  "Fila 11, derribo a una pierna con la cabeza por fuera: en juveniles y menores y en blancos el árbitro para y reinicia de pie sin penalizar. En el resto de categorías no interviene.",
+  "Knee reaping (fila 19): se da cuando uno coloca el muslo detrás de la pierna del rival, pasa su pantorrilla por encima del cuerpo del rival por encima de la rodilla, con el pie más allá de la línea vertical del centro del cuerpo del rival, y presiona la rodilla de fuera hacia dentro, con el pie de la pierna en riesgo atrapado entre su cadera y su axila. No hace falta agarrar el pie para que cuente como atrapado, y el pie del rival que está de pie sobre la misma pierna también se considera atrapado. Es falta grave si el pie cruza el límite del cuerpo, y también si cualquiera tiene una sumisión puesta. Si solo cruza la línea central en un 50/50 es falta seria.",
+  "Knee reaping para morados y por debajo: si dos atletas sentados con las piernas cruzadas en posición legal quedan en posición ilegal porque uno se levanta, el árbitro para, sienta al de abajo y deja de pie al otro a distancia para reiniciar. Si ocurre tras un barrido, espera 3 s, da los 2 puntos y reinicia. Para marrones y negros no se interrumpe ni se sanciona en ese caso."
+ ]
 }

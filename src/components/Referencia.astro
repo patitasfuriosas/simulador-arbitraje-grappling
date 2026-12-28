@@ -5,14 +5,9 @@ import ib from '../data/ibjjf.json';
 import {Content as Dudas} from '../content/dudas.md';
 ---
 <section id="v-referencia" hidden>
-  <div class="card row" style="gap:8px;align-items:center">
-    <span class="muted">Reglamento:</span>
-    <button class="btn pri" type="button" data-reg="feloda" aria-pressed="true">FELODA / UWW</button>
-    <button class="btn" type="button" data-reg="ibjjf" aria-pressed="false">IBJJF</button>
-  </div>
-  <div id="ref-ibjjf" hidden>
+  <div id="ref-ibjjf">
     <div class="card"><h2>IBJJF · Gi y No-Gi</h2>
-      <p class="muted">{ib.version}. Las novedades de 2027 están recogidas más abajo. Aún no está conectado a la consola, el simulador ni el entrenador, que siguen con FELODA.</p>
+      <p class="muted">{ib.version}. Las novedades de 2027 están recogidas más abajo. Con este reglamento puedes usar la consola en modo libre. El simulador y el entrenador todavía son solo de FELODA.</p>
     </div>
     <div class="two">
       <div class="card"><h2>Puntos</h2><div class="tw"><table>
@@ -47,7 +42,14 @@ import {Content as Dudas} from '../content/dudas.md';
       <tr><th>Novedad</th><th>Qué cambia</th></tr>
       {ib.novedades2027.map(r=>(<tr><td><b>{r.t}</b></td><td>{r.d}</td></tr>))}
     </table></div></div>
-    <div class="card"><h2>Pendiente</h2><p class="muted">{ib.pendiente}</p></div>
+    <div class="card"><h2>Técnicas prohibidas por categoría</h2>
+      <p class="muted">Un punto (●) marca que la técnica está prohibida en esa categoría. Quien la aplica queda descalificado en el momento.</p>
+      <div class="tw"><table class="ilegales">
+        <tr><th>Técnica</th>{ib.ilegales.cols.map((c,i)=>(<th class="n" title={c}>{c}</th>))}</tr>
+        {ib.ilegales.rows.map(r=>(<tr><td>{r.n}. {r.t}</td>{ib.ilegales.cols.map((c,i)=>(<td class="n">{i+1<=r.hasta?'●':''}</td>))}</tr>))}
+      </table></div>
+      <ul class="muted">{ib.ilegalesNotas.map(x=>(<li>{x}</li>))}</ul>
+    </div>
   </div>
   <div id="ref-feloda">
   <div class="two">
@@ -82,19 +84,3 @@ import {Content as Dudas} from '../content/dudas.md';
   </div>
   </div>
 </section>
-<script>
-  var KEY='grappling-referee.reglamento.ref';
-  function pon(r){
-    var a=document.getElementById('ref-feloda'),b=document.getElementById('ref-ibjjf');
-    if(!a||!b)return;
-    a.hidden=r==='ibjjf';b.hidden=r!=='ibjjf';
-    document.querySelectorAll('[data-reg]').forEach(function(x){
-      var on=x.getAttribute('data-reg')===r;
-      x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('pri',on);
-    });
-    try{localStorage.setItem(KEY,r)}catch(e){}
-  }
-  document.querySelectorAll('[data-reg]').forEach(function(x){x.addEventListener('click',function(){pon(x.getAttribute('data-reg'))})});
-  var g='feloda';try{g=localStorage.getItem(KEY)||'feloda'}catch(e){}
-  pon(g);
-</script>
