@@ -4,6 +4,7 @@ import {NAMES,opp,fmt,esc,colorear} from '../lib/util.js';
 import {ACT,newState,score,add,undo,result} from '../lib/ibjjf/motor.js';
 import {genSim} from '../lib/ibjjf/generador.js';
 import {clasificar} from '../lib/ibjjf/comparar.js';
+import {registrarSesionSim} from './perfil.js';
 
 var S=null,last=Date.now(),mode='free';
 function isSim(){return mode==='sim'}
@@ -139,7 +140,7 @@ export function initIbjjf(){
   $('#ib-simbox').addEventListener('click',function(e){
     var id=e.target.id,sm=S.sim;
     if(id==='ib-next'){sm.idx++;S.remaining=sm.items[sm.idx].t;pintar()}
-    else if(id==='ib-check'){S.remaining=0;S.running=false;sm.checked=true;pintar()}
+    else if(id==='ib-check'){S.remaining=0;S.running=false;sm.checked=true;registrarSesionSim(sm,clasificar(sm.items,S.ev,sm.stopIdx!=null?sm.stopIdx:null),'ibjjf');pintar()}
     else if(id==='ib-again')nuevo();
   });
   $('#ib-run').addEventListener('click',function(){S.running=!S.running;last=Date.now();pintar()});

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {newState,add,undo,score,result,tiebreak} from '../src/lib/motor.js';
+import {newState,add,undo,score,result} from '../src/lib/motor.js';
 
 const play=(acts,limit=300)=>{const s=newState(limit);acts.forEach(([w,c])=>add(s,w,c));return s};
 
@@ -28,7 +28,7 @@ describe('puntuación',()=>{
     expect(score(s).B).toBe(2);expect(score(s).C.R).toBe(0);
   });
   it('15 puntos de diferencia terminan por superioridad técnica',()=>{
-    const s=play([['R','T3'],['R','BACK'],['R','T3'],['R','BACK'],['R','T2']]);
+    const s=play([['R','T2'],['R','BACK'],['R','T2'],['R','BACK'],['R','T2'],['R','ATK']]);
     expect(s.end&&s.end.method).toBe('SUP');
   });
   it('la cuarta amonestación termina el combate',()=>{
@@ -53,25 +53,40 @@ describe('resultado y desempates',()=>{
     expect(finish(play([['R','T2']])).cls).toMatchObject({R:3,B:0});
     expect(finish(play([['R','T2'],['B','ATK']])).cls).toMatchObject({R:3,B:1});
   });
-  it('empate: gana quien tiene más técnicas de mayor valor',()=>{
-    const r=finish(play([['R','T3'],['B','T2'],['B','T2']].concat([['B','ATK']])));
-    expect(score(play([['R','T3'],['B','T2'],['B','T2'],['B','ATK']])).R).toBe(3);
-    expect(r).toBeTruthy();
-  });
   it('empate a todo: prórroga y defiende quien anotó el último punto técnico',()=>{
     const s=play([['R','T2'],['B','REV']]);
     const r=finish(s);
     expect(r.pending).toBe(true);
     expect(r.defender).toBe('B');
   });
-  it('desempate por menos amonestaciones',()=>{
-    const s=play([['R','T2'],['B','REV'],['B','PAS']]);
-    // R: 2+1 = 3, B: 2 ... añadimos ataque de B para igualar
-    add(s,'B','ATK');
+  it('empate con amonestaciones y técnicas distintas también va a ronda extra',()=>{
+    const s=play([['R','T2'],['B','REV'],['B','PAS'],['B','ATK']]);
     const sc=score(s);
     expect(sc.R).toBe(sc.B);
-    expect(tiebreak(sc).winner).toBe('R');
+    expect(finish(s).pending).toBe(true);
   });
+  it('la rodilla en el estómago suma 2 y solo puntúa una vez hasta el reseteo',()=>{
+    const s=newState(300);
+    expect(add(s,'R','KOB').ok).toBe(true);
+    expect(add(s,'R','MOUNT').ok).toBe(true);
+    expect(add(s,'R','KOB').ok).toBe(false);
+    expect(score(s).R).toBe(6);
+    add(s,'R','RST');
+    expect(add(s,'R','KOB').ok).toBe(true);
+    expect(score(s).R).toBe(8);
+  });
+  it('tirar a guardia da 1 punto sin amonestación',()=>{
+    const s=play([['R','GP']]);
+    const sc=score(s);
+    expect(sc.R).toBe(1);expect(sc.C.B).toBe(0);
+  });
+  it('la ronda extra de 2 min y la de sumisión cierran el combate',()=>{
+    const a=play([['R','T2'],['B','REV'],['R','ENDEXT']]);
+    expect(finish(a).title).toMatch(/ronda extra/);
+    const b=play([['R','T2'],['B','REV'],['B','ENDPSUB']]);
+    expect(finish(b).method).toBe('SUB');
+  });
+
 });
 
 describe('reseteo automático (combate simulado)',()=>{

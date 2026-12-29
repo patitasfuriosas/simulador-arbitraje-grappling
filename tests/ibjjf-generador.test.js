@@ -42,3 +42,13 @@ describe('generador IBJJF',()=>{
   expect(c.bad).toBe(0);expect(c.part).toBe(0);expect(c.ok).toBe(s.items.length);
  });
 });
+
+import {separar,totales,porSecuencia} from '../src/lib/perfil/stats.js';
+describe('estadísticas IBJJF',()=>{
+ it('separa las sesiones por reglamento y modo',()=>{
+  var s=[{scenario:'adv',ok:1,part:0,bad:0},{scenario:'real:sup',ok:1,part:0,bad:0},{scenario:'ibjjf:adv',ok:2,part:1,bad:0,results:[{seq:'ib_TD',status:'ok'}]},{scenario:'ibjjf:random',ok:0,part:0,bad:3}];
+  var sp=separar(s);
+  expect(sp.normal.length).toBe(1);expect(sp.real.length).toBe(1);expect(sp.ibjjf.length).toBe(2);
+  expect(totales([],sp.ibjjf).sesiones).toBe(2);expect(porSecuencia(sp.ibjjf)[0].seq).toBe('ib_TD');
+ });
+});

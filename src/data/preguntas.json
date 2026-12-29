@@ -1,68 +1,16 @@
 [
  {
   "t": "Puntuación",
-  "q": "Rojo proyecta a Azul con un doble pierna, cae en control lateral y lo mantiene 3 s con el pecho sobre el torso y la espalda de Azul a menos de 45°. ¿Cuántos puntos suma Rojo?",
+  "q": "Rojo proyecta a Azul con un doble pierna, cae directamente en control lateral y lo mantiene 3 s con el pecho sobre el torso. ¿Cuántos puntos suma Rojo?",
   "o": [
    "2",
    "3",
    "5 (2 + 3)",
    "4"
   ],
-  "a": 2,
-  "w": "Derribo (2) más posición dominante lateral (3). Los puntos de la posición dominante se suman al derribo.",
-  "r": "Art. 38"
- },
- {
-  "t": "Puntuación",
-  "q": "Rojo levanta a Azul por encima del nivel de la cadera y lo derriba. Termina arriba en guardia cerrada de Azul y mantiene el control 3 s. ¿Puntos?",
-  "o": [
-   "2",
-   "3",
-   "5",
-   "1"
-  ],
-  "a": 1,
-  "w": "Derribo de amplitud: 3 en lugar de 2. La guardia cerrada no es posición dominante, así que no suma más.",
-  "r": "Art. 38, derribos"
- },
- {
-  "t": "Puntuación",
-  "q": "Rojo completa un derribo de amplitud, pero Azul lo invierte antes de los 3 s, queda arriba dentro de su guardia y lo controla 3 s. ¿Marcador?",
-  "o": [
-   "Rojo 3, Azul 0",
-   "Rojo 1, Azul 2",
-   "Rojo 0, Azul 2",
-   "Rojo 3, Azul 2"
-  ],
-  "a": 1,
-  "w": "Rojo recibe 1 punto de ataque y Azul 2 por inversión, porque Rojo no llegó al control de 3 s.",
-  "r": "Art. 38, el ataque"
- },
- {
-  "t": "Puntuación",
-  "q": "Rojo inicia un derribo 2 s después del silbato inicial y acaba arriba en guardia con control de 3 s sin interrupción. ¿Puntos?",
-  "o": [
-   "2",
-   "3",
-   "4 (2 + 2)",
-   "5"
-  ],
-  "a": 2,
-  "w": "Derribo (2) más 2 puntos de acción de derribo rápido, porque empezó en los primeros 3 s.",
-  "r": "Art. 38, derribo rápido"
- },
- {
-  "t": "Puntuación",
-  "q": "El mismo derribo empieza 5 s después del silbato. ¿Puntos?",
-  "o": [
-   "2",
-   "4",
-   "0",
-   "3"
-  ],
   "a": 0,
-  "w": "El derribo rápido solo se premia si empieza dentro de los 3 s siguientes al inicio o reinicio.",
-  "r": "Art. 38, derribo rápido"
+  "w": "Un derribo que cae en control lateral puntúa solo el derribo (2). El pase de guardia (3) solo se suma cuando se pasa la guardia de un rival que está en el suelo.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Puntuación",
@@ -87,21 +35,21 @@
    "Solo si Azul invierte"
   ],
   "a": 0,
-  "w": "Recuperar cualquier guardia, salvo la media guardia, resetea las posiciones dominantes.",
-  "r": "Art. 38, anotación progresiva"
+  "w": "Recuperar cualquier guardia durante 3 s seguidos resetea las posiciones, y la media guardia también cuenta.",
+  "r": "Cambios 2027, puntuación posicional"
  },
  {
   "t": "Puntuación",
-  "q": "Tras una montada total anotada por Rojo, Azul recupera media guardia. ¿Resetea las posiciones dominantes?",
+  "q": "Tras una montada total anotada por Rojo, Azul recupera media guardia y la mantiene 3 s seguidos. ¿Resetea las posiciones?",
   "o": [
-   "Sí",
+   "Sí, también la media guardia",
    "No, la media guardia no resetea",
    "Solo en Gi",
-   "Sí, si la mantiene 3 s"
+   "Solo si invierte"
   ],
-  "a": 1,
-  "w": "El reglamento exceptúa expresamente la media guardia del reseteo.",
-  "r": "Art. 38, anotación progresiva"
+  "a": 0,
+  "w": "Con el reglamento de 2027, el rival de abajo que recupera cualquier guardia (incluida la media guardia) durante 3 s seguidos resetea las posiciones.",
+  "r": "Cambios 2027, puntuación posicional"
  },
  {
   "t": "Puntuación",
@@ -110,7 +58,7 @@
    "Desde que cae al suelo",
    "Cuando termina el intento de sumisión",
    "Nunca puede haber control",
-   "Cuando suena el silbato"
+   "Cuando suena el gong"
   ],
   "a": 1,
   "w": "El de arriba no obtiene el control mientras está bajo un ataque de sumisión del rival. Los 3 s empiezan al terminar la sumisión.",
@@ -141,32 +89,6 @@
   "a": 1,
   "w": "Si un intento de sumisión acaba por el fin del combate, el atacante recibe 1 punto de ataque al final del tiempo reglamentario.",
   "r": "Art. 38, el ataque"
- },
- {
-  "t": "Fuera de límites",
-  "q": "De pie, Azul pisa con un pie entero la zona de protección sin técnica ni derribo en curso. ¿Qué hace el árbitro?",
-  "o": [
-   "1 punto a Rojo y reinicio de pie en el centro",
-   "Amonestación a Azul",
-   "Nada",
-   "2 puntos a Rojo"
-  ],
-  "a": 0,
-  "w": "Salir de límites sin técnica da 1 punto al rival y reinicia en posición neutra.",
-  "r": "Art. 30 y 38"
- },
- {
-  "t": "Fuera de límites",
-  "q": "Rojo pisa primero fuera del tapiz durante un derribo y no consigue completarlo. ¿Qué ocurre?",
-  "o": [
-   "1 punto a Azul",
-   "Rojo recibe una C",
-   "Nada",
-   "1 punto a Rojo"
-  ],
-  "a": 0,
-  "w": "Si el atacante no completa la técnica tras pisar fuera, se adjudica 1 punto al oponente.",
-  "r": "Art. 38, clarificación de pisar fuera"
  },
  {
   "t": "Fuera de límites",
@@ -248,29 +170,29 @@
  },
  {
   "t": "Puntuación",
-  "q": "Rojo ataca con un doble pierna y Azul defiende con sprawl, dejando a Rojo boca abajo y quedándose encima sin pasar a ningún costado. ¿Puntos para Azul?",
+  "q": "Rojo ataca con un doble pierna y Azul defiende con sprawl, dejando a Rojo boca abajo. Azul lo controla 3 s con tres puntos de contacto sobre su espalda, sin pasar a ningún costado. ¿Puntos para Azul?",
   "o": [
-   "Ninguno",
    "2 por derribo",
+   "Ninguno",
    "1 de ataque",
    "2 por inversión"
   ],
   "a": 0,
-  "w": "Según tus apuntes, el boca abajo solo puntúa si pasa a control lateral. Antes de eso, defender el derribo no da puntos.",
-  "r": "Apuntes del curso"
+  "w": "Con las reglas de 2027 el control boca abajo con tres puntos de contacto durante 3 s cuenta como derribo (2). Cambia respecto al apunte del curso, que exigía pasar a control lateral.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Puntuación",
-  "q": "En el mismo caso, Azul gira a Rojo y queda en control lateral 3 s. ¿Qué ocurre?",
+  "q": "En el mismo caso, Azul controla a Rojo boca abajo solo 2 s y Rojo se pone de pie. ¿Qué ocurre?",
   "o": [
-   "Azul puntúa: ya hay posición dominante con control",
-   "Sigue sin puntuar",
-   "Puntúa Rojo por el ataque",
-   "Se reinicia de pie"
+   "No puntúa nadie: faltan los 3 s de control",
+   "Azul suma 2",
+   "Azul suma 1 de ataque",
+   "Rojo suma 1"
   ],
   "a": 0,
-  "w": "Según tus apuntes, es la condición para que el boca abajo puntúe: pasar a control lateral y mantenerlo 3 s.",
-  "r": "Apuntes del curso"
+  "w": "Sin 3 s seguidos de control arriba no hay derribo, y defender con sprawl no puntúa por sí solo.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Pasividad",
@@ -339,7 +261,7 @@
  },
  {
   "t": "Acciones ilegales",
-  "q": "Azul aplica un heel hook interior y el árbitro lo detiene sin que Rojo se lesione. ¿Qué corresponde?",
+  "q": "Azul estrangula a Rojo con los dedos sobre la tráquea y el árbitro lo detiene sin que Rojo se lesione. ¿Qué corresponde?",
   "o": [
    "1 amonestación y 1 punto a Rojo",
    "Descalificación",
@@ -347,12 +269,12 @@
    "2 puntos a Rojo"
   ],
   "a": 0,
-  "w": "Los heel hooks están prohibidos. Sin lesión: 1 amonestación. Con lesión antes de la intervención del árbitro: 4.",
-  "r": "Art. 44"
+  "w": "Estrangular con los dedos comprimiendo la garganta o la tráquea es ilegal en todas las categorías. Sin lesión: 1 amonestación. Con lesión antes de la intervención del árbitro: 4.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Acciones ilegales",
-  "q": "El mismo heel hook lesiona a Rojo antes de que el árbitro intervenga. ¿Qué corresponde?",
+  "q": "El mismo estrangulamiento con los dedos lesiona a Rojo antes de que el árbitro intervenga. ¿Qué corresponde?",
   "o": [
    "4 amonestaciones: Azul pierde el combate",
    "1 amonestación",
@@ -361,7 +283,7 @@
   ],
   "a": 0,
   "w": "Si la técnica lesiona antes de la intervención del árbitro se computan 4 amonestaciones, y 4 amonestaciones pierden el combate.",
-  "r": "Art. 44"
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Acciones ilegales",
@@ -430,59 +352,33 @@
  },
  {
   "t": "Acciones ilegales",
-  "q": "En U15, ¿qué está prohibido?",
+  "q": "En U13, ¿se permite la guillotina?",
   "o": [
-   "Guillotina, salvo con el brazo dentro",
-   "Rear naked choke",
-   "Armbar",
-   "Kimura"
+   "No, ni con el brazo dentro ni con el brazo fuera",
+   "Sí, con el brazo dentro",
+   "Sí, siempre",
+   "Solo con kimono"
   ],
   "a": 0,
-  "w": "En U13 y U15 no se permiten guillotinas (salvo con brazo dentro), llaves de pie no rectas, calf y bicep slicers ni kneebars.",
-  "r": "Art. 44, restricciones por edad"
+  "w": "En el cuadro de técnicas ilegales de 2027 la guillotina (con el brazo dentro o fuera) está prohibida en U5 a U13 y en U15 principiante e intermedio.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Desempates",
-  "q": "Empate 6-6. Rojo marcó un derribo (2) y una montada trasera (4). Azul marcó tres derribos (2 cada uno). ¿Quién gana?",
+  "q": "Empate 6-6. Rojo marcó un derribo (2) y una montada trasera (4). Azul marcó tres derribos (2 cada uno). Es una categoría U17 o superior. ¿Qué ocurre?",
   "o": [
-   "Rojo, por la técnica de mayor valor",
-   "Azul, por más acciones",
-   "Prórroga",
-   "Rojo, por menos amonestaciones"
+   "Ronda extra de 2 minutos",
+   "Gana Rojo, por la técnica de mayor valor",
+   "Gana Azul, por más acciones",
+   "Ronda de 1 minuto solo sumisión"
   ],
   "a": 0,
-  "w": "El primer criterio es quién anotó las acciones de mayor valor. Rojo tiene una de 4.",
-  "r": "Art. 31"
+  "w": "El valor de las técnicas ya no decide: tras un empate se juega una ronda extra de 2 minutos, y solo si sigue empatado, la ronda de 1 minuto solo sumisión.",
+  "r": "Cambios 2027, desempate"
  },
  {
   "t": "Desempates",
-  "q": "Empate 3-3. Rojo: derribo (2) y ataque (1), y recibió una C. Azul: inversión (2) y el punto por la C de Rojo. ¿Quién gana?",
-  "o": [
-   "Azul, por menos amonestaciones",
-   "Rojo, por el derribo",
-   "Prórroga",
-   "Azul, por la inversión"
-  ],
-  "a": 0,
-  "w": "Ambos tienen una técnica de 2 puntos, así que decide el segundo criterio: menos amonestaciones. Azul tiene 0.",
-  "r": "Art. 31"
- },
- {
-  "t": "Desempates",
-  "q": "Empate 2-2. Rojo marcó un derribo; los 2 puntos de Azul vienen de 2 amonestaciones de Rojo. ¿Quién gana?",
-  "o": [
-   "Rojo, por la acción técnica de mayor valor",
-   "Azul, por menos acciones",
-   "Prórroga",
-   "Azul, por más puntos"
-  ],
-  "a": 0,
-  "w": "Los puntos por amonestación no son técnicas. Rojo gana por el primer criterio.",
-  "r": "Art. 31"
- },
- {
-  "t": "Desempates",
-  "q": "Tras el empate sin resolver, Rojo marcó el último punto técnico del combate (un derribo) y Azul solo sumó puntos por amonestaciones después. ¿Quién debe someter en la prórroga?",
+  "q": "Tras la ronda extra sigue el empate. Rojo marcó el último punto técnico del combate (un derribo) y Azul solo sumó puntos por amonestaciones después. ¿Quién debe someter en la ronda de sumisión?",
   "o": [
    "Azul",
    "Rojo",
@@ -491,11 +387,11 @@
   ],
   "a": 0,
   "w": "Debe someter el grappler cuyo oponente marcó el último punto técnico. Los puntos por amonestación no cuentan. Rojo defiende.",
-  "r": "Art. 32"
+  "r": "Cambios 2027, desempate"
  },
  {
   "t": "Desempates",
-  "q": "En la prórroga, ¿cuánto dura y qué pasa si nadie somete?",
+  "q": "En la ronda de sumisión, ¿cuánto dura y qué pasa si nadie somete?",
   "o": [
    "1 minuto; gana el que defiende",
    "2 minutos; sorteo",
@@ -503,12 +399,12 @@
    "1 minuto; gana el atacante"
   ],
   "a": 0,
-  "w": "La prórroga es de 1 minuto solo sumisión. Si no hay sumisión gana el oponente del que debía someter.",
-  "r": "Art. 32"
+  "w": "Es una ronda de 1 minuto solo sumisión. Si no hay sumisión gana el oponente del que debía someter.",
+  "r": "Cambios 2027, desempate"
  },
  {
   "t": "Desempates",
-  "q": "¿Se anotan puntos técnicos durante la prórroga?",
+  "q": "¿Se anotan puntos técnicos durante la ronda de sumisión?",
   "o": [
    "No, solo cuenta la sumisión, la descalificación o el abandono",
    "Sí, con valor doble",
@@ -564,7 +460,7 @@
   "o": [
    "Pierde el combate por descalificación; la cuarta debe otorgarla unánimemente el cuerpo arbitral",
    "Rojo recibe 1 punto y el combate sigue",
-   "Se pasa a prórroga",
+   "Se pasa a una ronda extra",
    "Se le da una advertencia final"
   ],
   "a": 0,
@@ -642,11 +538,11 @@
   "o": [
    "No es válida",
    "Sí, si se completa en 3 s",
-   "Sí, si el árbitro no ha pitado",
+   "Sí, si el árbitro no ha dicho STOP",
    "Se repite"
   ],
   "a": 0,
-  "w": "Toda acción iniciada cuando suena el gong no es válida, ni la ejecutada entre el gong y el silbato.",
+  "w": "Toda acción iniciada cuando suena el gong no es válida.",
   "r": "Art. 29"
  },
  {
@@ -742,29 +638,29 @@
  },
  {
   "t": "Acciones ilegales",
-  "q": "En U13 y U15, ¿qué llave de pierna se permite?",
+  "q": "¿Qué llave de pierna se permite en U13?",
   "o": [
+   "Ninguna de las del cuadro de ilegales",
    "Solo la llave recta de pie",
    "Todas salvo el heel hook",
-   "Ninguna, sin excepción",
    "Las llaves de rodilla"
   ],
   "a": 0,
-  "w": "Se permite la llave de pie recta. Las llaves de rodilla (kneebars) y los calf y bicep slicers están prohibidos.",
-  "r": "Art. 44 y apuntes del curso"
+  "w": "En U5 a U13 están prohibidas la llave de pie recta, el kneebar, los calf y bicep slicers, el toe hold, el heel hook y el resto de llaves de pierna del cuadro.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Puntuación",
-  "q": "Rojo derriba a Azul y lo deja boca abajo. Lo controla desde atrás con tres puntos de contacto pero no pasa a control lateral. ¿Puntúa el derribo según el curso?",
+  "q": "Rojo derriba a Azul y lo deja boca abajo. Lo controla desde atrás con tres puntos de contacto 3 s, sin pasar a control lateral. ¿Puntúa?",
   "o": [
+   "Sí, 2 puntos de derribo",
    "No, solo puntúa si pasa a control lateral",
-   "Sí, 2 puntos",
    "Sí, 3 puntos",
    "Solo 1 punto de ataque"
   ],
   "a": 0,
-  "w": "Según tus apuntes, el derribo que deja al rival boca abajo solo puntúa si pasa a control lateral, y los 3 s se cuentan desde el pasaje. El reglamento escrito admitía también el control desde atrás con tres puntos de contacto.",
-  "r": "Apuntes del curso · art. 38"
+  "w": "Con las reglas de 2027 el derribo también puede dejar al rival boca abajo si se controla con tres puntos de contacto durante 3 s.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Puntuación",
@@ -781,16 +677,16 @@
  },
  {
   "t": "Puntuación",
-  "q": "¿Qué posiciones cuentan como control lateral de 3 puntos?",
+  "q": "¿Qué posiciones cuentan como pase de guardia de 3 puntos?",
   "o": [
-   "Inmovilización lateral, norte-sur y rodilla en el estómago",
+   "Pecho sobre el torso: lateral, norte-sur, scarf hold y arm triangle",
    "Solo la inmovilización lateral",
    "Lateral y media guardia",
    "Lateral y montada total"
   ],
   "a": 0,
-  "w": "El control lateral incluye norte-sur y rodilla sobre el estómago o el pecho, siempre con 3 s de control.",
-  "r": "Art. 38 y apuntes del curso"
+  "w": "El pase de guardia exige control con el pecho sobre el torso, la espalda del rival a menos de 45° del suelo y 3 s. La rodilla en el estómago puntúa aparte (2).",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Pasividad",
@@ -835,14 +731,14 @@
   "t": "Procedimiento",
   "q": "¿Cómo empieza el combate?",
   "o": [
-   "Cada uno con un pie en el círculo central, al silbato del árbitro",
+   "Cada uno con un pie en el círculo central, a la orden FIGHT",
    "Con los dos pies en el círculo central",
    "Sentados en el centro",
    "Cada uno en su esquina"
   ],
   "a": 0,
-  "w": "En posición neutra de pie ambos tienen un pie tocando el círculo central y esperan el silbato.",
-  "r": "Art. 30 y apuntes del curso"
+  "w": "En posición neutra de pie ambos tienen un pie tocando el círculo central y esperan la orden FIGHT del árbitro. Ya no hay silbato.",
+  "r": "Cambios 2027, oficiales"
  },
  {
   "t": "Procedimiento",
@@ -937,29 +833,29 @@
  },
  {
   "t": "Puntuación",
-  "q": "Azul se sienta a guardia después de agarrar a Rojo, es decir, con contacto. Rojo se queda arriba con control 3 s. ¿Puntos para Rojo?",
+  "q": "Azul se sienta a guardia después de agarrar a Rojo, con contacto. Rojo se queda arriba con control 3 s. ¿Puntos para Rojo?",
   "o": [
+   "1",
    "2 por derribo",
    "0",
-   "1",
    "3"
   ],
   "a": 0,
-  "w": "Sentarse a guardia con contacto cuenta como derribo para quien se queda arriba. Sin contacto es pasividad.",
-  "r": "Art. 38"
+  "w": "Tirar a guardia no es derribo ni lleva amonestación: el rival suma 1 punto solo si asegura el control arriba durante 3 s. Sin contacto sería amonestación y 1 punto.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Puntuación",
   "q": "Azul salta a guardia con una guillotina efectiva. Rojo se libera tras más de 3 s y se mantiene arriba con control 3 s. ¿Marcador?",
   "o": [
+   "Rojo 1, Azul 1",
    "Rojo 2, Azul 1",
    "Rojo 0, Azul 1",
-   "Rojo 2, Azul 0",
-   "Rojo 4, Azul 1"
+   "Rojo 2, Azul 0"
   ],
   "a": 0,
-  "w": "Rojo suma 2 por derribo (los 3 s empiezan al liberarse) y Azul 1 de ataque por mantener la guillotina 3 s.",
-  "r": "Art. 38"
+  "w": "Rojo suma 1 por guardia tirada por el rival (los 3 s empiezan al liberarse) y Azul 1 de ataque por mantener la guillotina 3 s. Saltar a guardia no lleva amonestación.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Puntuación",
@@ -971,21 +867,8 @@
    "Se repite la acción"
   ],
   "a": 0,
-  "w": "La sumisión termina el combate y Rojo no recibe los puntos del derribo.",
+  "w": "La sumisión termina el combate y Rojo no recibe el punto por la guardia tirada.",
   "r": "Art. 38"
- },
- {
-  "t": "Puntuación",
-  "q": "Rojo completa un derribo de amplitud, pero la cabeza de uno de los dos sobrepasa la zona de protección antes de que haya 3 s de control. ¿Puntos?",
-  "o": [
-   "1 de ataque",
-   "3",
-   "2",
-   "0"
-  ],
-  "a": 0,
-  "w": "Sin 3 s de control arriba no hay derribo: solo 1 punto de ataque (por salir del tapiz o por volver a pie). Si la acción continúa dentro de la zona de protección con las cabezas dentro, se espera 3 s y, si el control se asegura, se puntúa el derribo.",
-  "r": "Art. 38, el ataque"
  },
  {
   "t": "Puntuación",
@@ -1064,19 +947,6 @@
   "a": 0,
   "w": "El ataque exige un peligro real de sumisión durante al menos 3 s y que el rival escape.",
   "r": "Art. 38, el ataque"
- },
- {
-  "t": "Fuera de límites",
-  "q": "Los dos luchadores salen de pie juntos del tapiz, sin técnica en curso. ¿Quién recibe el punto?",
-  "o": [
-   "El rival del que tocó primero la zona de protección",
-   "Nadie",
-   "Los dos, 1 punto",
-   "El que estaba atacando"
-  ],
-  "a": 0,
-  "w": "El árbitro determina quién tocó primero la zona de protección y da el punto a su oponente.",
-  "r": "Art. 42"
  },
  {
   "t": "Fuera de límites",
@@ -1184,7 +1054,7 @@
  },
  {
   "t": "Pasividad",
-  "q": "Azul empieza a luchar antes del silbato en una reanudación. ¿Qué es?",
+  "q": "Azul empieza a luchar antes de la orden FIGHT en una reanudación. ¿Qué es?",
   "o": [
    "Pasividad por inicio falso",
    "Técnica ilegal",
@@ -1366,20 +1236,7 @@
  },
  {
   "t": "Desempates",
-  "q": "Empate 4-4. Rojo anotó dos derribos y Azul una inversión y dos ataques. ¿Quién gana?",
-  "o": [
-   "Rojo, por tener más técnicas de 2 puntos",
-   "Azul, por más acciones",
-   "Prórroga",
-   "Azul, por la inversión"
-  ],
-  "a": 0,
-  "w": "Ambos tienen técnicas de 2 puntos, pero Rojo tiene dos y Azul una.",
-  "r": "Art. 31"
- },
- {
-  "t": "Desempates",
-  "q": "Empate 0-0 sin amonestaciones, con prórroga. ¿Quién tiene que someter?",
+  "q": "Empate 0-0 sin amonestaciones, con ronda de sumisión. ¿Quién tiene que someter?",
   "o": [
    "Se decide con una moneda",
    "El rojo",
@@ -1392,7 +1249,7 @@
  },
  {
   "t": "Desempates",
-  "q": "¿Cuáles son las posiciones de inicio posibles de la prórroga?",
+  "q": "¿Cuáles son las posiciones de inicio posibles de la ronda de sumisión?",
   "o": [
    "Montada trasera o armbar",
    "Guardia cerrada o media guardia",
@@ -1405,15 +1262,15 @@
  },
  {
   "t": "Desempates",
-  "q": "Durante la prórroga Azul recibe una amonestación por pasividad. ¿Qué ocurre?",
+  "q": "Durante la ronda de sumisión Azul recibe una amonestación por pasividad. ¿Qué ocurre?",
   "o": [
    "Se cuenta pero no da punto, y puede llevar a la descalificación",
    "Rojo suma 1 punto",
    "No se cuenta",
-   "Termina la prórroga"
+   "Termina la ronda de sumisión"
   ],
   "a": 0,
-  "w": "Las amonestaciones en la prórroga no puntúan, pero se cuentan.",
+  "w": "Las amonestaciones en la ronda de sumisión no puntúan, pero se cuentan.",
   "r": "Art. 32"
  },
  {
@@ -1431,7 +1288,7 @@
  },
  {
   "t": "Resultado y clasificación",
-  "q": "Rojo gana en la prórroga. ¿Puntos de clasificación?",
+  "q": "Rojo gana en la ronda de sumisión. ¿Puntos de clasificación?",
   "o": [
    "2 a 0",
    "3 a 0",
@@ -1439,7 +1296,7 @@
    "5 a 0"
   ],
   "a": 0,
-  "w": "La victoria en prórroga da 2 puntos al ganador y 0 al perdedor.",
+  "w": "La victoria en la ronda de sumisión da 2 puntos al ganador y 0 al perdedor.",
   "r": "Art. 39"
  },
  {
@@ -1556,7 +1413,7 @@
    "Las amonestaciones"
   ],
   "a": 0,
-  "w": "Ese punto puede determinar quién defiende en la prórroga.",
+  "w": "Ese punto puede determinar quién defiende en la ronda de sumisión.",
   "r": "Art. 20"
  },
  {
@@ -1579,7 +1436,7 @@
    "Con los dedos, levantando el brazo del color del luchador que anotó",
    "Con una tarjeta",
    "Diciendo el marcador en voz alta",
-   "Con el silbato"
+   "Con una bandera"
   ],
   "a": 0,
   "w": "Lleva un manguito rojo en la muñeca izquierda y azul en la derecha, y levanta el brazo del color del que anota.",
@@ -1769,81 +1626,81 @@
  },
  {
   "t": "Categorías infantiles (U13/U15)",
-  "q": "En U13 y U15, ¿qué guillotina está permitida?",
+  "q": "En U15 Principiante o Intermedio, ¿qué guillotina está permitida?",
   "o": [
    "Ninguna",
    "Solo la guillotina con el brazo dentro",
    "Todas",
    "Solo la guillotina de pie"
   ],
-  "a": 1,
-  "w": "En U13 y U15 no se permiten guillotinas, excepto la guillotina con brazo dentro.",
-  "r": "Art. 44, restricciones por edad"
+  "a": 0,
+  "w": "La guillotina (con el brazo dentro o fuera) está prohibida en U15 Principiante e Intermedio. Solo se permite desde U15 Avanzado.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Categorías infantiles (U13/U15)",
-  "q": "En U15, ¿qué llaves de pie están permitidas?",
+  "q": "¿Desde qué grupo de U15 se permite la llave de pie recta?",
   "o": [
-   "Todas",
-   "Ninguna",
-   "Solo las llaves de pie rectas",
-   "Solo el toe hold"
+   "Desde U15 Avanzado",
+   "Desde U15 Principiante",
+   "Solo en U17",
+   "En ningún grupo de U15"
   ],
-  "a": 2,
-  "w": "En U13 y U15 no se permiten llaves de pie, excepto las llaves de pie rectas.",
-  "r": "Art. 44, restricciones por edad"
+  "a": 0,
+  "w": "La llave de pie recta está prohibida en U5 a U13 y en U15 Principiante e Intermedio. U15 Avanzado ya puede usarla.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Categorías infantiles (U13/U15)",
   "q": "¿Cuál de estas técnicas está permitida en U13?",
   "o": [
-   "Palanca de rodilla (kneebar)",
-   "Calf slicer",
-   "Guillotina con el brazo por fuera",
-   "Llave de pie recta"
+   "Ninguna de estas",
+   "Llave de pie recta",
+   "Guillotina con el brazo dentro",
+   "Calf slicer"
   ],
-  "a": 3,
-  "w": "Las llaves de pie rectas están permitidas; kneebars, calf/bicep slicers y las guillotinas con el brazo fuera no.",
-  "r": "Art. 44, restricciones por edad"
+  "a": 0,
+  "w": "Palanca de rodilla, calf slicer, guillotina (brazo dentro o fuera) y llave de pie recta están todas prohibidas en U13.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Categorías infantiles (U13/U15)",
-  "q": "¿Qué técnicas no se permiten en U13 y U15, además de guillotinas y llaves de pie que no sean rectas?",
+  "q": "¿Qué grupos tienen prohibidos el kneebar y los calf y bicep slicers?",
   "o": [
-   "Las kimuras y los armbars",
-   "Los triángulos",
-   "Los calf/bicep slicers y las palancas de rodilla",
-   "Los estrangulamientos por detrás"
+   "Hasta U15 Avanzado, U17 Principiante e Intermedio, Sénior Principiante y Veterano Principiante",
+   "Solo U13 y U15",
+   "Solo U5 y U7",
+   "Todos los grupos"
   ],
-  "a": 2,
-  "w": "Tampoco se permiten las llaves dolorosas al gemelo o bíceps (calf/bicep slicers) ni las palancas de rodilla (kneebars).",
-  "r": "Art. 44, restricciones por edad"
+  "a": 0,
+  "w": "Estas técnicas aparecen en el cuadro de ilegales hasta la tercera columna: no se limitan a U13 y U15.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Categorías infantiles (U13/U15)",
-  "q": "¿Las restricciones por edad en palancas de rodilla y calf/bicep slicers se aplican en U17?",
+  "q": "¿Las restricciones de técnicas se limitan a los menores de 16 años?",
   "o": [
-   "Sí, en todas las categorías de edad",
-   "Sí, pero solo en no-Gi",
-   "No, solo se aplican en U13 y U15",
+   "No, el cuadro llega hasta categorías sénior de nivel Principiante o Intermedio",
+   "Sí, solo hasta U15",
+   "Solo en no-Gi",
    "Solo en femenino"
   ],
-  "a": 2,
-  "w": "El reglamento fija estas restricciones únicamente para U13 y U15.",
-  "r": "Art. 44, restricciones por edad"
+  "a": 0,
+  "w": "Con el cuadro de 2027, técnicas como el heel hook o el slam también tienen restricciones en U17, Sénior y Veteranos según nivel.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Categorías infantiles (U13/U15)",
   "q": "En U13, Rojo aplica un heel hook a Azul. ¿Qué regla se aplica?",
   "o": [
+   "Es técnica ilegal en U13: 1 amonestación si no lesiona, 4 si lesiona",
    "Está permitido si es exterior",
    "Está permitido si no hay lesión",
-   "Es una técnica ilegal para todas las categorías, no solo para niños",
    "Solo es ilegal en el suelo"
   ],
-  "a": 2,
-  "w": "Los heel hooks (interior o exterior) son técnica ilegal en todas las categorías: 1 amonestación si no hay lesión, 4 si lesiona antes de la intervención del árbitro.",
-  "r": "Art. 44"
+  "a": 0,
+  "w": "El heel hook está prohibido en todos los grupos salvo Sénior, U20 y Veteranos de nivel Avanzado. Sin lesión: 1 amonestación; con lesión antes de la intervención del árbitro: 4.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Categorías infantiles (U13/U15)",
@@ -1899,16 +1756,16 @@
  },
  {
   "t": "Categorías infantiles (U13/U15)",
-  "q": "¿Las categorías de Veteranos tienen restricciones de técnicas por edad como las de U13 y U15?",
+  "q": "¿Los Veteranos tienen restricciones de técnicas?",
   "o": [
-   "Sí, las mismas",
-   "No: solo tienen 4 minutos de combate, sin restricciones de técnicas por edad",
-   "Sí, solo en División E",
-   "Sí, pero solo en Gi"
+   "Sí, según su nivel: Principiante, Intermedio o Avanzado",
+   "No, solo tienen 4 minutos de combate",
+   "Sí, las mismas que U13",
+   "Solo en Gi"
   ],
-  "a": 1,
-  "w": "Las restricciones por edad del art. 44 son solo para U13 y U15. Los Veteranos comparten con ellos la duración de 4 minutos.",
-  "r": "Arts. 24 y 44"
+  "a": 0,
+  "w": "El cuadro de ilegales también se aplica a Veteranos por nivel (Principiante, Intermedio, Avanzado), y su combate dura 4 minutos.",
+  "r": "Cambios 2027, técnicas ilegales"
  },
  {
   "t": "Puntuación",
@@ -1977,28 +1834,158 @@
  },
  {
   "t": "Puntuación",
-  "q": "A los 2 s del silbato inicial, Rojo levanta a Azul por encima de la cadera y lo derriba. Caen sobre la zona de protección, sin que la cabeza de nadie salga del tapiz, y Rojo se mantiene arriba en guardia cerrada de Azul 4 s. ¿Puntos?",
+  "q": "Rojo controla a Azul con la espinilla sobre su estómago, con Azul de espaldas, durante 3 s. ¿Cuántos puntos suma Rojo?",
   "o": [
-   "1 (ataque)",
+   "2",
    "3",
-   "5 (3 + 2)",
-   "7"
+   "4",
+   "1"
   ],
-  "a": 2,
-  "w": "Derribo de amplitud (3) más derribo rápido (+2). Con las cabezas dentro del área de protección se espera 3 s y, al asegurarse el control, se puntúa. La guardia cerrada no es posición dominante.",
-  "r": "Art. 38, derribo rápido y salida de límites"
+  "a": 0,
+  "w": "La rodilla en el estómago vale 2 puntos con 3 s de control; la rodilla interior o la espinilla es el control principal.",
+  "r": "Cambios 2027, art. 35"
  },
  {
   "t": "Puntuación",
-  "q": "A los 2 s del silbato inicial, Rojo realiza un derribo de amplitud y, al caer, la cabeza de Azul sobrepasa la zona de protección antes de 3 s de control. ¿Puntos?",
+  "q": "Rojo pasa la guardia de Azul y mantiene control lateral 3 s. Luego pasa a rodilla en el estómago otros 3 s. ¿Cuántos puntos suma en total?",
   "o": [
    "5 (3 + 2)",
    "3",
-   "1 (ataque)",
-   "0"
+   "2",
+   "7"
   ],
-  "a": 2,
-  "w": "No se llegó a asegurar el control de 3 s: solo 1 punto de ataque. El derribo rápido también exige esos 3 s de control desde arriba.",
-  "r": "Art. 38, el ataque y derribo rápido"
+  "a": 0,
+  "w": "Pase de guardia (3) más rodilla en el estómago (2): las posiciones se acumulan.",
+  "r": "Cambios 2027, art. 35"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo anota rodilla en el estómago, luego montada total y vuelve a rodilla en el estómago sin que Azul recupere guardia. ¿Puntúa la segunda rodilla?",
+  "o": [
+   "No",
+   "Sí, 2 puntos",
+   "Sí, 1 punto",
+   "Solo en U17"
+  ],
+  "a": 0,
+  "w": "Cada posición puntúa una vez salvo reseteo. Volver a una posición ya anotada no suma.",
+  "r": "Cambios 2027, puntuación posicional"
+ },
+ {
+  "t": "Puntuación",
+  "q": "Rojo levanta a Azul por encima de la cadera con gran amplitud y lo derriba, controlándolo 3 s. ¿Cuántos puntos suma?",
+  "o": [
+   "2",
+   "3",
+   "5",
+   "1"
+  ],
+  "a": 0,
+  "w": "Ya no hay puntos extra por derribo de gran amplitud ni por derribo rápido: el derribo vale 2.",
+  "r": "Cambios 2027, art. 35"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "De pie, Azul pisa fuera del tapiz sin técnica en curso. ¿Qué corresponde?",
+  "o": [
+   "Parar y reiniciar en el centro, sin puntos",
+   "1 punto a Rojo",
+   "Amonestación a Azul",
+   "2 puntos a Rojo"
+  ],
+  "a": 0,
+  "w": "Ya no hay punto por salida de límites. Se para y se reinicia en el centro, salvo que haya una puntuación o una sumisión en curso.",
+  "r": "Cambios 2027, fuera de límites"
+ },
+ {
+  "t": "Fuera de límites",
+  "q": "Azul sale del tapiz a propósito para evitar la acción de Rojo, sin que nadie lo empuje. ¿Qué corresponde?",
+  "o": [
+   "Amonestación inmediata",
+   "Solo aviso verbal",
+   "1 punto de ataque a Rojo",
+   "Nada"
+  ],
+  "a": 0,
+  "w": "Salir intencionadamente del tapiz para evitar la acción lleva amonestación inmediata (no si es forzado o por la inercia).",
+  "r": "Cambios 2027, fuera de límites"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Qué órdenes usa el árbitro para iniciar y parar la lucha?",
+  "o": [
+   "FIGHT y STOP",
+   "Un silbato corto y uno largo",
+   "Solo gestos",
+   "HAJIME y MATTE"
+  ],
+  "a": 0,
+  "w": "Ya no hay silbato: se usan las órdenes FIGHT y STOP.",
+  "r": "Cambios 2027, oficiales"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cuánto dura el combate en U9 y U11?",
+  "o": [
+   "3 minutos",
+   "2 minutos",
+   "4 minutos",
+   "5 minutos"
+  ],
+  "a": 0,
+  "w": "U5 y U7: 2 minutos. U9 y U11: 3. U13, U15 y Veteranos: 4. U17, U20 y Sénior: 5.",
+  "r": "Cambios 2027, duración"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Cuánto dura el combate en U5 y U7?",
+  "o": [
+   "2 minutos",
+   "3 minutos",
+   "4 minutos",
+   "5 minutos"
+  ],
+  "a": 0,
+  "w": "U5 y U7: 2 minutos. U9 y U11: 3. U13, U15 y Veteranos: 4. U17, U20 y Sénior: 5.",
+  "r": "Cambios 2027, duración"
+ },
+ {
+  "t": "Desempates",
+  "q": "Empate al final del tiempo en un combate Sénior. ¿Qué se hace primero?",
+  "o": [
+   "Ronda extra de 2 minutos",
+   "Ronda de 1 minuto solo sumisión",
+   "Gana quien tenga la técnica de mayor valor",
+   "Gana quien tenga menos amonestaciones"
+  ],
+  "a": 0,
+  "w": "Salvo U13 y menores, hay una ronda extra de 2 minutos sin tener en cuenta las sumisiones ni el valor de las técnicas anteriores. Si sigue el empate, ronda de 1 minuto solo sumisión.",
+  "r": "Cambios 2027, desempate"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Qué debe llevar el grappler bajo el pantalón corto?",
+  "o": [
+   "Mallas de compresión, al menos hasta media pantorrilla",
+   "Nada especial",
+   "Rodilleras",
+   "Protector bucal"
+  ],
+  "a": 0,
+  "w": "Las mallas de compresión son obligatorias bajo el pantalón corto, como mínimo hasta media pantorrilla.",
+  "r": "Cambios 2027, equipación"
+ },
+ {
+  "t": "Procedimiento",
+  "q": "¿Qué nivel de competidor admiten los torneos oficiales de UWW?",
+  "o": [
+   "Solo Avanzado",
+   "Principiante e Intermedio",
+   "Los tres niveles",
+   "Solo Intermedio"
+  ],
+  "a": 0,
+  "w": "Los niveles son Principiante, Intermedio y Avanzado, y los torneos oficiales de UWW son solo de nivel Avanzado.",
+  "r": "Cambios 2027, niveles"
  }
 ]

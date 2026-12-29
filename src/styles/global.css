@@ -403,3 +403,30 @@ html[data-reg="ibjjf"] .lg-ibjjf{display:block!important}
 html[data-reg="ibjjf"] .lg-feloda{display:none!important}
 @media (max-width:720px){.logo-reg{padding:4px 7px}.logo-reg img{height:30px}.cab-tit{gap:8px}}
 @media (max-width:720px){.cab-top{flex-wrap:wrap}.cab-btns{flex:1 1 100%;justify-content:flex-start;align-items:center}.logo-reg img{height:26px}}
+
+/* Cabecera: logo, título y controles */
+.cab-top{align-items:center;gap:18px}
+.cab-tit{gap:16px;flex:1 1 auto}
+.logo-reg{padding:9px 14px;border-radius:12px;background:linear-gradient(145deg,#1d2733,#0b1016);border:1px solid rgba(255,255,255,.09);box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+.logo-reg img{height:46px}
+.cab-tit>div{padding-left:16px;border-left:1px solid var(--line);min-width:0}
+.cab h1{font-size:24px;font-weight:750;line-height:1.15;letter-spacing:-.02em}
+.cab .sub{margin:5px 0 14px;font-size:13px;line-height:1.4;max-width:72ch}
+.cab-btns{align-items:center;gap:8px;flex:none}
+.cab-btns .reg-sel{gap:8px;padding:3px 4px 3px 11px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--surface) 88%,var(--text,#000) 4%)}
+.cab-btns .reg-sel .muted{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.cab-btns .reg-sel select{border:0;background-color:var(--surface);border-radius:7px;font-weight:600;min-height:32px}
+.cab-btns>.btn{min-height:38px;border-radius:10px}
+@media (max-width:720px){
+ .cab-top{gap:10px}
+ .cab-tit{flex:1 1 100%;gap:12px;align-items:center}
+ .logo-reg{padding:6px 9px;border-radius:10px}
+ .logo-reg img{height:34px}
+ .cab-tit>div{padding-left:12px}
+ .cab h1{font-size:18px}
+ .cab .sub{font-size:12px;margin:3px 0 6px}
+ .cab-btns{flex:1 1 100%;margin-bottom:12px}
+ .cab-btns .reg-sel{flex:1 1 auto}
+ .cab-btns .reg-sel select{flex:1}
+ .cab-btns .reg-sel .muted{display:inline}
+}

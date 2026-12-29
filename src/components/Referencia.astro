@@ -2,6 +2,7 @@
 import puntos from '../data/puntos.json';
 import apuntes from '../data/apuntes.json';
 import ib from '../data/ibjjf.json';
+import c27 from '../data/cambios2027.json';
 import {Content as Dudas} from '../content/dudas.md';
 ---
 <section id="v-referencia" hidden>
@@ -64,12 +65,27 @@ import {Content as Dudas} from '../content/dudas.md';
     </table></div>
     <p class="muted" style="margin-top:8px">{puntos.notaClasificacion}</p></div>
   </div>
+  <div class="card"><h2>Cambios del reglamento 2027 (federación)</h2>
+    <p class="muted">Resumen de cambios recibido de la federación. La app ya aplica estas reglas. Lo que el resumen no menciona se mantiene como estaba y está anotado como pendiente de confirmar en las dudas.</p>
+    <div class="tw"><table>
+      <tr><th>Tema</th><th>Ahora</th></tr>
+      {c27.cambios.map(r=>(<tr><td><b>{r[0]}</b></td><td>{r[1]}</td></tr>))}
+    </table></div>
+  </div>
+  <div class="card"><h2>Técnicas ilegales por categoría y nivel</h2>
+    <p class="muted">Un punto (●) marca que la técnica es ilegal en ese grupo: 1 amonestación si no lesiona o la para el árbitro, 4 amonestaciones si lesiona antes de que intervenga. De izquierda a derecha, de los grupos más jóvenes o de menor nivel a los de mayor nivel.</p>
+    <div class="tw"><table class="ilegales">
+      <tr><th>Técnica</th>{c27.ilegales.cols.map((c,i)=>(<th class="n" title={c}>{['U5-U13','U15 Princ./Interm.','U15 Av., U17 Princ./Interm., Sén. Princ., Vet. Princ.','U17 Av., Sén. Interm., U20 Interm., Vet. Interm.','Sén., U20 y Vet. Avanzado'][i]}</th>))}</tr>
+      {c27.ilegales.rows.map(r=>(<tr><td>{r.n}. {r.t}</td>{c27.ilegales.cols.map((c,i)=>(<td class="n">{i+1<=r.hasta?'●':''}</td>))}</tr>))}
+    </table></div>
+    <ul class="muted">{c27.ilegales.cols.map((c,i)=>(<li>Columna {i+1}: {c}.</li>))}</ul>
+  </div>
   <div class="card"><h2>Dudas detectadas en el texto del reglamento</h2>
     <p class="muted">Puntos donde el documento se contradice o no aclara algo. Útiles para preguntar en el seminario. La consola aplica la opción indicada.</p>
     <div class="dl"><Dudas /></div>
   </div>
   <div class="card"><h2>Apuntes del curso presencial</h2>
-    <p class="muted">Transcritos de tus fotos y comparados con el reglamento escrito. <b>Igual</b>: coincide. <b>Distinto</b>: contradice el reglamento y se ha aplicado tu apunte. <b>Aclarar</b>: no está claro y se anota como duda. <b>Aclarado</b>: duda resuelta después, por ejemplo con la federación (respuestas orales, no oficiales).</p>
+    <p class="muted">Transcritos de tus fotos y comparados con el reglamento escrito. <b>Igual</b>: coincide. <b>Distinto</b>: contradice el reglamento y se ha aplicado tu apunte. <b>Aclarar</b>: no está claro y se anota como duda. <b>Aclarado</b>: duda resuelta después, por ejemplo con la federación (respuestas orales, no oficiales). <b>Cambio 2027</b>: el apunte quedó superado por el nuevo reglamento.</p>
     <div class="tw"><table>
       <tr><th>Apunte</th><th>Estado</th></tr>
       {apuntes.map(r=>(<tr><td set:html={r.apunte.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}></td><td><span class="pill">{r.estado}</span>{r.comentario?' '+r.comentario:''}</td></tr>))}

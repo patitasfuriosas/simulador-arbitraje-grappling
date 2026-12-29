@@ -1,7 +1,7 @@
 /* Reglamento activo de la app: 'feloda' (FELODA/UWW) o 'ibjjf'. Se recuerda en el navegador. */
 var CLAVE='grappling-referee.reglamento';
 export var REGLAMENTOS={
-  feloda:{nombre:'FELODA / UWW',sub:'Reglamento nacional FELODA/UWW, noviembre 2025. Grappling y Grappling-Gi.'},
+  feloda:{nombre:'FELODA / UWW',sub:'Reglamento FELODA/UWW con los cambios de 2027. Grappling y Grappling-Gi.'},
   ibjjf:{nombre:'IBJJF',sub:'Reglamento IBJJF v7.0 (noviembre 2026) con las novedades de enero de 2027. Gi y No-Gi.'}
 };
 export function reglamento(){try{return localStorage.getItem(CLAVE)==='ibjjf'?'ibjjf':'feloda'}catch(e){return 'feloda'}}

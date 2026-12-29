@@ -31,7 +31,7 @@ describe('combate simulado realista',function(){
     });
   });
   it('acertar solo una parte es incompleto y anotar de más es fallo',function(){
-    var items=[{t:1,aw:[{who:'R',code:'T2'},{who:'R',code:'FT'}]},{t:2,aw:[]}];
+    var items=[{t:1,aw:[{who:'R',code:'T2'},{who:'R',code:'REV'}]},{t:2,aw:[]}];
     var ex=esperado(items,300);
     expect(ex.rows[0].delta.R).toBe(4);
     var parcial=[{R:2,B:0,CR:0,CB:0},{R:2,B:0,CR:0,CB:0}];

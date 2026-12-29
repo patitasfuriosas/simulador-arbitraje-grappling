@@ -41,8 +41,8 @@
  },
  {
   "apunte": "**Salidas:** 1 punto por salir fuera; derribo fuera del tapiz sin riesgo, se esperan unos segundos y se reinicia en el centro; «ZONA» cerca del límite",
-  "estado": "Igual",
-  "comentario": ""
+  "estado": "Cambio 2027",
+  "comentario": "ya no hay punto por salir de límites; de pie se para y se reinicia en el centro, salvo acción de puntuar o someter en curso"
  },
  {
   "apunte": "**Salidas:** si salen completamente del tapiz se reinicia de pie en el centro",
@@ -51,23 +51,23 @@
  },
  {
   "apunte": "**Derribos:** 2 puntos, gran amplitud +1, rápido +2; importa quién queda arriba tras 3 s",
-  "estado": "Igual",
-  "comentario": ""
+  "estado": "Cambio 2027",
+  "comentario": "ya no hay puntos por gran amplitud ni por derribo rápido; el derribo vale 2 con 3 s de control"
  },
  {
   "apunte": "**Derribo boca abajo:** solo puntúa si pasa a control lateral; los 3 s cuentan desde el pasaje",
-  "estado": "Distinto",
-  "comentario": ""
+  "estado": "Cambio 2027",
+  "comentario": "ahora puntúa como derribo (2) si se controla 3 s boca abajo con tres puntos de contacto; difiere del apunte del curso"
  },
  {
   "apunte": "**Posiciones:** lateral 3, total 4, trasera 4, en progresión; de trasera a montada no suma; el lateral incluye rodilla en el estómago y norte-sur; todas las guardias salvo la media resetean",
-  "estado": "Igual",
-  "comentario": ""
+  "estado": "Cambio 2027",
+  "comentario": "el lateral pasa a ser «pase de guardia» (3); la rodilla en el estómago puntúa aparte (2); cada posición puntúa una vez hasta el reseteo"
  },
  {
   "apunte": "Todas las acciones se evalúan tras 3 s, salvo sumisión, salida de tapiz y gran amplitud",
-  "estado": "Aclarar",
-  "comentario": "gran amplitud"
+  "estado": "Cambio 2027",
+  "comentario": "ya no hay gran amplitud"
  },
  {
   "apunte": "1 punto de ataque por intento real de finalización de al menos 3 s",
@@ -116,13 +116,13 @@
  },
  {
   "apunte": "**Pisar fuera de pie:** 1 punto al rival, salvo durante una técnica de proyección o si te empujan de forma clara",
-  "estado": "Aclarado",
-  "comentario": "(resuelto con la federación)"
+  "estado": "Cambio 2027",
+  "comentario": "ya no hay punto por salir; huir del tapiz a propósito es 1 amonestación"
  },
  {
   "apunte": "**Desempate:** el derribo rápido (+2) no cuenta como técnica aparte",
-  "estado": "Aclarado",
-  "comentario": "(resuelto con la federación, con reservas: la respuesta no fue del todo clara)"
+  "estado": "Cambio 2027",
+  "comentario": "ya no hay derribo rápido; si hay empate se juega una ronda extra de 2 minutos"
  },
  {
   "apunte": "Pantalón de color neutro (negro o blanco)",

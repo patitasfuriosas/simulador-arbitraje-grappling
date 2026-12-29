@@ -1,11 +1,12 @@
 /* Estadísticas puras del perfil: no tocan DOM ni almacenamiento. */
 import {esReal} from '../simulador/realista.js';
+import {esIbjjf} from '../ibjjf/registro.js';
 
-/* Los combates simulados realistas se guardan con scenario «real:…» y tienen estadísticas propias. */
+/* Los combates simulados realistas («real:…») y los de IBJJF («ibjjf:…») tienen estadísticas propias. */
 export function separar(sessions){
-  var n=[],r=[];
-  sessions.forEach(function(s){(esReal(s.scenario)?r:n).push(s)});
-  return {normal:n,real:r};
+  var n=[],r=[],i=[];
+  sessions.forEach(function(s){(esIbjjf(s.scenario)?i:esReal(s.scenario)?r:n).push(s)});
+  return {normal:n,real:r,ibjjf:i};
 }
 
 

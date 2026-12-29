@@ -1,24 +1,24 @@
 {
  "acciones": [
   {
-   "accion": "Derribo con control 3 s",
+   "accion": "Derribo con control 3 s (también boca abajo con tres apoyos)",
    "pts": "2"
-  },
-  {
-   "accion": "Derribo de amplitud (sobre la cadera)",
-   "pts": "3"
-  },
-  {
-   "accion": "Derribo rápido (en los 3 s tras el silbato)",
-   "pts": "+2"
   },
   {
    "accion": "Inversión con control 3 s",
    "pts": "2"
   },
   {
-   "accion": "Control lateral 3 s (cuerpo a menos de 45°)",
+   "accion": "Rival tira a guardia o salta (solo si aseguras 3 s arriba)",
+   "pts": "1"
+  },
+  {
+   "accion": "Pase de guardia 3 s (pecho sobre el torso, espalda a menos de 45°)",
    "pts": "3"
+  },
+  {
+   "accion": "Rodilla en el estómago 3 s",
+   "pts": "2"
   },
   {
    "accion": "Montada total 3 s",
@@ -30,10 +30,6 @@
   },
   {
    "accion": "Ataque: sumisión real 3 s y el rival escapa",
-   "pts": "1"
-  },
-  {
-   "accion": "Salida de límites del rival",
    "pts": "1"
   },
   {
@@ -49,7 +45,7 @@
    "pts": "1 al rival"
   }
  ],
- "notaControl": "**Control no es posición dominante.** Control: mantener al rival de espaldas o de costado, con ángulo menor de 90° y en contacto, durante 3 s. Se puede tener dentro de su guardia o media guardia y basta para puntuar un derribo o una inversión. Posición dominante: solo control lateral, montada total y montada trasera, que suman aparte.",
+ "notaControl": "**Control no es posición dominante.** Control: mantener al rival de espaldas o de costado, con ángulo menor de 90° y en contacto, durante 3 s (o boca abajo con tres apoyos). Se puede tener dentro de su guardia y basta para puntuar un derribo o una inversión. Cada posición puntúa una vez hasta que haya reseteo. Ya no hay puntos por salida de límites, por derribo de amplitud ni por derribo rápido.",
  "clasificacion": [
   {
    "victoria": "Sumisión, descalificación, lesión",
@@ -77,10 +73,15 @@
    "pierde": "0 o 1"
   },
   {
-   "victoria": "Prórroga",
+   "victoria": "Ronda extra de 2 min (a confirmar)",
+   "gana": "3",
+   "pierde": "0 o 1"
+  },
+  {
+   "victoria": "Ronda de sumisión de 1 min",
    "gana": "2",
    "pierde": "0"
   }
  ],
- "notaClasificacion": "El perdedor suma 1 si llegó a puntuar. Desempate por puntos: 1) técnicas de mayor valor, 2) menos amonestaciones, 3) prórroga de 1 minuto solo sumisión."
+ "notaClasificacion": "El perdedor suma 1 si llegó a puntuar. Si hay empate, ronda extra de 2 minutos (salvo U13 y menores) y, si sigue, ronda de 1 minuto solo sumisión. Los puntos de clasificación de la ronda extra no están publicados: se aplican los de decisión."
 }

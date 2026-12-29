@@ -24,14 +24,14 @@ function real(){return !!(S.sim&&S.sim.real)}
 function curScore(){return real()?{R:S.man.R,B:S.man.B,C:{R:S.man.CR,B:S.man.CB}}:score(S)}
 
 function buildCols(){
- var groups=[['Puntos',['T2','T3','FT','REV','SIDE','MOUNT','BACK','ATK','OUT']],['Sanciones a este competidor',['PAS','ILL','SIT','CHL','INJ']],['Final: sumisión, descalificación (slam, golpes, ojos) o lesión',['ENDSUB','ENDDQ','ENDINJ']]];
+ var groups=[['Puntos',['T2','REV','GP','SIDE','KOB','MOUNT','BACK','ATK']],['Sanciones a este competidor',['PAS','ILL','SIT','CHL','INJ']],['Final: sumisión, descalificación (slam, golpes, ojos) o lesión',['ENDSUB','ENDDQ','ENDINJ']]];
  var h='';
  ['R','B'].forEach(function(w){
   h+='<div class="col '+w.toLowerCase()+'"><h2>'+NAMES[w]+'</h2>';
   groups.forEach(function(g){
    h+='<h3>'+g[0]+'</h3><div class="grid">';
    g[1].forEach(function(c){
-    var d=ACT[c],val=d.pen?(d.C?'C +1':'')+(d.pts?(d.C?' · ':'')+'+'+d.pts+' rival':''):(d.end?'':(c==='FT'?'+2':d.pts));
+    var d=ACT[c],val=d.pen?(d.C?'C +1':'')+(d.pts?(d.C?' · ':'')+'+'+d.pts+' rival':''):(d.end?'':d.pts);
     h+='<button class="btn'+(d.pen?' pen':'')+(d.end?' end':'')+'" data-w="'+w+'" data-c="'+c+'"><span>'+d.lab+'</span>'+(val?'<b>'+val+'</b>':'')+'</button>';
    });
    if(g[0].indexOf('Sanciones')===0)h+='<button class="btn end" data-w="'+w+'" data-act="1"><span>Iniciar activity time de 15 s</span><b>pasivo</b></button>';
@@ -70,7 +70,7 @@ function renderLog(){
   else if(d.pts&&e.to)txt+=' · +'+d.pts;
   rows+='<tr'+(e.id===lastId?' class="last"':'')+'><td class="n">'+fmt(e.t)+'</td><td>'+(d.rst?'<span class="muted">—</span>':'<span class="chip '+e.who+'">'+NAMES[e.who]+'</span>')+'</td><td>'+txt+'</td><td class="n">'+run.R+' - '+run.B+'</td></tr>';
  });
- $('#logbox').innerHTML=S.ev.length?'<table><tr><th class="n">Tiempo</th><th>Competidor</th><th>Acción</th><th class="n">Rojo - Azul</th></tr>'+rows+'</table><p class="muted" style="margin-top:8px">La fila marcada es el último punto técnico. Quien lo anotó defiende en la prórroga.</p>':'<p class="muted">Sin acciones todavía. Anota con los botones de cada competidor.</p>';
+ $('#logbox').innerHTML=S.ev.length?'<table><tr><th class="n">Tiempo</th><th>Competidor</th><th>Acción</th><th class="n">Rojo - Azul</th></tr>'+rows+'</table><p class="muted" style="margin-top:8px">La fila marcada es el último punto técnico. Quien lo anotó defiende en la ronda de sumisión si hay empate.</p>':'<p class="muted">Sin acciones todavía. Anota con los botones de cada competidor.</p>';
 }
 function renderResReal(){
  var m=S.man,diff=Math.abs(m.R-m.B),fin=terminado(m),h;
@@ -87,12 +87,15 @@ function renderRes(){
   h='<div class="card res run"><span class="pill">En curso</span> <b>'+fmt(S.remaining)+'</b> restantes. Diferencia '+diff+' de 15 para superioridad técnica.</div>';
  }else if(r.pending){
   var d=r.defender,a=d?opp(d):null;
-  h='<div class="card res pend"><div class="big">Empate a '+sc.R+' puntos: prórroga</div>'+r.lines.map(function(l){return '<p class="muted">'+esc(l)+'</p>'}).join('');
-  if(d){
-   h+='<p>Último punto técnico: '+NAMES[d]+'. Por eso defiende <b>'+NAMES[d]+'</b> y debe someter <b>'+NAMES[a]+'</b>, en 1 minuto y solo por sumisión. Elige la posición de inicio (montada trasera o armbar).</p>'
+  h='<div class="card res pend"><div class="big">Empate a '+sc.R+' puntos</div>'+r.lines.map(function(l){return '<p class="muted">'+esc(l)+'</p>'}).join('');
+  if(!S.r2){
+   h+='<p>Ronda extra de <b>2 minutos</b> (no se juega en U13 y menores: pendiente de confirmar cómo se decide). Registra el resultado:</p>'
+    +'<div class="row"><button class="btn" data-w="R" data-c="ENDEXT">Gana Rojo la ronda extra</button><button class="btn" data-w="B" data-c="ENDEXT">Gana Azul la ronda extra</button><button class="btn" data-r2="1">Sigue el empate: ronda de sumisión</button></div>';
+  }else if(d){
+   h+='<p>Ronda de sumisión de <b>1 minuto</b>. Último punto técnico: '+NAMES[d]+'. Por eso defiende <b>'+NAMES[d]+'</b> y debe someter <b>'+NAMES[a]+'</b>. Puede empezar en montada trasera o armbar.</p>'
     +'<div class="row"><button class="btn" data-w="'+d+'" data-c="ENDPRO">'+NAMES[d]+' resiste 1 min y gana</button><button class="btn" data-w="'+a+'" data-c="ENDPSUB">'+NAMES[a]+' somete y gana</button></div>';
   }else{
-   h+='<p>Nadie anotó puntos técnicos. Una moneda decide quién debe someter. Registra el resultado:</p><div class="row"><button class="btn" data-w="R" data-c="ENDPRO">Gana Rojo</button><button class="btn" data-w="B" data-c="ENDPRO">Gana Azul</button></div>';
+   h+='<p>Ronda de sumisión de 1 minuto. Nadie anotó puntos técnicos: una moneda decide quién debe someter. Registra el resultado:</p><div class="row"><button class="btn" data-w="R" data-c="ENDPRO">Gana Rojo</button><button class="btn" data-w="B" data-c="ENDPRO">Gana Azul</button></div>';
   }
   h+='</div>';
  }else{
@@ -145,7 +148,7 @@ function compareHtml(){
  if(S.sim.real)return compareReal();
  var sm=S.sim,exp=sm.exp;
  var stop=sm.stopIdx!=null?sm.stopIdx:null,cut=stop!==null?sm.items[stop].t:null;
- var ENDLAB={SUB:'Gana por sumisión',DQ:'Gana por descalificación del rival',INJ:'Gana por lesión del rival',PRO:'Gana la prórroga'};
+ var ENDLAB={SUB:'Gana por sumisión',DQ:'Gana por descalificación del rival',INJ:'Gana por lesión del rival',EXT:'Gana la ronda extra de 2 min',PRO:'Gana la ronda de sumisión'};
  var lab=function(k){var p=k.split(':'),c=p[1];return NAMES[p[0]]+': '+(c.indexOf('END')===0?ENDLAB[c.slice(3)]:ACT[c].lab)};
  var cl=clasificar(sm.items,S.ev,stop),rows='',reps=[];
  sm.items.forEach(function(it,ix){
@@ -167,7 +170,7 @@ function compareHtml(){
  var h='<h3>Resultado de la comprobación</h3>';
  h+='<div class="tally"><span class="t-ok">✓ '+cl.ok+' correctas</span><span class="t-part">! '+cl.part+' incompletas</span><span class="t-bad">✗ '+cl.bad+' con fallo</span></div>';
  var re=result(exp),ru=result(S);
- var desc=function(r){return !r?'sin resultado':(r.pending?'empate, prórroga (defiende '+(r.defender?NAMES[r.defender]:'quien decida la moneda')+')':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')};
+ var desc=function(r){return !r?'sin resultado':(r.pending?'empate, ronda extra de 2 min':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')};
  var expEndT=exp.end?exp.ev[exp.ev.length-1].t:null;
  if(cut!==null&&!(exp.end&&expEndT>=cut))h+='<p><b>Diste el combate por terminado a las '+fmt(cut)+'</b> ('+colorear(esc(desc(ru)))+'), pero en ese momento el combate seguía en curso. Al final del combate completo el resultado era: <b>'+colorear(esc(desc(re)))+'</b>. Las acciones que no llegaste a ver no se cuentan como falladas.</p>';
  var sE=score(exp),sU=score(S);
@@ -180,7 +183,7 @@ function compareHtml(){
  return h;
 }
 
-function descRes(r){return !r?'sin resultado':(r.pending?'empate, prórroga (defiende '+(r.defender?NAMES[r.defender]:'quien decida la moneda')+')':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')}
+function descRes(r){return !r?'sin resultado':(r.pending?'empate, ronda extra de 2 min':NAMES[r.winner]+', '+r.title.toLowerCase()+' ('+r.cls.R+'-'+r.cls.B+')')}
 function compareReal(){
  var sm=S.sim,ex=sm.expR,stop=sm.stopIdx!=null?sm.stopIdx:null,cut=stop!==null?sm.items[stop].t:null;
  var cl=clasificarReal(sm.items,ex,sm.snaps,stop),rows='',reps=[];
@@ -248,7 +251,7 @@ $('#cols').addEventListener('click',function(e){
  if(b.dataset.act){S.act={who:w,left:15};if(!S.running&&!S.sim&&S.remaining>0){S.running=true;lastTick=Date.now()}toast('Activity time de 15 s para '+NAMES[w]+'. Si no actúa, se anota pasividad.');render();return}
  if(b.dataset.c)doAdd(w,b.dataset.c);
 });
-$('#resbox').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(b)doAdd(b.dataset.w,b.dataset.c)});
+$('#resbox').addEventListener('click',function(e){var r2=e.target.closest('button[data-r2]');if(r2){S.r2=true;renderRes();return}var b=e.target.closest('button[data-c]');if(b)doAdd(b.dataset.w,b.dataset.c)});
 function doAdd(w,c){
  var r=add(S,w,c);
  if(!r.ok)toast(r.msg);

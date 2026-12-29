@@ -6,6 +6,7 @@ import {crearStore} from '../lib/perfil/store.js';
 import {crearNube} from '../lib/perfil/nube.js';
 import {totales,porTema,temasDebiles,seleccionRepaso,porSecuencia,racha,separar} from '../lib/perfil/stats.js';
 import {PREFIJO} from '../lib/simulador/realista.js';
+import {PREFIJO as PREFIJO_IB,PREFIJO_SEQ} from '../lib/ibjjf/registro.js';
 import {quesito} from '../lib/perfil/graficas.js';
 import {redimensionarAvatar} from '../lib/perfil/imagen.js';
 import {fotoHtml,etiqueta} from '../lib/perfil/cinturon.js';
@@ -31,10 +32,11 @@ export function registrarRespuesta(q,elegida,mode){
   getStore().registrarRespuesta({key:keyOf(q),topic:q.t,correct:elegida===q.a,chosen:elegida,mode:mode||'practice'});
   programarSync();pintarSiVisible();
 }
-export function registrarSesionSim(sim,cl,esRealista){
-  var res=[];
-  sim.items.forEach(function(it,i){var r=cl.rows[i];if(r&&r.st!=='unseen'&&it.id)res.push({seq:it.id,status:r.st})});
-  getStore().registrarSesion({scenario:(esRealista?PREFIJO:'')+(sim.scenId||'random'),early:sim.stopIdx!=null,ok:cl.ok,part:cl.part,bad:cl.bad,results:res});
+/* tipo: true o 'real' (combate realista), 'ibjjf' (reglamento IBJJF) o vacío (combate simulado FELODA). */
+export function registrarSesionSim(sim,cl,tipo){
+  var res=[],ib=tipo==='ibjjf',pre=ib?PREFIJO_IB:((tipo===true||tipo==='real')?PREFIJO:'');
+  sim.items.forEach(function(it,i){var r=cl.rows[i];if(r&&r.st!=='unseen'&&it.id)res.push({seq:(ib?PREFIJO_SEQ:'')+it.id,status:r.st})});
+  getStore().registrarSesion({scenario:pre+(sim.scenId||'random'),early:sim.stopIdx!=null,ok:cl.ok,part:cl.part,bad:cl.bad,results:res});
   programarSync();pintarSiVisible();
 }
 
@@ -74,7 +76,7 @@ function pintar(){
   $('#p-grados').hidden=!p.belt;
   Array.prototype.forEach.call(document.querySelectorAll('#p-grados button'),function(b){b.setAttribute('aria-pressed',String(parseInt(b.dataset.g,10)===(p.stripes|0)))});
   $('#p-foto-del').hidden=!p.avatar;
-  var sep=separar(d.sessions),t=totales(d.attempts,sep.normal),tr=totales([],sep.real),r=racha(d.attempts.concat(d.sessions));
+  var sep=separar(d.sessions),t=totales(d.attempts,sep.normal),tr=totales([],sep.real),ti=totales([],sep.ibjjf),r=racha(d.attempts.concat(d.sessions));
   $('#p-racha').textContent=r?((r===1?'Racha: 1 día entrenando.':'Racha: '+r+' días seguidos entrenando.')):'Entrena hoy para empezar una racha.';
 
   var ts=totales([],sep.normal);
@@ -82,6 +84,7 @@ function pintar(){
    quesito([{v:t.aciertos,cls:'s-g',label:'Aciertos'},{v:t.preguntas-t.aciertos,cls:'s-r',label:'Fallos'}],{titulo:'Entrenador',centro:t.pct===null?'—':t.pct+'%',sub:t.preguntas+' preguntas'})+
    quesito([{v:ts.seqOk,cls:'s-g',label:'Correctas'},{v:ts.seqPart,cls:'s-a',label:'Incompletas'},{v:ts.seqBad,cls:'s-r',label:'Con fallo'}],{titulo:'Combate simulado',centro:ts.seqPct===null?'—':ts.seqPct+'%',sub:ts.sesiones+(ts.sesiones===1?' combate':' combates')})+
    quesito([{v:tr.seqOk,cls:'s-g',label:'Correctas'},{v:tr.seqPart,cls:'s-a',label:'Incompletas'},{v:tr.seqBad,cls:'s-r',label:'Con fallo'}],{titulo:'Combate realista',centro:tr.seqPct===null?'—':tr.seqPct+'%',sub:tr.sesiones+(tr.sesiones===1?' combate':' combates')})+
+   quesito([{v:ti.seqOk,cls:'s-g',label:'Correctas'},{v:ti.seqPart,cls:'s-a',label:'Incompletas'},{v:ti.seqBad,cls:'s-r',label:'Con fallo'}],{titulo:'Combate IBJJF',centro:ti.seqPct===null?'—':ti.seqPct+'%',sub:ti.sesiones+(ti.sesiones===1?' combate':' combates')})+
    '</div>';
   var temas=porTema(d.attempts);
   h+='<h3 style="margin-top:14px">Entrenador por tema</h3>';
@@ -92,6 +95,9 @@ function pintar(){
   var sr=porSecuencia(sep.real).filter(function(x){return x.n>=2}).slice(0,5);
   h+='<h3 style="margin-top:14px">Secuencias que más se te resisten en el combate realista</h3>';
   h+=sr.length?sr.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aquí verás las secuencias que más fallas con el marcador a mano cuando juegues algunos combates realistas.</p>';
+  var si=porSecuencia(sep.ibjjf).filter(function(x){return x.n>=2}).slice(0,5);
+  h+='<h3 style="margin-top:14px">Secuencias que más se te resisten con IBJJF</h3>';
+  h+=si.length?si.map(function(x){return '<div class="barra"><span class="bl">'+esc(NOMBRES[x.seq]||x.seq)+'</span><span class="bt"><i class="'+(x.pct>=80?'g':x.pct>=50?'a':'r')+'" style="width:'+x.pct+'%"></i></span><span class="bn">'+x.pct+'% · '+x.n+'</span></div>'}).join(''):'<p class="muted">Aquí verás las secuencias que más fallas en el combate simulado con el reglamento IBJJF.</p>';
   $('#p-stats').innerHTML=h;
   var rep=seleccionRepaso(Q,keyOf,d.attempts,10);
   $('#p-repaso').disabled=!rep.length;

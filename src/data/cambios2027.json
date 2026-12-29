@@ -1,0 +1,253 @@
+{
+ "cambios": [
+  [
+   "Equipación",
+   "Mallas de compresión obligatorias bajo el pantalón corto (como mínimo hasta media pantorrilla). En torneos oficiales, colores neutros o a juego."
+  ],
+  [
+   "Niveles",
+   "Principiante (menos de 2 años y sin cinturón de color de BJJ), Intermedio (2 a 5 años) y Avanzado (más de 5 años o logros importantes). Los torneos oficiales de UWW son solo de nivel Avanzado."
+  ],
+  [
+   "Pesaje y categoría",
+   "Una sola categoría de peso por día. Pesaje y control médico el día anterior (licra y pantalón corto, uñas cortas). Tras 3 llamadas de 60 s sin presentarse, pierde por incomparecencia."
+  ],
+  [
+   "Oficiales",
+   "Jefe de tapiz, árbitro y juez, de distintas nacionalidades. Prevalece el criterio del jefe de tapiz."
+  ],
+  [
+   "Órdenes",
+   "Ya no hay silbato: el árbitro usa las órdenes «FIGHT» (lucha) y «STOP» (parar)."
+  ],
+  [
+   "Duración",
+   "U5 y U7: 2 min. U9 y U11: 3 min. U13, U15 y Veteranos: 4 min. U17, U20 y Sénior: 5 min. Un solo periodo continuo y 20 minutos de descanso entre combates."
+  ],
+  [
+   "Fuera de límites (de pie)",
+   "Se para y se reinicia en el centro salvo acción de puntuación o sumisión en curso. Ya NO hay punto por salida de límites."
+  ],
+  [
+   "Fuera de límites (suelo)",
+   "Está fuera cuando ninguna parte del cuerpo toca el círculo. Si los dos siguen en la zona de protección se deja completar el control de 3 s."
+  ],
+  [
+   "Huir del tapiz",
+   "Salir a propósito del tapiz para evitar la acción: amonestación inmediata (no si es forzado o por inercia). Salir de la zona de protección para evitar una sumisión sin escapar: pierde por sumisión."
+  ],
+  [
+   "Empate",
+   "Salvo U13 y menores, ronda extra de 2 minutos (antes no se miran sumisiones ni valor de las técnicas). Si sigue el empate, ronda de 1 minuto solo sumisión: debe someter el rival de quien anotó el último punto técnico (las amonestaciones no cuentan); si no hay, moneda. Puede empezar en montada trasera o armbar."
+  ],
+  [
+   "Derribo",
+   "2 puntos con 3 s de control arriba (espalda o costado al tapiz a menos de 90°, o boca abajo con tres puntos de contacto). No hay control bajo amenaza de sumisión. Se vuelve a pie solo tras 3 s neutro cara a cara."
+  ],
+  [
+   "Sin puntos extra",
+   "Ya no hay puntos por derribo de gran amplitud ni por derribo rápido."
+  ],
+  [
+   "Tirar a guardia o saltar",
+   "No es derribo ni lleva amonestación: el rival suma 1 punto solo si asegura el control arriba durante 3 s. Vale también en intentos de sumisión (por ejemplo, una guillotina)."
+  ],
+  [
+   "Dejarse caer sin contacto",
+   "Amonestación y 1 punto al rival, reinicio de pie."
+  ],
+  [
+   "Pase de guardia",
+   "3 puntos: pecho sobre el torso (lateral, norte-sur, scarf hold, arm triangle), espalda a menos de 45° y 3 s. Un derribo que cae en control lateral puntúa solo el derribo (2)."
+  ],
+  [
+   "Ataque de sumisión",
+   "1 punto: peligro real al menos 3 s y el rival escapa del todo (o el tiempo acaba durante el ataque, que se concede al final). Las luxaciones de muñeca no puntúan."
+  ],
+  [
+   "Rodilla en el estómago",
+   "2 puntos: espinilla o rodilla interior como control principal, 3 s, rival de espaldas en su mayor parte. No sobre cabeza, cuello ni ingle. Puede sumarse a un pase (3 + 2)."
+  ],
+  [
+   "Posiciones",
+   "Montada total y montada trasera: 4 puntos. Cada posición puntúa una vez salvo reseteo: recuperar cualquier guardia (también media guardia) 3 s, completar una inversión y controlar 3 s, o volver los dos a pie 3 s. Volver a una posición ya anotada no suma (rodilla, montada y rodilla otra vez)."
+  ],
+  [
+   "Acumulación",
+   "Pase y montada: 3 + 4. Inversión y montada: 2 + 4. Los puntos solo se dan con 3 s de control seguidos y sin amenaza de sumisión inmediata."
+  ],
+  [
+   "Sanciones",
+   "Cada amonestación da 1 punto al rival, con un máximo de 4 por combate. Una acción ilegal para evitar una sumisión da la victoria por sumisión al rival."
+  ],
+  [
+   "Descalificación del torneo",
+   "Romper huesos o articulaciones de forma intencionada (seguir tras el tap), golpes, mordiscos, tirar del pelo, nariz u orejas o atacar la ingle, dedos en ojos, orejas o nariz o fish hooking, spikes, splashes hacia atrás o delante desde de pie y caer sobre un rival que está en el suelo desde de pie."
+  ],
+  [
+   "1 amonestación",
+   "Agarre intencionado del uniforme, dedos extendidos hacia la cara, ignorar al árbitro, cubrir la piel o usar material protector sin permiso (2 min para quitarlo), discutir o insultar, hablar o gritar durante el combate, provocar al rival para que entre en una posición prohibida, simular una lesión, tirar de dedos sueltos."
+  ]
+ ],
+ "ilegales": {
+  "cols": [
+   "U5, U7, U9, U11, U13",
+   "U15 Principiante e Intermedio",
+   "U15 Avanzado, U17 Principiante e Intermedio, Sénior Principiante, Veterano Principiante",
+   "U17 Avanzado, Sénior Intermedio, U20 Intermedio, Veterano Intermedio",
+   "Sénior Avanzado, U20 Avanzado, Veterano Avanzado"
+  ],
+  "rows": [
+   {
+    "n": 1,
+    "t": "Leg stretch submission (banana split)",
+    "hasta": 1
+   },
+   {
+    "n": 2,
+    "t": "Ahogo frontal con presión espinal usando un triángulo de piernas",
+    "hasta": 1
+   },
+   {
+    "n": 3,
+    "t": "Ezekiel",
+    "hasta": 2
+   },
+   {
+    "n": 4,
+    "t": "Llave de pie recta (straight foot lock)",
+    "hasta": 2
+   },
+   {
+    "n": 5,
+    "t": "Guillotina (con brazo dentro o fuera)",
+    "hasta": 2
+   },
+   {
+    "n": 6,
+    "t": "Palanca de hombro con la pierna (omoplata y variaciones)",
+    "hasta": 2
+   },
+   {
+    "n": 7,
+    "t": "Tirar de la cabeza del rival con las manos mientras se aplica un triángulo",
+    "hasta": 2
+   },
+   {
+    "n": 8,
+    "t": "Variaciones del arm triangle (arm triangle, anaconda, D'Arce, Peruvian necktie)",
+    "hasta": 2
+   },
+   {
+    "n": 9,
+    "t": "Buggy choke",
+    "hasta": 2
+   },
+   {
+    "n": 10,
+    "t": "Tapar con las palmas la nariz o la boca del rival (muffler)",
+    "hasta": 2
+   },
+   {
+    "n": 11,
+    "t": "Reverse rear naked choke con presión en el cuello",
+    "hasta": 3
+   },
+   {
+    "n": 12,
+    "t": "Compresión de costillas y riñones desde la guardia cerrada",
+    "hasta": 3
+   },
+   {
+    "n": 13,
+    "t": "Luxaciones de muñeca",
+    "hasta": 3
+   },
+   {
+    "n": 14,
+    "t": "Bicep slicer",
+    "hasta": 3
+   },
+   {
+    "n": 15,
+    "t": "Calf slicer",
+    "hasta": 3
+   },
+   {
+    "n": 16,
+    "t": "Palanca de rodilla (kneebar)",
+    "hasta": 3
+   },
+   {
+    "n": 17,
+    "t": "Toe hold",
+    "hasta": 3
+   },
+   {
+    "n": 18,
+    "t": "Knee reaping durante una llave de pierna",
+    "hasta": 3
+   },
+   {
+    "n": 19,
+    "t": "Salto a guardia o sumisión voladora",
+    "hasta": 3
+   },
+   {
+    "n": 20,
+    "t": "Derribo de tijera (scissor takedown)",
+    "hasta": 4
+   },
+   {
+    "n": 21,
+    "t": "Heel hook",
+    "hasta": 4
+   },
+   {
+    "n": 22,
+    "t": "Aoki lock",
+    "hasta": 4
+   },
+   {
+    "n": 23,
+    "t": "Outside toe hold",
+    "hasta": 4
+   },
+   {
+    "n": 24,
+    "t": "Slam",
+    "hasta": 5
+   },
+   {
+    "n": 25,
+    "t": "Guillotina cruzada por la cara con fuerza de giro sobre la barbilla",
+    "hasta": 5
+   },
+   {
+    "n": 26,
+    "t": "Rodar hacia delante con el rival en control de espalda",
+    "hasta": 5
+   },
+   {
+    "n": 27,
+    "t": "Proyecciones desde de pie que hacen caer al rival sobre la cabeza o el cuello",
+    "hasta": 5
+   },
+   {
+    "n": 28,
+    "t": "Sumisiones sobre dedos sueltos (menos de 4 en la mano o menos de 5 en el pie)",
+    "hasta": 5
+   },
+   {
+    "n": 29,
+    "t": "Neck cranks (twister, crucifix, full nelson, can opener y variaciones o mecánicas similares)",
+    "hasta": 5
+   },
+   {
+    "n": 30,
+    "t": "Ahogo con los dedos comprimiendo la garganta o la tráquea",
+    "hasta": 5
+   }
+  ]
+ }
+}

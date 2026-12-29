@@ -35,9 +35,8 @@ describe('generador',()=>{
     });
   }
   const outcome=(key,fn)=>it('resultado esperado de '+key,()=>{for(const g of runs(key))expect(fn(result(g.exp),g)).toBe(true)});
-  outcome('tieval',r=>r&&r.method==='CRIT'&&/técnicas de 3/.test(r.lines.join(' ')));
-  outcome('tiec',r=>r&&r.method==='CRIT'&&/menos amonestaciones/.test(r.lines.join(' ')));
   outcome('prorroga',r=>r&&r.pending===true&&!!r.defender);
+  outcome('kob',r=>r&&!r.pending);
   outcome('sup',r=>r&&r.method==='SUP'&&r.cls.R+r.cls.B===5);
   outcome('amon',r=>r&&r.method==='AMON');
   outcome('dq',r=>r&&r.method==='DQ');
@@ -45,9 +44,9 @@ describe('generador',()=>{
   outcome('subrem',r=>r&&r.method==='SUB');
   outcome('fin',r=>r&&(r.method==='INJ'||r.method==='DQ'));
   outcome('tramp',r=>r&&r.method==='DEC'&&r.cls.R+r.cls.B===3);
-  outcome('sprawl',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===5&&Math.min(s.R,s.B)===2});
+  outcome('sprawl',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===2&&Math.min(s.R,s.B)===1});
   outcome('chl',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===5&&Math.min(s.R,s.B)===0});
-  outcome('prog',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===14&&Math.min(s.R,s.B)===7});
+  outcome('prog',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===12&&Math.min(s.R,s.B)===7});
   outcome('pasiv',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===3&&Math.min(s.R,s.B)===2});
   outcome('gripno',(r,g)=>{const s=score(g.exp);return r&&r.method==='DEC'&&Math.max(s.R,s.B)===2&&Math.min(s.R,s.B)===1});
   it('toda secuencia tiene identificador único',()=>{
@@ -84,7 +83,7 @@ describe('clasificación de la comprobación',()=>{
     }
   });
   it('no anotar nada: rojo donde había que anotar, verde donde no',()=>{
-    const g=genSim(300,'tieval');const r=clasificar(g.items,[],null);
+    const g=genSim(300,"prorroga");const r=clasificar(g.items,[],null);
     r.rows.forEach((row,i)=>{
       const esperaba=g.items[i].aw.some(a=>a.who!=='*');
       expect(row.st).toBe(esperaba?'bad':'ok');
@@ -105,7 +104,7 @@ describe('clasificación de la comprobación',()=>{
     const ix=g.items.findIndex(it=>it.aw.length===0);
     const ev=play(g).concat([{t:g.items[ix].t,who:'R',code:'PAS'}]);
     expect(clasificar(g.items,ev,null).rows[ix].st).toBe('bad');
-    const g2=genSim(300,'tieval');
+    const g2=genSim(300,"prorroga");
     const e2=play(g2).map(e=>({...e,who:e.who==='R'?'B':'R'}));
     expect(clasificar(g2.items,e2,null).bad).toBeGreaterThan(0);
   });
@@ -168,7 +167,7 @@ describe('bloqueo y activity time en dos pasos',()=>{
 });
 
 describe('categoría infantil (U13/U15)',()=>{
-  const KIDS=['KNEEBAR','CALF','BICEP','TOEHOLD','GUILLOUT','GUILLIN','FOOTSTR','SUBGUILIN','SUBFOOT'];
+  const KIDS=['KNEEBAR','CALF','BICEP','TOEHOLD','GUILLOUT','GUILLIN','FOOTSTR'];
   it('las secuencias infantiles solo salen en la categoría infantil y las adultas prohibidas no',()=>{
     for(let i=0;i<150;i++){
       const a=genSim(300,'','adult').items.map(x=>x.id);
@@ -182,11 +181,10 @@ describe('categoría infantil (U13/U15)',()=>{
     for(let i=0;i<400;i++)genSim(240,'','kids').items.forEach(x=>vistos.add(x.id));
     expect(KIDS.some(id=>vistos.has(id))).toBe(true);
   });
-  it('técnica no permitida por edad: 1 amonestación y 1 punto al rival; permitida: 1 punto de ataque',()=>{
-    for(const id of ['KNEEBAR','CALF','BICEP','TOEHOLD','GUILLOUT']){
-      const q=SEQ.find(s=>s.id===id);expect(q.aw).toEqual([['O','ILL']]);
+  it('técnica no permitida por edad o nivel: 1 amonestación y 1 punto al rival',()=>{
+    for(const id of ['KNEEBAR','CALF','BICEP','TOEHOLD','GUILLOUT','GUILLIN','FOOTSTR']){
+      const q=SEQ.find(s=>s.id===id);expect(q.aw.length).toBe(1);expect(q.aw[0][1]).toBe('ILL');
     }
-    for(const id of ['GUILLIN','FOOTSTR']){const q=SEQ.find(s=>s.id===id);expect(q.aw).toEqual([['A','ATK']])}
   });
   for(const key of ['ninos1','ninos2','ninos3'])it('escenario '+key+': juego perfecto en verde y sin fugas',()=>{
     for(let i=0;i<60;i++){
@@ -199,8 +197,8 @@ describe('categoría infantil (U13/U15)',()=>{
   it('ninos1: siempre hay una amonestación por técnica no permitida',()=>{
     for(let i=0;i<60;i++){const g=genSim(240,'ninos1','kids');expect(g.items.some(x=>x.aw.some(a=>a.code==='ILL'))).toBe(true)}
   });
-  it('ninos2: acaba por sumisión',()=>{
-    for(let i=0;i<60;i++){const g=genSim(240,'ninos2','kids');expect(result(g.exp).method).toBe('SUB')}
+  it('ninos2: todo son amonestaciones y acaba por decisión',()=>{
+    for(let i=0;i<60;i++){const g=genSim(240,'ninos2','kids');expect(result(g.exp).method).toBe('DEC')}
   });
 });
 
